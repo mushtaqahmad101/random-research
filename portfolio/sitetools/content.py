@@ -83,7 +83,7 @@ SITE = {"site": need("table", "[site]"), "person": need("table", "[person]"), "p
 SITE_SITE = {"url": maybe("text", ""), "published": maybe("yes/no", False)}
 SITE_PERSON = {k: need("text", f'{k} = "…"') for k in ("name", "role", "employer", "university", "email", "linkedin", "github", "cv")}
 SITE_PAGE = {"title": need("text", 'title = "About me"'), "description": need("text", 'description = "One or two sentences for search engines."'), "photo": maybe("text", choices="photos")}
-LINE = {"icon": need("text", 'icon = "cap"', choices="icons"), "text": need("text", 'text = "BS Mathematics"')}
+LINE = {"icon": need("text", 'icon = "cap"', choices="icons"), "title": need("text", 'title = "BS Mathematics"'), "text": maybe("text")}
 
 
 def listed(names):

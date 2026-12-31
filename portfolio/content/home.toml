@@ -4,16 +4,24 @@ hello = "Hi, I'm Mushtaq Ahmad"
 title = "I make data think\u00a0ahead."
 lead = "Data science and AI that forecast what comes next, catch problems early and answer your questions in plain English."
 
-# The line of facts at the lower edge of the top section, also on the About page
+# Four facts for employers at the lower edge of the top section, also on the About page. The first one is your job
 job = "Data Scientist and AI Engineer"
+since = "At Nexalyze since 2024"
+
+[[line]]
+icon = "layers"
+title = "Six systems built"
+text = "From sensor data to AI assistants"
+
+[[line]]
+icon = "code"
+title = "Python, PyTorch, LangChain"
+text = "The tools I build with"
 
 [[line]]
 icon = "cap"
-text = "BS Mathematics, CGPA 3.55/4.00"
-
-[[line]]
-icon = "globe"
-text = "English and Urdu"
+title = "BS Mathematics"
+text = "CGPA 3.55 out of 4.00"
 
 # The four photo cards beside "I came to data science and AI through mathematics". {email} is replaced by your address from site.toml.
 [[card]]

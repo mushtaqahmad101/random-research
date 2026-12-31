@@ -264,7 +264,7 @@ button { cursor: pointer; }
 .top__row { text-shadow: 0 1px 4px rgb(0 14 9 / 0.55); }
 .top :is(.brand b, .brand small), .top nav a:not([aria-current]) { color: #fff; }
 .top :is(.btn, .round, nav a[aria-current]) { text-shadow: none; }
-.hero .facts { --pour: linear-gradient(90deg, rgb(6 24 18 / 0.5), rgb(6 24 18 / 0.3)); text-shadow: 0 1px 6px rgb(0 14 9 / 0.7); }
+.hero .facts { --pour: linear-gradient(90deg, rgb(6 24 18 / 0.5), rgb(6 24 18 / 0.56)); text-shadow: 0 1px 6px rgb(0 14 9 / 0.7); }
 .hero .facts::before { display: none; }
 .card__glass { --pour: linear-gradient(180deg, rgb(6 24 18 / 0.5), rgb(6 24 18 / 0.7)); box-shadow: none; }
 
@@ -383,7 +383,7 @@ button { cursor: pointer; }
 .crumbs a { margin-block: -8px; padding-block: 8px; }
 
 /* The top section of Home and About */
-.hero { --pane: 104px; } /* --pane: the glass line of facts, 80 px, and the 24 px below it */
+.hero { --pane: 112px; } /* --pane: the glass line of facts, 88 px, and the 24 px below it */
 .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 64px; min-height: min(776px, 100svh - var(--pane)); padding-top: calc(var(--bar) + 8px); }
 .hero__text { position: relative; z-index: 1; display: grid; gap: 24px; padding-block: 24px 40px; }
 .hero h1 { max-width: 7em; font-size: var(--t0); line-height: 0.94; letter-spacing: -0.022em; }
@@ -397,10 +397,14 @@ button { cursor: pointer; }
 .portrait::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 40%; width: 150%; aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(closest-side, rgb(170 235 210 / 0.2), rgb(110 190 160 / 0.1) 46%, transparent); }
 .portrait img { width: 100%; height: auto; --fade: linear-gradient(#000 88%, transparent 96.4%); -webkit-mask: var(--fade); mask: var(--fade); }
 
-/* Job, degree and languages: one pane of glass in front of everything else */
+/* Job, systems, tools and degree: one pane of glass in front of everything else */
 .rail { position: relative; z-index: 1; padding-bottom: var(--sky-gap); }
-.facts { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; min-height: 80px; padding: 16px 32px; font-weight: 600; }
-.facts li { display: flex; align-items: center; gap: 12px; text-wrap: balance; font-weight: 500; }
+.facts { display: grid; grid-template-columns: repeat(4, auto); align-items: center; justify-content: space-between; gap: 16px 32px; min-height: 88px; padding: 16px 32px; }
+.facts li { display: flex; align-items: center; gap: 14px; }
+.facts li > span { display: grid; gap: 2px; line-height: 1.3; }
+.facts b { font-weight: 600; }
+.facts small { color: #dbe5e1; font-size: 0.9375rem; }
+.facts .icon { flex: none; width: 24px; height: 24px; }
 .facts .icon { color: var(--brand-text); }
 
 .hero .btn { min-height: 56px; font-size: var(--t3); }
@@ -409,7 +413,7 @@ button { cursor: pointer; }
 .actions__links { display: none; gap: 8px; } /* the header shows them, except where it has a menu button */
 
 @media (max-width: 1240px) { .hero__grid { gap: 32px; } .portrait { width: min(416px, 40vw, (100svh - var(--bar) - 16px) * 0.752); } .facts { padding-inline: 24px; gap: 8px 24px; } }
-@media (max-width: 1080px) { .actions__links { display: inline-flex; } .facts li { gap: 8px; } }
+@media (max-width: 1080px) { .actions__links { display: inline-flex; } .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hero { --pane: 150px; } }
 @media (max-width: 860px) {
   .hero { --pane: 48px; }
   .hero, .photo-band { --light: 120vw 24rem at 50% 72%; }
@@ -419,7 +423,7 @@ button { cursor: pointer; }
   .photo-band { display: grid; }
   .photo-band .wrap { min-height: 0; padding: calc(var(--bar) + 24px) 0 24px; }
   .photo-band .cover { position: relative; inset: auto; order: 2; width: calc(100% - 2 * var(--edge-gap)); height: 208px; margin: 0 auto 24px; }
-  .facts { display: grid; justify-content: start; gap: 8px; padding: 16px 24px; }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px 20px; }
 }
 @media (max-width: 480px) { .hero .actions { gap: 8px; } .hero .btn { flex: 1 1 100%; } }
 
