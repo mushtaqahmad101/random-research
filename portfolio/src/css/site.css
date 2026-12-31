@@ -212,24 +212,13 @@ button { cursor: pointer; }
   /* The strip the card has left still belongs to it, so it doesn't shake when the mouse is on its lower edge */
   :is(.card, .skill, .point, .ways-in li, .tiles > div, .figures > div):hover::after { content: ''; position: absolute; inset: 100% 0 -5px; }
 }
-/* The same glass, gentler, for the parts inside a card: photo, icon, number tiles, tool tags, links, and the tiles in the demos.
-   The link of a card lies over all of it, so js/site.js finds the part under the mouse and marks it with "lit". */
-:is(.badge, .tile-icon, .chips > div, .tools li, .tower, .result, .sensors li) { transition: translate var(--calm) var(--ease), box-shadow var(--calm) var(--ease), background-color var(--quick), border-color var(--quick); }
-.lit:not(a, .badge) { position: relative; }
-.lit:not(a) { translate: 0 -2px; box-shadow: inset 0 1px 0 var(--rim), inset 0 -8px 12px -8px var(--lens), 0 8px 16px -8px rgb(13 34 27 / 0.36); }
-.card__pic.lit { translate: none; }
-.lit:not(a)::before {
-  content: ''; position: absolute; inset: 0; z-index: 2; padding: 1.5px; border-radius: inherit; pointer-events: none; animation: light-up 0.2s;
-  background: radial-gradient(8rem circle at var(--x, 50%) var(--y, 0%), var(--glint), transparent 72%), linear-gradient(var(--glint-2) 0 0);
-  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-}
-.card__pic.lit::before { --glint: rgb(255 255 255 / 0.95); --glint-2: rgb(255 255 255 / 0.4); padding: 2px; }
-:is(.card__end .more, .skill__where a) { margin-inline: -8px; padding-inline: 8px; border-radius: var(--r3); transition: box-shadow var(--quick); }
-:is(.card__end .more, .skill__where a):hover { text-decoration: none; }
-a.lit { background: var(--clear); box-shadow: inset 0 1px 0 var(--rim), inset 0 0 0 1px var(--glint-2), inset 0 -8px 12px -8px var(--lens), 0 4px 12px -8px rgb(13 34 27 / 0.4); }
+/* On a card that is a link, a fine line is drawn under the title */
+.card h3 { width: fit-content; background: linear-gradient(currentColor 0 0) 0 100% / 0 1.5px no-repeat; transition: background-size 0.5s var(--ease); }
+@media (hover: hover) { .card:has(.cover-link):hover h3 { background-size: 100% 1.5px; } }
 @media (prefers-reduced-transparency: reduce) {
+  :root, .night { --pour: var(--card) !important; }
   :root { --glass: var(--card); --float: var(--card); --glass-2: var(--alt); --tray: var(--alt); }
-  .facts, .frame, .cta .wrap, .top__row::before, .portrait::before, .portrait::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .facts, .frame, .cta .wrap, .top__row::before, .card__kind { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 }
 
 /* ---------------------------------------------------------------- motion
@@ -242,9 +231,8 @@ a.lit { background: var(--clear); box-shadow: inset 0 1px 0 var(--rim), inset 0 
 .soon { opacity: 0; }
 .here { animation: arrive 0.5s var(--ease) var(--wait, 0ms) both; }
 .timeline .here::before { transform-origin: top; animation: draw 0.5s var(--ease) calc(var(--wait, 0ms) + 160ms) both; }
-.portrait::before, .portrait::after { animation: light-up 0.8s ease-out 0.2s both; }
-.hero__text > *, .photo-band .wrap > *, .photo-band .cover, .hero .portrait, .hero .facts { animation: arrive-soft 0.5s var(--ease) both; }
-.hero__text > :nth-child(2), .photo-band .wrap > :nth-child(2) { animation-delay: 0.05s; }
+.portrait::before { animation: light-up 0.8s ease-out 0.2s both; }
+.hero__text > *, .photo-band .wrap > *, .photo-band .cover, .hero .portrait, .hero__text > :nth-child(2), .photo-band .wrap > :nth-child(2) { animation-delay: 0.05s; }
 .hero__text > :nth-child(3), .photo-band .wrap > :nth-child(3) { animation-delay: 0.1s; }
 .hero__text > :nth-child(4), .photo-band .wrap > :nth-child(4) { animation-delay: 0.15s; }
 .hero .portrait, .photo-band .cover { animation-delay: 0.1s; }
@@ -259,22 +247,36 @@ a.lit { background: var(--clear); box-shadow: inset 0 1px 0 var(--rim), inset 0 
   --silver: linear-gradient(180deg, #ffffff, #e3e8ea 16%, #c3cbce 44%, #9da7ab 54%, #c8d0d3 78%, #f4f7f8);
   --gunmetal: linear-gradient(180deg, #4b5356, #2a2f31 9%, #202426 44%, #111415 56%, #1b1f21 82%, #343b3e);
 }
-.top__row::before, .facts, .cta .wrap, .tabs {
+.cta .wrap, .tabs {
   background: var(--gunmetal);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.42), inset 0 -1px 0 rgb(255 255 255 / 0.16), inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 1px 2px rgb(0 0 0 / 0.4), 0 20px 32px -16px rgb(4 14 10 / 0.6);
   -webkit-backdrop-filter: none; backdrop-filter: none;
 }
 .tabs { position: relative; isolation: isolate; }
-:is(.top__row, .facts, .cta .wrap, .tabs)::after {
+:is(.cta .wrap, .tabs)::after {
   content: ''; position: absolute; inset: 1px; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0.46; mix-blend-mode: screen; transform: scaleY(-1);
   background: url('../img/silk-reflection.webp') calc(var(--mx, 0.3) * 60% + 30%) calc(var(--my, 0.4) * 100%) / 130% 420%;
   -webkit-mask: linear-gradient(#000, rgb(0 0 0 / 0.5) 34%, transparent 52%, rgb(0 0 0 / 0.16) 80%, rgb(0 0 0 / 0.5)); mask: linear-gradient(#000, rgb(0 0 0 / 0.5) 34%, transparent 52%, rgb(0 0 0 / 0.16) 80%, rgb(0 0 0 / 0.5));
 }
-.top .top__row::after { border-radius: var(--r1); }
 /* The lower rim catches a green light, only near the reflection */
-:is(.facts, .cta .wrap)::before {
+.cta .wrap::before {
   background: linear-gradient(90deg, transparent, #d8fff0, #7fe0bd, #d8fff0, transparent) calc(var(--mx, 0.3) * 100%) 100% / 34% 50% no-repeat, linear-gradient(180deg, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.06) 40%, rgb(255 255 255 / 0.2));
 }
+
+/* ---------------------------------------------------------------- liquid glass
+   The menu bar, the bar of facts and the labels on the photos. The glass is clear in the middle and bends what lies behind it at its
+   edges, where light also splits into a fine fringe of colour. js/glass.js makes the bending (Chrome and Edge); elsewhere --blur alone does the work.
+   --pour is its tint: light by day, dark by night and over the silk. */
+:root { --pour: rgb(248 252 250 / 0.7); --pour-line: rgb(255 255 255 / 0.95); --pour-edge: rgb(13 34 27 / 0.18); --pour-drop: rgb(13 34 27 / 0.3); }
+:root[data-theme='dark'], .night { --pour: rgb(6 24 18 / 0.62); --pour-line: rgb(255 255 255 / 0.5); --pour-edge: rgb(255 255 255 / 0.16); --pour-drop: rgb(0 10 7 / 0.7); }
+.top__row::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: var(--r1); }
+.top__row::before, .hero .facts, .card__kind {
+  --blur: blur(14px) saturate(1.5); background: var(--pour); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--glass-lens, var(--blur));
+  box-shadow: inset 0 1.5px 1px -0.5px var(--pour-line), inset 1.5px 0 1px -1px var(--pour-line), inset -1.5px -1px 1px -1px var(--pour-line), inset 0 0 0 1px var(--pour-edge), inset 0 -10px 18px -12px rgb(255 255 255 / 0.28), 0 18px 32px -18px var(--pour-drop);
+  transition: background-color var(--calm);
+}
+.hero .facts { --pour: linear-gradient(90deg, rgb(6 24 18 / 0.5), rgb(6 24 18 / 0.3)); text-shadow: 0 1px 6px rgb(0 14 9 / 0.7); }
+.hero .facts::before { display: none; }
 
 /* ---------------------------------------------------------------- buttons
    Soft press: a button is a small cushion. At rest it stands on three shadows, from a thin contact line to a wide soft one. Under the mouse it lifts a little.
@@ -333,7 +335,6 @@ a.lit { background: var(--clear); box-shadow: inset 0 1px 0 var(--rim), inset 0 
 /* ---------------------------------------------------------------- header: a pane that floats */
 .top { position: sticky; top: 0; z-index: 20; height: var(--bar); margin-bottom: calc(-1 * var(--bar)); padding-top: var(--sky-gap); }
 .top__row { position: relative; display: flex; align-items: center; gap: 32px; height: 64px; padding-inline: 16px 12px; color: var(--ink); }
-.top__row::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: var(--r1); }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .brand .logo { width: 40px; height: 40px; color: var(--deep-2); }
 :is([data-theme='dark'], .night) .brand .logo { color: #3f6457; }
@@ -403,17 +404,8 @@ a.lit { background: var(--clear); box-shadow: inset 0 1px 0 var(--rim), inset 0 
 
 /* My portrait ends at the middle of the chest and fades out behind the glass, exactly where the section ends. It always shows whole, with nothing cut at the sides. */
 .portrait { position: relative; isolation: isolate; align-self: end; justify-self: center; width: min(528px, 40vw, (100svh - var(--bar) - 16px) * 0.752); margin-bottom: calc(-1 * var(--pane)); }
-/* Layers, from back to front: silk, a far pane, a near pane, me, and the bar of facts. Each pane is clear glass with a bright rim, and I cast a soft shadow on it. */
-.portrait::before, .portrait::after {
-  content: ''; position: absolute; z-index: -1; border-radius: var(--r0);
-  -webkit-backdrop-filter: blur(20px) saturate(1.3) brightness(1.25); backdrop-filter: blur(20px) saturate(1.3) brightness(1.25);
-  box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.5), inset 1px 0 0 rgb(255 255 255 / 0.22), inset 0 0 0 1px rgb(255 255 255 / 0.12), inset 0 -24px 40px -24px rgb(160 235 208 / 0.24), 0 32px 48px -24px rgb(0 12 8 / 0.7);
-}
-/* The panes fill the right side: 24 px below the menu bar, 24 px above the bar of facts */
-.portrait { --rise: clamp(0px, 100svh - 836px, 64px); --reach: -14%; }
-.portrait::before { inset: calc(-1 * var(--rise)) 0 calc(var(--pane) + 72px) 18%; background: linear-gradient(135deg, rgb(190 240 222 / 0.2), rgb(120 200 172 / 0.05) 46%, rgb(190 240 222 / 0.14)); }
-.portrait::after { inset: 16% 10% calc(var(--pane) + 24px) var(--reach); background: linear-gradient(115deg, rgb(255 255 255 / 0.26), rgb(190 240 222 / 0.08) 34%, rgb(255 255 255 / 0.15) 48%, rgb(190 240 222 / 0.05) 60%, rgb(190 240 222 / 0.12)); }
-.portrait img { width: 100%; height: auto; filter: drop-shadow(0 10px 22px rgb(0 14 9 / 0.5)); --fade: linear-gradient(#000 74%, rgb(0 0 0 / 0.7) 86%, transparent 95%); -webkit-mask: var(--fade); mask: var(--fade); }
+.portrait::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 40%; width: 150%; aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(closest-side, rgb(170 235 210 / 0.2), rgb(110 190 160 / 0.1) 46%, transparent); }
+.portrait img { width: 100%; height: auto; --fade: linear-gradient(#000 88%, transparent 96.4%); -webkit-mask: var(--fade); mask: var(--fade); }
 
 /* Job, degree and languages: one pane of glass in front of everything else */
 .rail { position: relative; z-index: 1; padding-bottom: var(--sky-gap); }
@@ -427,7 +419,7 @@ a.lit { background: var(--clear); box-shadow: inset 0 1px 0 var(--rim), inset 0 
 .hero .round .icon { width: 24px; height: 24px; }
 .actions__links { display: none; gap: 8px; } /* the header shows them, except where it has a menu button */
 
-@media (max-width: 1240px) { .hero__grid { gap: 32px; } .portrait { --reach: -5%; width: min(416px, 40vw, (100svh - var(--bar) - 16px) * 0.752); } .facts { padding-inline: 24px; gap: 8px 24px; } }
+@media (max-width: 1240px) { .hero__grid { gap: 32px; } .portrait { width: min(416px, 40vw, (100svh - var(--bar) - 16px) * 0.752); } .facts { padding-inline: 24px; gap: 8px 24px; } }
 @media (max-width: 1080px) { .actions__links { display: inline-flex; } .facts li { gap: 8px; } }
 @media (max-width: 860px) {
   .hero { --pane: 48px; }
@@ -435,7 +427,6 @@ a.lit { background: var(--clear); box-shadow: inset 0 1px 0 var(--rim), inset 0 
   .hero__grid { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 24px; padding-top: calc(var(--bar) + 32px); }
   .hero__text { padding-block: 0; }
   .portrait { width: min(352px, 100%); }
-  .portrait { --rise: 0px; --reach: 0px; }
   .photo-band { display: grid; }
   .photo-band .wrap { min-height: 0; padding: calc(var(--bar) + 24px) 0 24px; }
   .photo-band .cover { position: relative; inset: auto; order: 2; width: calc(100% - 2 * var(--edge-gap)); height: 208px; margin: 0 auto 24px; }
@@ -445,8 +436,8 @@ a.lit { background: var(--clear); box-shadow: inset 0 1px 0 var(--rim), inset 0 
 
 /* ---------------------------------------------------------------- hero of the About page */
 .hero--about .hero__grid { min-height: min(640px, 100svh - var(--pane)); }
-.hero--about .portrait { --rise: 0px; --reach: -8%; width: min(456px, 32vw); }
-@media (max-width: 860px) { .hero--about .hero__grid { min-height: 0; } .hero--about .portrait { --reach: 0px; width: min(352px, 100%); } }
+.hero--about .portrait { width: min(456px, 32vw); }
+@media (max-width: 860px) { .hero--about .hero__grid { min-height: 0; } .hero--about .portrait { width: min(352px, 100%); } }
 
 /* ---------------------------------------------------------------- the projects: large and small cards in turn, seven parts to five and then five to seven */
 .cards { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
@@ -463,8 +454,7 @@ a.lit { background: var(--clear); box-shadow: inset 0 1px 0 var(--rim), inset 0 
 .card__pic { position: relative; overflow: hidden; height: var(--pic); border-radius: var(--r3); background: var(--tint-2); }
 .card__pic img { width: 100%; height: 100%; object-fit: cover; }
 .card:hover .more:not(.more--quiet) .icon { translate: 4px 0; }
-.card__pic:has(.card__kind)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 32%, rgb(5 17 13 / 0.82)); }
-.card__kind { position: absolute; z-index: 1; inset: auto 12px 8px; color: #fff; font-weight: 600; }
+.card__kind { --pour: rgb(6 24 18 / 0.5); --pour-line: rgb(255 255 255 / 0.6); --pour-edge: rgb(255 255 255 / 0.18); position: absolute; z-index: 1; left: 12px; bottom: 12px; padding: 5px 14px; border-radius: 99px; color: #fff; font-weight: 600; }
 .card h3 { margin-top: 16px; }
 .card__text { margin-top: 8px; color: var(--soft); }
 .card__end { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; padding-bottom: 8px; }
@@ -676,16 +666,12 @@ a.lit { background: var(--clear); box-shadow: inset 0 1px 0 var(--rim), inset 0 
 @media (max-width: 1080px) { .foot__grid { grid-template-columns: minmax(max-content, 1fr) repeat(2, minmax(0, 1fr)); } .foot__me { grid-column: 1/-1; width: 0; min-width: 100%; } }
 @media (max-width: 680px) { .foot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; padding-block: 40px; } .foot__contact { grid-column: 1/-1; } }
 
-/* The liquid zoom of js/lens.js: its canvas above the page, and the letters it draws in their place */
-.lens { position: fixed; z-index: 40; left: 0; top: 0; visibility: hidden; pointer-events: none; }
-::highlight(lens) { color: transparent; }
-@media print { .lens { display: none; } }
 
 @view-transition { navigation: auto; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  :is(.card, .skill, .point, .ways-in li, .tiles > div, .figures > div):hover, .lit:not(a) { translate: none; }
+  :is(.card, .skill, .point, .ways-in li, .tiles > div, .figures > div):hover { translate: none; }
   @view-transition { navigation: none; }
 }
 

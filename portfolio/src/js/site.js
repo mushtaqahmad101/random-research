@@ -1,5 +1,5 @@
-// Runs on every page: menu, day and night colours, copy buttons, printing and the contact form.
-import { startLens } from './lens.js';
+// Runs on every page: menu, day and night colours, glass, copy buttons, printing and the contact form.
+import { startGlass } from './glass.js';
 
 const root = document.documentElement;
 const $ = (selector, el = document) => el.querySelector(selector);
@@ -57,7 +57,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
     for (const { target, isIntersecting } of seen) onScreen[isIntersecting ? 'add' : 'delete'](target);
     ask();
   });
-  for (const el of document.querySelectorAll('.top__row, .facts, .cta .wrap, .tabs, .btn, .round')) if (!el.parentElement.closest('.top__row, .facts, .cta .wrap, .tabs')) watch.observe(el);
+  for (const el of document.querySelectorAll('.cta .wrap, .tabs, .btn, .round')) if (!el.parentElement.closest('.cta .wrap, .tabs')) watch.observe(el);
   let waiting = false;
   let mouse = null;
   const shine = () => {
@@ -82,38 +82,23 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
   }, { passive: true });
 }
 
-// The edge of a glass card is brightest next to the mouse, and the part of the card under the mouse is glass too.
-// A lifted part keeps the 3 px it has left, so it doesn't shake when the mouse is on its lower edge.
+// Over the silk the menu bar is dark glass, and it takes the colours of the page after it
+const bar = $('.top');
+const opening = $('main > .night');
+if (opening && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => bar.classList.toggle('night', e.isIntersecting), { rootMargin: '-56px 0px 0px' }).observe(opening);
+
+// The edge of a card is brightest next to the mouse
 if (matchMedia('(hover: hover)').matches) {
-  const PARTS = '.card__pic, .badge, .tile-icon, .chips > div, .tools li, .card__end .more, .skill__where a, .tower, .result, .sensors li, .choice';
-  let lit = null;
-  const over = (el, { clientX: x, clientY: y }, more = 0) => {
-    const box = el.getBoundingClientRect();
-    return x >= box.left && x <= box.right && y >= box.top && y <= box.bottom + more;
-  };
-  root.addEventListener('pointerleave', () => {
-    lit?.classList.remove('lit');
-    lit = null;
-  });
   document.addEventListener('pointermove', (e) => {
-    const pane = e.target.closest?.('.card, .skill, .point, .ways-in li, .tiles > div, .figures > div, .demo, .about-it');
-    const under = pane && e.pointerType === 'mouse' ? document.elementsFromPoint(e.clientX, e.clientY).find((el) => el.matches(PARTS) && pane.contains(el) && over(el, e)) : null;
-    const part = under ?? (lit && over(lit, e, 3) ? lit : null);
-    if (part !== lit) {
-      lit?.classList.remove('lit');
-      part?.classList.add('lit');
-      lit = part;
-    }
-    for (const el of [pane, part]) {
-      if (!el) continue;
-      const box = el.getBoundingClientRect();
-      el.style.setProperty('--x', `${Math.round(e.clientX - box.left)}px`);
-      el.style.setProperty('--y', `${Math.round(e.clientY - box.top)}px`);
-    }
+    const pane = e.target.closest?.('.card, .skill, .point, .ways-in li, .tiles > div, .figures > div');
+    if (!pane) return;
+    const box = pane.getBoundingClientRect();
+    pane.style.setProperty('--x', `${Math.round(e.clientX - box.left)}px`);
+    pane.style.setProperty('--y', `${Math.round(e.clientY - box.top)}px`);
   }, { passive: true });
 }
 
-startLens();
+startGlass();
 
 // Soft press: a quick tap is over before the button has gone down, so it stays pressed for at least 0.14 s
 document.addEventListener('pointerdown', (e) => {

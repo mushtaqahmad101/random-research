@@ -110,11 +110,11 @@ A new demo is one file in `src/js/demos/` that exports a function. It receives t
 - soft press: a button stands on soft shadows, sinks fast when pressed and springs back slowly. The part "buttons" in `src/css/site.css` says how
 - below that one colour scheme per mode: bright by day, dark by night. No section switches in between
 - ocean green for links, icons, tiles and charts (`tone = "mint"`). The greys carry a little of it. Red only for heat, an alarm or a loss.
-- liquid metal: emerald for the main button, silver for the second, gunmetal for the menu bar, the tabs and the closing card. The bars mirror the silk, and the reflections slide with the mouse or the page. The part "liquid metal" in `src/css/site.css` says how
+- liquid metal: emerald for the main button, silver for the second, gunmetal for the tabs and the closing card. The bars mirror the silk, and the reflections slide with the mouse or the page. The part "liquid metal" in `src/css/site.css` says how
 - text weights 400 and 600, no others. Size makes the order
 - short, calm movement: `--quick`, 0.18 s, for a colour, `--calm`, 0.3 s, for something that moves, 0.5 s for something that appears. Nothing zooms or loops
-- liquid glass under the mouse: a card rises 4 px, its glass gets thicker, its shadow opens, and its thin edge is brightest next to the mouse. The menu and the demo tabs get a clear pane. The parts inside a card (photo, icon, number tiles, tags, links) and the tiles in the demos do the same, only gentler: the list `PARTS` in `src/js/site.js`. All of it is without a colour. The part "Liquid glass" in `src/css/site.css` says how it looks
-- liquid zoom: text under the mouse swells a little, as if under a drop of glass. `ZOOM` in `src/js/lens.js` says how much. The text itself is not changed. Without a mouse, or for visitors who asked for less motion, it stays off
+- a card under the mouse rises 4 px, its shadow opens and a fine line is drawn under its title. Nothing inside it moves
+- liquid glass: the menu bar, the bar of facts and the labels on the photos bend what lies behind them at their edges. `PANES` in `src/js/glass.js` says how much. It is light glass by day and dark glass by night. Browsers that can't bend show frosted glass
 
 The portrait is the original photo mirrored and made longer at the bottom, so it can fade out. Its large version is `photos/portrait-A-body-left-hair-right.png`, one folder above this one.
 
