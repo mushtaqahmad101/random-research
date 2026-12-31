@@ -1,0 +1,129 @@
+title = "Anomaly detection system"
+kind = "Anomaly detection"
+order = 3
+tone = "mint"
+icon = "pulse"
+photo = "signal"
+card = "Learns what normal sensor data looks like, raises an alarm and names the signals behind it."
+tools = ["Python", "TensorFlow", "Keras", "scikit-learn", "SciPy", "MongoDB", "Flask", "Docker"]
+facts = [
+  { value = "3", label = "models side by side", short = "Models" },
+  { value = "3", label = "alarm levels", short = "Alarm levels" },
+  { value = "0", label = "broken examples needed to learn", short = "Faults used" },
+]
+
+lead = "Three models learn what normal looks like from the sensor data of a generator. When the readings stop fitting together, the system raises an alarm and names the sensors behind it."
+description = "Three models learn what normal sensor data looks like, raise an alarm when the readings stop fitting together and name the sensors behind it. With a live demo."
+my_part = "The models, the scoring and the diagnosis. A colleague added the live status feed."
+scope = "Three models that run side by side while the generator is on"
+cv = [
+  "Developed three models that learn healthy running and flag faults: two autoencoders and a pair of Random Forests.",
+  "Set the strictest alarm limit with extreme value theory. Every alarm names the sensors behind it.",
+]
+
+[demo]
+file = "generator"
+tab = "Anomaly detection"
+title = "Give the generator a fault"
+text = """
+Pick a part to damage and watch the score climb. The alarm names the part to check, often before any single sensor looks alarming.
+
+Then change the load. Every reading moves, but there is no alarm, because the pattern still fits.
+"""
+hint = "The generator is simulated."
+
+[[part]]
+type = "demo"
+file = "generator"
+title = "Damage it yourself"
+text = """
+Pick a part and watch the score climb. The alarm names the part to check, often before any single sensor looks alarming.
+
+Then change the load. Every reading moves, and the alarm stays silent, because the pattern still fits.
+"""
+hint = "The generator is simulated. To learn in a few milliseconds in your browser, the demo uses principal component analysis, a simpler relative of the autoencoders in the real system."
+
+[[part]]
+type = "demo"
+file = "generator-limits"
+title = "Why a fixed limit is blind"
+text = """
+An exhaust at 480 °C is normal at full load. At half load it is a warning.
+
+A fixed limit has to sit above everything that can be normal, so it only reacts when a fault is already severe. Here every reading from the worn injector stays below the limit.
+
+Look at load and temperature together, and the same fault is easy to see. My system does this with all sensors at once.
+"""
+hint = "Simulated readings from the demo generator."
+
+[[part]]
+type = "points"
+title = "Three models, side by side"
+
+[[part.item]]
+title = "Electrical model"
+icon = "pulse"
+text = "A neural network, an autoencoder, that knows how voltage, current, power and frequency belong together when all is well."
+
+[[part.item]]
+title = "Engine model"
+icon = "gauge"
+text = "A second autoencoder that does the same for speed, pressure, temperature and torque."
+
+[[part.item]]
+title = "Power and fuel model"
+icon = "trend"
+text = "Two Random Forests that predict how much power the generator should give and how much fuel it should burn."
+
+[[part]]
+type = "steps"
+title = "What the two autoencoders do with each reading"
+
+[[part.item]]
+title = "Rebuild it"
+text = "The network squeezes the reading into a few numbers and rebuilds it. It only learned healthy readings, so it fails at strange ones."
+
+[[part.item]]
+title = "Score it"
+text = "One score says how far the reading is from the healthy pattern, another how unusual its place in the pattern is. Fisher's method joins the two."
+
+[[part.item]]
+title = "Compare it"
+text = "Three alarm levels, from \"keep an eye on it\" to \"check it now\". All three are measured on healthy running."
+
+[[part.item]]
+title = "Explain it"
+text = "Every alarm lists the sensors that caused it and how much each one contributed, so a technician knows where to start."
+
+[[part]]
+type = "points"
+title = "Four decisions that shaped it"
+
+[[part.item]]
+title = "Learn healthy, not broken"
+icon = "shield"
+text = "Real faults are rare, and no two look the same. Healthy readings are plentiful. So the models only learn normal running and report whatever doesn't fit."
+
+[[part.item]]
+title = "The strictest limit comes from statistics"
+icon = "target"
+text = "A limit set by feeling is either too nervous or too late. I fitted the rarest healthy scores with extreme value theory and put the limit where a healthy generator lands about once in 1,000 readings."
+
+[[part.item]]
+title = "No alarm without a reason"
+icon = "search"
+text = "\"Something is wrong\" doesn't help anyone. Each alarm splits its score into the share of every sensor and shows the largest ones first."
+
+[[part.item]]
+title = "Silent when the engine is off"
+icon = "moon"
+text = "The readings of a stopped generator look strange and mean nothing. The system watches the run signal and only judges a generator that is running."
+
+[[part]]
+type = "text"
+title = "What is still missing"
+text = """
+I don't quote an accuracy here, because there is no honest one yet. A good score on simulated faults would prove little.
+
+The proof that counts is how early the system sees a fault that a technician later confirms. That needs a log of confirmed faults, and it is what I would build next.
+"""

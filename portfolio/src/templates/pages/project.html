@@ -1,0 +1,38 @@
+<section class="photo-band tone-{{ p.tone }} night" aria-labelledby="title">
+  {{ photo(p.photo, sizes=frame_sizes, cls="cover", alt="", eager=true) }}
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Where you are"><a href="{{ root }}">Home</a><span aria-hidden="true">/</span><a href="{{ root }}#work">Projects</a><span aria-hidden="true">/</span><span aria-current="page">{{ p.title }}</span></nav>
+    <h1 id="title">{{ p.title }}</h1>
+    <p class="lead">{{ p.lead }}</p>
+    {% if p.link %}
+    <p class="actions"><a class="btn" href="{{ p.link }}" rel="noopener">{{ icon("github") }} {{ p.link_text }}</a></p>
+    {% endif %}
+  </div>
+</section>
+
+<div class="wrap">
+  <dl class="about-it tone-{{ p.tone }}">
+    <div>{{ icon("user") }}<dt>My part</dt><dd>{{ p.my_part }}</dd></div>
+    <div>{{ icon("code") }}<dt>Built with</dt><dd>{{ p.tools | sentence }}</dd></div>
+    {% if p.scope %}
+    <div>{{ icon("layers") }}<dt>Scope</dt><dd>{{ p.scope }}</dd></div>
+    {% endif %}
+  </dl>
+</div>
+
+{% for part in p.part %}
+{% include "parts/part-" + part.type + ".html" %}
+{% endfor %}
+
+{% if next %}
+<section class="band cta" aria-labelledby="next-title">
+  <div class="wrap">
+    {{ photo(next.photo, sizes="(max-width: 860px) 100vw, 192px", cls="cta__pic", alt="") }}
+    <div class="cta__text">
+      <p>Next project</p>
+      <h2 id="next-title">{{ next.title }}</h2>
+    </div>
+    <p class="actions"><a class="btn" href="{{ root }}work/{{ next.slug }}/" aria-label="Case study: {{ next.title }}">Read it {{ icon("arrow") }}</a> <a class="btn btn--line" href="{{ root }}#work">All projects</a></p>
+  </div>
+</section>
+{% endif %}

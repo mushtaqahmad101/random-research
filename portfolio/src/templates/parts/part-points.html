@@ -1,0 +1,15 @@
+<section class="{{ part.band }}" aria-labelledby="{{ part.id }}">
+  <div class="wrap">
+    <div class="head"><h2 id="{{ part.id }}">{{ part.title }}</h2>{% if part.text %}{{ part.text | prose }}{% endif %}</div>
+    <div class="points tone-{{ p.tone }}" style="--cols: {{ grid(part.item, 3).cols }}">
+      {% for point in part.item %}
+      <article class="point">
+        {% if point.icon %}
+        <span class="tile-icon">{{ icon(point.icon) }}</span>
+        {% endif %}
+        <div><h3>{{ point.title }}</h3><p>{{ point.text }}</p></div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

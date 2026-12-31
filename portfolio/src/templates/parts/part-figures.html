@@ -1,0 +1,13 @@
+<section class="{{ part.band }}" aria-labelledby="{{ part.id }}">
+  <div class="wrap">
+    <div class="head"><h2 id="{{ part.id }}">{{ part.title }}</h2></div>
+    <dl class="figures" style="--cols: {{ grid(part.item, 4).cols }}">
+      {% for f in part.item %}
+      <div><dt>{{ f.label }}</dt><dd class="value">{{ f.value }}</dd></div>
+      {% endfor %}
+    </dl>
+    {% if part.note %}
+    <p class="note">{{ part.note }}</p>
+    {% endif %}
+  </div>
+</section>

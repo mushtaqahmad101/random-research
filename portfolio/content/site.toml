@@ -1,0 +1,38 @@
+# The settings of the whole website. After a change, run: python build.py
+
+[site]
+url = ""            # your web address, for example "https://mushtaqahmad.dev". Leave it empty until you have one.
+published = false   # false = search engines are asked not to list the site. Set it to true on the day you go live.
+
+[person]
+name = "Mushtaq Ahmad"
+role = "Data Scientist and AI Engineer"
+employer = "Nexalyze"
+university = "The Islamia University of Bahawalpur"
+email = "mushtaq.analytics@gmail.com"
+linkedin = "https://www.linkedin.com/in/mushtaqahmad01/"
+github = "https://github.com/mushtaqahmad101"
+cv = "Mushtaq-Ahmad-CV.pdf"
+
+# Title and short text that search engines and shared links show for each page.
+# A project page takes its texts from the project's own file.
+[page.home]
+title = "Mushtaq Ahmad | Data Scientist and AI Engineer"
+description = "Mushtaq Ahmad is a data scientist and AI engineer. Case studies in optimisation, anomaly detection, AI assistants and automated reporting, with live demos."
+
+[page.about]
+title = "About Mushtaq Ahmad | Data Scientist and AI Engineer"
+description = "The story, the way of working and the career so far of a data scientist and AI engineer with a degree in mathematics."
+
+[page.cv]
+title = "CV of Mushtaq Ahmad | Data Scientist and AI Engineer"
+description = "The CV of Mushtaq Ahmad: experience at Nexalyze, projects in machine learning and AI, skills from statistics to AI assistants, and a degree in mathematics."
+
+[page.contact]
+title = "Contact Mushtaq Ahmad | Data Scientist and AI Engineer"
+description = "Write to Mushtaq Ahmad or connect on LinkedIn and GitHub. With short answers to common questions about the work behind the projects."
+
+[page.lost]
+title = "Page not found | Mushtaq Ahmad"
+description = "This page does not exist."
+photo = "desk"

@@ -1,0 +1,10 @@
+title = "Repeatable training pipeline"
+order = 8
+big = false
+tone = "mint"
+icon = "repeat"
+photo = "code"
+card = "A machine-learning pipeline that tracks every step, setting and result, so any run can be repeated exactly. It uses the public Titanic data."
+tools = ["Python", "scikit-learn", "DVC", "Git"]
+link = "https://github.com/mushtaqahmad101/mlops-pipeline-using_dvc-aws"
+cv = ["Built an open training pipeline with DVC in which every step, setting and result is tracked."]

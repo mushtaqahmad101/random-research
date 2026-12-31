@@ -1,0 +1,38 @@
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="foot__me">
+      <a class="brand" href="{{ root }}">{% include "logo.svg" %}<span class="brand__text"><b>{{ person.name }}</b><small>{{ person.role }}</small></span></a>
+      <p>The personal portfolio of a data scientist and AI engineer who started in mathematics.</p>
+    </div>
+    <div class="foot__contact">
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:{{ person.email }}">{{ person.email | breakable }}</a></li>
+        <li><a href="{{ person.linkedin }}" rel="me noopener">LinkedIn</a></li>
+        <li><a href="{{ person.github }}" rel="me noopener">GitHub</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Projects</h2>
+      <ul>
+        {% for p in case_studies %}
+        {% if loop.index <= 6 %}
+        <li><a href="{{ root }}work/{{ p.slug }}/">{{ p.title }}</a></li>
+        {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h2>More</h2>
+      <ul>
+        <li><a href="{{ root }}#skills">Skills</a></li>
+        <li><a href="{{ root }}about/">About me</a></li>
+        <li><a href="{{ root }}cv/">CV</a></li>
+        <li><a href="{{ root }}contact/">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot__end"><div class="wrap">
+    <p>© {{ year }} {{ person.name }}</p>
+  </div></div>
+</footer>

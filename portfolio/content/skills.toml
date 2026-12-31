@@ -1,0 +1,63 @@
+# One [[skill]] = one card on the home page. Copy a block to add one. The rows adjust by themselves.
+#   tone     one of: sky, mint, peach, rose, lilac, slate
+#   icon     a name from src/img/icons.svg
+#   used_in  the projects that prove it: the file names in content/projects/ without .toml
+
+# These are on the CV, but not in a project on this site:
+also = ["SQL", "Optuna", "MLflow", "Excel"]
+
+[[skill]]
+name = "Optimisation"
+tone = "mint"
+icon = "target"
+text = "Finding the best decision with forecasts and exact methods instead of trial and error."
+tools = ["NumPy", "SciPy", "dynamic programming", "simulation"]
+used_in = ["cooling-tower-optimiser"]
+
+[[skill]]
+name = "Machine learning"
+tone = "mint"
+icon = "trend"
+text = "Models that predict, and that have to beat a simple method before they are used."
+tools = ["scikit-learn", "Random Forest", "ridge regression", "time series"]
+used_in = ["cooling-tower-optimiser", "generator-fault-detection"]
+
+[[skill]]
+name = "Anomaly detection"
+tone = "mint"
+icon = "network"
+text = "Neural networks that learn what normal looks like, and alarms that explain themselves."
+tools = ["TensorFlow", "Keras", "autoencoders", "extreme value theory"]
+used_in = ["generator-fault-detection"]
+
+[[skill]]
+name = "Computer vision"
+tone = "mint"
+icon = "camera"
+text = "Models that read photos, to recognise a disease or to find a defect."
+tools = ["PyTorch", "ResNet50", "DINOv2", "OpenCV"]
+used_in = ["visual-defect-inspection", "plant-disease-detection"]
+
+[[skill]]
+name = "AI assistants"
+tone = "mint"
+icon = "chat"
+text = "Language models that plan and explain, while ordinary code does the calculating."
+tools = ["LangGraph", "LangChain", "Pydantic", "open-weight models"]
+used_in = ["energy-chat-assistant"]
+
+[[skill]]
+name = "Data and reporting"
+tone = "mint"
+icon = "database"
+text = "From scattered exports to clean tables, clear charts and a finished report."
+tools = ["pandas", "MongoDB", "Playwright", "Plotly", "Power BI"]
+used_in = ["seo-reporting-tool"]
+
+[[skill]]
+name = "Testing and running it"
+tone = "mint"
+icon = "shield"
+text = "Code that is tested, repeatable and easy for someone else to start."
+tools = ["pytest", "Docker", "Git", "DVC", "Flask", "Streamlit"]
+used_in = ["energy-chat-assistant", "generator-fault-detection", "training-pipeline"]

@@ -1,0 +1,8 @@
+<div class="rail">
+    <ul class="wrap facts">
+      <li>{{ icon("briefcase") }} {{ home.job }}{% if home.since %} {{ home.since }}{% endif %}</li>
+      {% for line in home.line %}
+      <li>{{ icon(line.icon) }} {{ line.text }}</li>
+      {% endfor %}
+    </ul>
+  </div>

@@ -1,0 +1,10 @@
+title = "Plant disease detection"
+order = 6
+big = false
+tone = "mint"
+icon = "leaf"
+photo = "code"
+card = "A web app that looks at a photo of corn, potato, rice or wheat, recognises eight common diseases or a healthy plant, and suggests a treatment. It builds on a pre-trained neural network."
+tools = ["Python", "PyTorch", "ResNet50", "Flask"]
+link = "https://github.com/mushtaqahmad101/Plants-Diseases-Detection-and-Solution-Recommendation"
+cv = ["Built a web app that recognises eight crop diseases in photos, with a pre-trained ResNet50 adapted in PyTorch."]

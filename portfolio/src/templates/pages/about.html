@@ -1,0 +1,61 @@
+<section class="hero hero--about night" aria-labelledby="title">
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <p class="hello">About me</p>
+      <h1 id="title">{{ about.title }}</h1>
+      <p class="lead">{{ about.lead }}</p>
+      <p class="actions"><a class="btn" href="{{ root }}#work">See my projects {{ icon("arrow") }}</a> <a class="btn btn--line" href="{{ root }}contact/">{{ icon("mail") }} Write to me</a> <span class="actions__links"><a class="round" href="{{ person.linkedin }}" rel="me noopener" aria-label="LinkedIn profile">{{ icon("linkedin") }}</a> <a class="round" href="{{ person.github }}" rel="me noopener" aria-label="GitHub profile">{{ icon("github") }}</a></span></p>
+    </div>
+    {% include "parts/portrait.html" %}
+  </div>
+  {% include "parts/facts.html" %}
+</section>
+
+<section class="band" aria-labelledby="story">
+  <div class="wrap story">
+    <div class="story__text">
+      <h2 id="story">{{ about.story_title }}</h2>
+      <div class="prose">{{ about.story | prose }}</div>
+      {% if about.quote %}
+      <blockquote class="quote">{{ about.quote }}</blockquote>
+      {% endif %}
+    </div>
+    <dl class="tiles">
+      {% for t in about.tile %}
+      <div class="tone-{{ t.tone }}">{% if t.photo %}{{ photo(t.photo, sizes="320px", alt="") }}{% endif %}<dt>{{ t.label }}</dt><dd class="value">{{ t.value }}</dd></div>
+      {% endfor %}
+    </dl>
+  </div>
+</section>
+
+<section class="band band--alt" aria-labelledby="ways">
+  <div class="wrap">
+    <div class="head"><h2 id="ways">{{ about.ways_title }}</h2>{% if about.ways_text %}<p>{{ about.ways_text }}</p>{% endif %}</div>
+    <div class="minis minis--row" style="--cols: {{ grid(about.way, 4).cols }}">
+      {% for c in about.way %}
+      {% include "parts/photo-card.html" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="career">
+  <div class="wrap split">
+    <div class="split__head"><h2 id="career">Work and education</h2><a class="btn btn--line" href="{{ root }}cv/">{{ icon("file") }} See my full CV</a></div>
+    <ol class="timeline">
+      {% for t in career %}
+      <li class="tone-{{ t.tone }}">
+        <span class="tile-icon">{{ icon(t.icon) }}</span>
+        <p class="timeline__when">{{ t.start }} to {{ t.end }}</p>
+        <h3>{{ t.title }}</h3>
+        <p class="timeline__at">{{ t.at }}{% if t.grade %}, {{ t.grade }}{% endif %}</p>
+        {% if t.text %}
+        <p>{{ t.text }}</p>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+{% include "parts/cta.html" %}

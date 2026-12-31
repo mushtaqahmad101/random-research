@@ -1,0 +1,73 @@
+# The texts of the home page. The projects and skills on it come from content/projects/ and content/skills.toml.
+
+hello = "Hi, I'm Mushtaq Ahmad"
+title = "I build AI that shows its work"
+lead = "Data scientist and AI engineer working on forecasting, optimisation, anomaly detection and AI assistants whose answers you can check."
+
+# The line of facts at the lower edge of the top section, also on the About page
+job = "Data Scientist and AI Engineer"
+
+[[line]]
+icon = "cap"
+text = "BS Mathematics, CGPA 3.55/4.00"
+
+[[line]]
+icon = "globe"
+text = "English and Urdu"
+
+# The four photo cards beside "I came to AI through mathematics". {email} is replaced by your address from site.toml.
+[[card]]
+title = "Education"
+text = "BS Mathematics from The Islamia University of Bahawalpur, CGPA 3.55/4.00."
+tone = "mint"
+icon = "cap"
+photo = "maths"
+link = "about/#career"
+
+[[card]]
+title = "Experience"
+text = "Data Scientist and AI Engineer. At Nexalyze since July 2024, where I started as an intern."
+tone = "mint"
+icon = "briefcase"
+photo = "office"
+link = "cv/"
+
+[[card]]
+title = "What I build"
+text = "Forecasts, optimisers, anomaly detection, AI assistants and automated reports, in Python."
+tone = "mint"
+icon = "code"
+photo = "code"
+link = "#work"
+
+[[card]]
+title = "Contact"
+text = "{email}. I'm happy to talk about my projects and the methods behind them."
+tone = "mint"
+icon = "mail"
+photo = "laptop"
+link = "contact/"
+
+[projects]
+title = "Systems I built at Nexalyze"
+text = "Client names, real data and business results stay private, so the demos use invented data."
+
+[demos]
+title = "Try the ideas yourself"
+text = "Each demo is new code that runs in your browser with invented data. Nothing you type leaves this page."
+
+[small]
+title = "Smaller projects"
+
+[skills]
+title = "What I work with"
+text = "I used each of these in a project on this page. The links show where."
+
+[about]
+title = "I came to AI through mathematics"
+lead = "My degree is in mathematics, and it still shapes how I work. I start from the statistics, then add machine learning only where tests show that it helps."
+text = "At Nexalyze I take projects from raw data to a working tool. I want to keep doing exactly that, on harder and more interesting problems."
+
+[contact]
+title = "Questions about my work?"
+text = "Email is the quickest way to reach me."

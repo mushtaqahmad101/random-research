@@ -1,0 +1,9 @@
+title = "Sensor data check"
+order = 7
+big = false
+tone = "mint"
+icon = "gauge"
+photo = "network"
+card = "Every five minutes a Random Forest predicts the next reading of a sensor from the last ten. Nonsense readings are replaced with the middle value of the last six good ones."
+tools = ["Python", "scikit-learn", "MQTT", "MongoDB"]
+cv = ["Built a check that replaces impossible readings of a level sensor, with a Random Forest that predicts the next value."]

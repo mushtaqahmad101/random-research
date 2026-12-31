@@ -1,0 +1,84 @@
+# TO ADD A PROJECT
+#   1. Copy this file and give the copy a name such as wind-farm-forecast.toml
+#      The name becomes the web address: /work/wind-farm-forecast/
+#   2. Fill it in. Remove the # in front of a line to use it.
+#   3. Run: python build.py
+# The card, the page, the demo tab, the footer link, the "next project" link and the CV entry appear by themselves.
+# If something is missing or misspelled, the build tells you which line to fix. Files that start with _ are ignored.
+
+title = "Name of the project"
+kind = "Machine learning"     # one to three words, shown on the photo of the card
+order = 9                     # place in the row, 1 comes first
+# big = false                 # add this line for a small card without its own page
+# hidden = true               # add this line to keep the project off the site for now
+tone = "mint"                 # colour: the site uses mint everywhere; sky, peach, rose, lilac and slate also work
+icon = "target"               # a name from src/img/icons.svg
+photo = "code"                # a name from content/photos.toml
+card = "One or two sentences for the card."
+tools = ["Python", "pandas"]
+# link = "https://github.com/…"   # a public address, if there is one
+
+# Exactly three facts for a large card, or leave this out. "short" is the label on the card, up to 12 letters
+facts = [
+  { value = "95%", label = "what this number means", short = "Short label" },
+  { value = "3", label = "what this number means" },
+  { value = "10", label = "what this number means" },
+]
+
+# These lines are needed when the project has its own page, so when there is at least one [[part]] below
+lead = "Two or three sentences under the title."
+description = "One or two sentences for search engines, below 200 letters."
+my_part = "What you did yourself, and what colleagues did."
+scope = "How big it is"
+cv = ["One line for your CV."]
+
+# The parts of the page, in the order you want. There are five kinds.
+[[part]]
+type = "text"
+title = "The problem"
+text = """
+First paragraph.
+
+Second paragraph with a [link](https://example.com).
+"""
+
+[[part]]
+type = "steps"
+title = "How it works"
+
+[[part.item]]
+title = "First step"
+text = "What happens here."
+
+[[part.item]]
+title = "Second step"
+text = "What happens here."
+
+[[part]]
+type = "points"
+title = "Decisions that shaped it"
+
+[[part.item]]
+title = "A decision"
+icon = "target"
+text = "Why you made it."
+
+[[part.item]]
+title = "Another decision"
+icon = "shield"
+text = "Why you made it."
+
+[[part]]
+type = "figures"
+title = "Results"
+
+[[part.item]]
+value = "95%"
+label = "what this number means"
+
+# The fifth kind is "demo". It shows a file from src/js/demos/:
+# [[part]]
+# type = "demo"
+# file = "cooling"
+# title = "Try it"
+# text = "What to do."

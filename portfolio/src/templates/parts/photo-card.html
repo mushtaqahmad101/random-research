@@ -1,0 +1,5 @@
+<article class="card card--tint tone-{{ c.tone }}">
+  <div class="card__pic">{{ photo(c.photo, sizes="(max-width: 560px) 92vw, 460px", alt="") }}</div>
+  <h3><span class="badge">{{ icon(c.icon) }}</span>{% if c.link %}<a class="cover-link" href="{{ root }}{{ c.link }}">{{ c.title }}</a>{% else %}{{ c.title }}{% endif %}</h3>
+  <p>{{ c.text }}</p>
+</article>

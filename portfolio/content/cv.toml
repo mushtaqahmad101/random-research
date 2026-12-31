@@ -1,0 +1,80 @@
+# The CV page, the CV as a PDF and the career on the About page.
+# Newest entry first. After a change, make a new PDF with: python build.py --export
+# Projects on the CV come from the "cv" lines in the project files.
+
+summary = "Data scientist and AI engineer with a degree in mathematics. I build forecasting, optimisation and anomaly detection models and AI assistants, and I take projects from raw data to a working tool."
+photo = "code"
+interests = ["Reading", "new technology", "sport", "travelling", "gardening"]
+
+[[job]]
+title = "Data Scientist and AI Engineer"
+at = "Nexalyze"
+start = "Oct 2024"
+end = "present"
+text = "Optimisation, anomaly detection and AI assistants, from raw data to a working tool."
+points = [
+  "Build machine-learning and optimisation systems in Python.",
+  "Develop anomaly detection from high-frequency sensor data.",
+  "Build AI assistants with LangChain and LangGraph that answer questions about energy data.",
+  "Cover the whole path: checking data, building features, training, evaluation and deployment with Docker.",
+]
+
+[[job]]
+title = "Intern Data Scientist"
+at = "Nexalyze"
+start = "Jul 2024"
+end = "Sep 2024"
+text = "Cleaned and explored real production data, compared models and built dashboards."
+points = [
+  "Cleaned and explored production data and built statistical models.",
+  "Trained and compared supervised and unsupervised models for regression and classification.",
+  "Made charts and dashboards with Matplotlib, Seaborn and pandas.",
+]
+
+[[education]]
+title = "BS Mathematics"
+at = "The Islamia University of Bahawalpur"
+start = "Sep 2019"
+end = "May 2023"
+grade = "CGPA 3.55 out of 4.00"
+text = "Probability, statistics, linear algebra, numerical analysis, operations research, discrete structures and graph theory, calculus and differential equations."
+
+[[course]]
+title = "Data Science and Machine Learning Bootcamp"
+at = "Knowledge Streams"
+start = "Oct 2024"
+end = "Dec 2024"
+
+[[course]]
+title = "Python Crash Course for Data Science"
+at = "PNY Trainings"
+start = "Nov 2023"
+end = "Mar 2024"
+
+[[skill_group]]
+name = "Programming and data"
+items = ["Python", "SQL", "pandas", "NumPy", "REST APIs", "FastAPI", "Git and GitHub"]
+
+[[skill_group]]
+name = "Machine learning"
+items = ["scikit-learn", "regression", "classification", "forecasting", "feature engineering", "time series", "anomaly detection"]
+
+[[skill_group]]
+name = "Deep learning and AI assistants"
+items = ["PyTorch", "TensorFlow", "natural language processing", "computer vision", "LangChain", "LangGraph"]
+
+[[skill_group]]
+name = "Models in practice"
+items = ["cross-validation", "error analysis", "Optuna", "Docker", "MLflow", "DVC"]
+
+[[skill_group]]
+name = "Analysis and reporting"
+items = ["statistics", "Matplotlib", "Seaborn", "Plotly", "Power BI", "Excel"]
+
+[[language]]
+name = "English"
+level = "professional"
+
+[[language]]
+name = "Urdu"
+level = "mother tongue"

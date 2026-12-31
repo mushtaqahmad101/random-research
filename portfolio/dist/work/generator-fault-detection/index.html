@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anomaly detection system | Mushtaq Ahmad</title>
+<meta name="description" content="Three models learn what normal sensor data looks like, raise an alarm when the readings stop fitting together and name the sensors behind it. With a live demo.">
+<meta name="author" content="Mushtaq Ahmad">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mushtaq Ahmad">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Anomaly detection system | Mushtaq Ahmad">
+<meta property="og:description" content="Three models learn what normal sensor data looks like, raise an alarm when the readings stop fitting together and name the sensors behind it. With a live demo.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1f13">
+<script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t})()</script>
+<link rel="icon" href="../../favicon.ico?v=3" sizes="32x32">
+<link rel="icon" href="../../icon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=3">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preload" href="../../assets/909cbde5/fonts/sofia-sans-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/909cbde5/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/909cbde5/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/909cbde5/css/site.css">
+<link rel="stylesheet" href="../../assets/909cbde5/css/demos.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Anomaly detection system","description":"Three models learn what normal sensor data looks like, raise an alarm when the readings stop fitting together and name the sensors behind it. With a live demo.","inLanguage":"en","author":{"@type":"Person","@id":"#me","name":"Mushtaq Ahmad","jobTitle":"Data Scientist and AI Engineer","worksFor":{"@type":"Organization","name":"Nexalyze"},"alumniOf":{"@type":"CollegeOrUniversity","name":"The Islamia University of Bahawalpur"},"knowsAbout":["Optimisation","Machine learning","Anomaly detection","Computer vision","AI assistants","Data and reporting","Testing and running it"],"sameAs":["https://www.linkedin.com/in/mushtaqahmad01/","https://github.com/mushtaqahmad101"]}}]}</script>
+</head>
+<body class="page-work">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top night" id="top">
+  <div class="wrap top__row">
+    <a class="brand" href="../../"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19" fill="currentColor"/><path d="M9.6 28.4 14.4 12.6 20 22.8 25.6 12.6 30.4 28.4" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff"><circle cx="9.6" cy="28.4" r="2.5"/><circle cx="14.4" cy="12.6" r="2.5"/><circle cx="25.6" cy="12.6" r="2.5"/><circle cx="30.4" cy="28.4" r="2.5"/></g><circle cx="20" cy="22.8" r="3.5" fill="#60c17c"/></svg>
+<span class="brand__text"><b>Mushtaq Ahmad</b><small>Data Scientist and AI Engineer</small></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-btn__icon" aria-hidden="true"></span><span>Menu</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="Main">
+        <a href="../../">Home</a>
+        <a href="../../#work" aria-current="true">Projects</a>
+        <a href="../../#skills">Skills</a>
+        <a href="../../about/">About</a>
+        <a href="../../cv/">CV</a>
+      </nav>
+      <div class="top__end">
+        <a class="round" href="https://www.linkedin.com/in/mushtaqahmad01/" rel="me noopener" aria-label="LinkedIn profile"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/909cbde5/img/icons.svg#linkedin"/></svg></a>
+        <a class="round" href="https://github.com/mushtaqahmad101" rel="me noopener" aria-label="GitHub profile"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/909cbde5/img/icons.svg#github"/></svg></a>
+        <button class="round theme" type="button" aria-label="Switch to night colours"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/909cbde5/img/icons.svg#sun"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/909cbde5/img/icons.svg#moon"/></svg></button>
+        <a class="btn btn--small" href="../../contact/">Contact me</a>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="photo-band tone-mint night" aria-labelledby="title">
+  <img class="cover" src="../../assets/909cbde5/img/photos/signal-635ffa-800.webp" srcset="../../assets/909cbde5/img/photos/signal-635ffa-480.webp 480w, ../../assets/909cbde5/img/photos/signal-635ffa-800.webp 800w, ../../assets/909cbde5/img/photos/signal-635ffa-1200.webp 1200w, ../../assets/909cbde5/img/photos/signal-635ffa-1800.webp 1800w" sizes="(max-width: 860px) 100vw, 644px" width="1200" height="800" fetchpriority="high" style="object-position: 50% 78%" alt="">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Where you are"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../#work">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Anomaly detection system</span></nav>
+    <h1 id="title">Anomaly detection system</h1>
+    <p class="lead">Three models learn what normal looks like from the sensor data of a generator. When the readings stop fitting together, the system raises an alarm and names the sensors behind it.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <dl class="about-it tone-mint">
+    <div><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/909cbde5/img/icons.svg#user"/></svg><dt>My part</dt><dd>The models, the scoring and the diagnosis. A colleague added the live status feed.</dd></div>
+    <div><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/909cbde5/img/icons.svg#code"/></svg><dt>Built with</dt><dd>Python, TensorFlow, Keras, scikit-learn, SciPy, MongoDB, Flask, Docker</dd></div>
+    <div><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/909cbde5/img/icons.svg#layers"/></svg><dt>Scope</dt><dd>Three models that run side by side while the generator is on</dd></div>
+  </dl>
+</div>
+
+<section class="band" aria-labelledby="part-1">
+  <div class="wrap">
+    <div class="demo demo--top is-on tone-mint">
+<div class="demo__side">
+  <h2 id="part-1">Damage it yourself</h2>
+  <div class="demo__words">
+  <p>Pick a part and watch the score climb. The alarm names the part to check, often before any single sensor looks alarming.</p>
+<p>Then change the load. Every reading moves, and the alarm stays silent, because the pattern still fits.</p>
+  <p class="hint">The generator is simulated. To learn in a few milliseconds in your browser, the demo uses principal component analysis, a simpler relative of the autoencoders in the real system.</p>
+  </div>
+</div>
+<div class="demo__main" data-demo="generator"><p class="fallback">This demo runs in the browser and needs JavaScript. Everything it shows is also explained in the text.</p></div>
+    </div>
+  </div>
+</section>
+<section class="band band--alt" aria-labelledby="part-2">
+  <div class="wrap">
+    <div class="demo demo--top is-on tone-mint">
+<div class="demo__side">
+  <h2 id="part-2">Why a fixed limit is blind</h2>
+  <div class="demo__words">
+  <p>An exhaust at 480 °C is normal at full load. At half load it is a warning.</p>
+<p>A fixed limit has to sit above everything that can be normal, so it only reacts when a fault is already severe. Here every reading from the worn injector stays below the limit.</p>
+<p>Look at load and temperature together, and the same fault is easy to see. My system does this with all sensors at once.</p>
+  <p class="hint">Simulated readings from the demo generator.</p>
+  </div>
+</div>
+<div class="demo__main" data-demo="generator-limits"><p class="fallback">This demo runs in the browser and needs JavaScript. Everything it shows is also explained in the text.</p></div>
+    </div>
+  </div>
+</section>
+<section class="band" aria-labelledby="part-3">
+  <div class="wrap">
+    <div class="head"><h2 id="part-3">Three models, side by side</h2></div>
+    <div class="points tone-mint" style="--cols: 3">
+      <article class="point">
+        <span class="tile-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/909cbde5/img/icons.svg#pulse"/></svg></span>
+        <div><h3>Electrical model</h3><p>A neural network, an autoencoder, that knows how voltage, current, power and frequency belong together when all is well.</p></div>
+      </article>
+      <article class="point">
+        <span class="tile-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/909cbde5/img/icons.svg#gauge"/></svg></span>
+        <div><h3>Engine model</h3><p>A second autoencoder that does the same for speed, pressure, temperature and torque.</p></div>
+      </article>
+      <article class="point">
+        <span class="tile-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/909cbde5/img/icons.svg#trend"/></svg></span>
+        <div><h3>Power and fuel model</h3><p>Two Random Forests that predict how much power the generator should give and how much fuel it should burn.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="band band--alt" aria-labelledby="part-4">
+  <div class="wrap">
+    <div class="head"><h2 id="part-4">What the two autoencoders do with each reading</h2></div>
+    <ol class="flow tone-mint" style="--cols: 4">
+      <li>
+        <h3>Rebuild it</h3>
+        <p>The network squeezes the reading into a few numbers and rebuilds it. It only learned healthy readings, so it fails at strange ones.</p>
+      </li>
+      <li>
+        <h3>Score it</h3>
+        <p>One score says how far the reading is from the healthy pattern, another how unusual its place in the pattern is. Fisher&#x27;s method joins the two.</p>
+      </li>
+      <li>
+        <h3>Compare it</h3>
+        <p>Three alarm levels, from &quot;keep an eye on it&quot; to &quot;check it now&quot;. All three are measured on healthy running.</p>
+      </li>
+      <li>
+        <h3>Explain it</h3>
+        <p>Every alarm lists the sensors that caused it and how much each one contributed, so a technician knows where to start.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+<section class="band" aria-labelledby="part-5">
+  <div class="wrap">
+    <div class="head"><h2 id="part-5">Four decisions that shaped it</h2></div>
+    <div class="points tone-mint" style="--cols: 2">
+      <article class="point">
+        <span class="tile-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/909cbde5/img/icons.svg#shield"/></svg></span>
+        <div><h3>Learn healthy, not broken</h3><p>Real faults are rare, and no two look the same. Healthy readings are plentiful. So the models only learn normal running and report whatever doesn&#x27;t fit.</p></div>
+      </article>
+      <article class="point">
+        <span class="tile-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/909cbde5/img/icons.svg#target"/></svg></span>
+        <div><h3>The strictest limit comes from statistics</h3><p>A limit set by feeling is either too nervous or too late. I fitted the rarest healthy scores with extreme value theory and put the limit where a healthy generator lands about once in 1,000 readings.</p></div>
+      </article>
+      <article class="point">
+        <span class="tile-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/909cbde5/img/icons.svg#search"/></svg></span>
+        <div><h3>No alarm without a reason</h3><p>&quot;Something is wrong&quot; doesn&#x27;t help anyone. Each alarm splits its score into the share of every sensor and shows the largest ones first.</p></div>
+      </article>
+      <article class="point">
+        <span class="tile-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/909cbde5/img/icons.svg#moon"/></svg></span>
+        <div><h3>Silent when the engine is off</h3><p>The readings of a stopped generator look strange and mean nothing. The system watches the run signal and only judges a generator that is running.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="band band--alt" aria-labelledby="part-6">
+  <div class="wrap split">
+    <h2 id="part-6">What is still missing</h2>
+    <div class="prose"><p>I don&#x27;t quote an accuracy here, because there is no honest one yet. A good score on simulated faults would prove little.</p>
+<p>The proof that counts is how early the system sees a fault that a technician later confirms. That needs a log of confirmed faults, and it is what I would build next.</p></div>
+  </div>
+</section>
+
+<section class="band cta" aria-labelledby="next-title">
+  <div class="wrap">
+    <img class="cta__pic" src="../../assets/909cbde5/img/photos/report-d8f9fa-800.webp" srcset="../../assets/909cbde5/img/photos/report-d8f9fa-480.webp 480w, ../../assets/909cbde5/img/photos/report-d8f9fa-800.webp 800w, ../../assets/909cbde5/img/photos/report-d8f9fa-1200.webp 1200w, ../../assets/909cbde5/img/photos/report-d8f9fa-1800.webp 1800w" sizes="(max-width: 860px) 100vw, 192px" width="1200" height="800" loading="lazy" decoding="async" alt="">
+    <div class="cta__text">
+      <p>Next project</p>
+      <h2 id="next-title">Automated reporting tool</h2>
+    </div>
+    <p class="actions"><a class="btn" href="../../work/seo-reporting-tool/" aria-label="Case study: Automated reporting tool">Read it <svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/909cbde5/img/icons.svg#arrow"/></svg></a> <a class="btn btn--line" href="../../#work">All projects</a></p>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="foot__me">
+      <a class="brand" href="../../"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19" fill="currentColor"/><path d="M9.6 28.4 14.4 12.6 20 22.8 25.6 12.6 30.4 28.4" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff"><circle cx="9.6" cy="28.4" r="2.5"/><circle cx="14.4" cy="12.6" r="2.5"/><circle cx="25.6" cy="12.6" r="2.5"/><circle cx="30.4" cy="28.4" r="2.5"/></g><circle cx="20" cy="22.8" r="3.5" fill="#60c17c"/></svg>
+<span class="brand__text"><b>Mushtaq Ahmad</b><small>Data Scientist and AI Engineer</small></span></a>
+      <p>The personal portfolio of a data scientist and AI engineer who started in mathematics.</p>
+    </div>
+    <div class="foot__contact">
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:mushtaq.analytics@gmail.com">mushtaq.analytics<wbr>@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/mushtaqahmad01/" rel="me noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/mushtaqahmad101" rel="me noopener">GitHub</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Projects</h2>
+      <ul>
+        <li><a href="../../work/energy-chat-assistant/">AI data assistant</a></li>
+        <li><a href="../../work/cooling-tower-optimiser/">Optimisation engine</a></li>
+        <li><a href="../../work/generator-fault-detection/">Anomaly detection system</a></li>
+        <li><a href="../../work/seo-reporting-tool/">Automated reporting tool</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>More</h2>
+      <ul>
+        <li><a href="../../#skills">Skills</a></li>
+        <li><a href="../../about/">About me</a></li>
+        <li><a href="../../cv/">CV</a></li>
+        <li><a href="../../contact/">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot__end"><div class="wrap">
+    <p>© 2026 Mushtaq Ahmad</p>
+  </div></div>
+</footer>
+<script type="module" src="../../assets/909cbde5/js/site.js"></script>
+<script type="module" src="../../assets/909cbde5/js/demos.js"></script>
+</body>
+</html>

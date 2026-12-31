@@ -1,0 +1,124 @@
+# Every photo on the site. The name in [brackets] is what you use in the other files.
+#
+# A photo from Unsplash: give its "id" (the part of the picture address that starts with "photo-").
+#   Until it is saved in src/img/photos/, pages load it straight from Unsplash. To save all of them: python build.py --save
+# Your own picture: put it in src/img/photos/ and give its name, for example  file = "my-plant.jpg"
+#
+# "alt" describes the photo for people who can't see it. "focus" is the spot that must stay visible when it is cut.
+# Photos that no page uses stay in this list, so you can switch to them. They are not copied to the site.
+# "page" and "by" are only a note for you, of where a photo comes from. The site does not show them.
+# All photos below are free to use under the Unsplash License: https://unsplash.com/license
+
+[plant]
+id = "photo-1588011930968-eadac80e6a5a"
+page = "https://unsplash.com/photos/u13zBF4r56A"
+by = "Maksym Kaharlytskyi"
+alt = "Tall red and white chimneys and pipework of an industrial plant, lit up against a deep blue evening sky"
+focus = "62% 50%"
+
+[cooling]
+id = "photo-1773391558758-3390ff3b726d"
+page = "https://unsplash.com/photos/sfnjY13tqn8"
+by = "Wolfgang Weiser"
+alt = "A cooling tower beside a concrete hall with three large round fans"
+focus = "50% 86%"
+
+[meters]
+id = "photo-1604177420682-0c840feb01de"
+page = "https://unsplash.com/photos/0MKzwPmehRE"
+by = "Jon Moore"
+alt = "A wall of electricity meters in neat rows"
+
+[engine]
+id = "photo-1554231063-fef7ed86c0b7"
+page = "https://unsplash.com/photos/xnqvX5u-ZGQ"
+by = "Wolfgang Rottmann"
+alt = "Close view of a blue-grey diesel engine with pipes and fuel lines"
+
+[report]
+id = "photo-1504868584819-f8e8b4b6d7e3"
+page = "https://unsplash.com/photos/mcSDtbWXUZU"
+by = "Lukas Blazek"
+alt = "A laptop showing charts and a map of website visitors"
+
+[tanks]
+id = "photo-1795392904009-8ecb384673cd"
+page = "https://unsplash.com/photos/1lyJZN_8DjI"
+by = "Johan Putter"
+alt = "A row of tall grey storage tanks behind round cream tanks, under a blue sky with heavy clouds"
+focus = "60% 82%"
+
+[code]
+id = "photo-1515879218367-8466d910aaa4"
+page = "https://unsplash.com/photos/ieic5Tq8YMk"
+by = "Chris Ried"
+alt = "Python code on a dark screen"
+
+[maths]
+id = "photo-1758685734312-5134968399a8"
+page = "https://unsplash.com/photos/NpHSRakEYPM"
+by = "Vitaly Gariev"
+alt = "A hand writing an integral on a blackboard full of formulas"
+
+[control]
+id = "photo-1639313521811-fdfb1c040ddb"
+page = "https://unsplash.com/photos/p7Bfwn_VKRQ"
+by = "Miha Meglic"
+alt = "A bright control room with a long desk, screens and walls full of instruments"
+
+[pipes]
+id = "photo-1795350724738-6a3e4e54a92e"
+page = "https://unsplash.com/photos/O1hTY20ELmM"
+by = "Paréj Richárd"
+alt = "Insulated pipes with blue valves, pumps and pressure gauges in a machine room"
+
+[office]
+id = "photo-1497215728101-856f4ea42174"
+page = "https://unsplash.com/photos/VWcPlbHglYc"
+by = "Alesia Kazantceva"
+alt = "A laptop on a long desk by tall windows, with a large green plant"
+
+[desk]
+id = "photo-1537432376769-00f5c2f4c8d2"
+page = "https://unsplash.com/photos/EJMTKCZ00I0"
+by = "Pakata Goh"
+alt = "A monitor and a laptop with code on a white desk, beside headphones and a keyboard"
+
+[monitors]
+id = "photo-1545665277-5937489579f2"
+page = "https://unsplash.com/photos/BMnhuwFYr7w"
+by = "Joshua Aragon"
+alt = "A wide monitor full of code above a laptop on a desk"
+
+[laptop]
+id = "photo-1499673610122-01c7122c5dcb"
+page = "https://unsplash.com/photos/iOykDIkZLQw"
+by = "Goran Ivos"
+alt = "A laptop with code on a desk, beside a plant and a pair of glasses"
+focus = "50% 62%"
+
+[lights]
+id = "photo-1488229297570-58520851e868"
+page = "https://unsplash.com/photos/LqKhnDzSF-8"
+by = "Joshua Sortino"
+alt = "Thousands of small lights that run towards a bright centre"
+
+[dashboard]
+id = "photo-1551288049-bebda4e38f71"
+page = "https://unsplash.com/photos/JKUTrJ4vK00"
+by = "Luke Chesser"
+alt = "A dark screen with bar charts and curves"
+focus = "50% 40%"
+
+[signal]
+id = "photo-1518186285589-2f7649de83e0"
+page = "https://unsplash.com/photos/dBI_My696Rk"
+by = "Chris Liverani"
+alt = "A screen with a white curve on a fine grid"
+focus = "50% 78%"
+
+[network]
+id = "photo-1558494949-ef010cbdcc31"
+page = "https://unsplash.com/photos/M5tzZtFCOfs"
+by = "Taylor Vick"
+alt = "Network cables in a server rack"

@@ -1,0 +1,12 @@
+<section class="{{ part.band }}" aria-labelledby="{{ part.id }}">
+  <div class="wrap">
+    {% set demo = part %}
+    {% set level = "h2" %}
+    {% set title_id = part.id %}
+    {% set more = "" %}
+    {% set picture = "" %}
+    <div class="demo demo--top is-on tone-{{ p.tone }}">
+      {% include "parts/demo.html" %}
+    </div>
+  </div>
+</section>

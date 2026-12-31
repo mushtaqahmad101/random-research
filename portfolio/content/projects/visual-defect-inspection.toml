@@ -1,0 +1,9 @@
+title = "Visual defect inspection"
+order = 5
+big = false
+tone = "mint"
+icon = "camera"
+photo = "code"
+card = "Checks a product from three photos. One model names the type of defect. Two others learn only from good examples, so they can flag defects they were never shown."
+tools = ["Python", "PyTorch", "DINOv2", "PatchCore", "OpenCV"]
+cv = ["Built models that find and name product defects in photos from three sides, and others that learn from good examples only."]

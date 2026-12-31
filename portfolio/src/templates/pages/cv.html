@@ -1,0 +1,98 @@
+<section class="photo-band photo-band--low no-print night" aria-label="Curriculum vitae">
+  {{ photo(cv.photo, sizes=frame_sizes, cls="cover", alt="", eager=true) }}
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Where you are"><a href="{{ root }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">CV</span></nav>
+    <p class="as-title num">Curriculum vitae</p>
+    <p class="actions"><a class="btn" href="{{ root }}{{ person.cv }}" download>{{ icon("download") }} Download as PDF</a> <button class="btn btn--line" type="button" data-print>{{ icon("file") }} Print</button></p>
+  </div>
+</section>
+
+<div class="band band--alt cv-band">
+  <article class="cv wrap">
+    <header class="cv__top">
+      <div>
+        <h1>{{ person.name }}</h1>
+        <p class="cv__role num">{{ person.role }}</p>
+      </div>
+      <ul class="cv__contact">
+        <li><a href="mailto:{{ person.email }}">{{ person.email }}</a></li>
+        <li><a href="{{ person.linkedin }}" rel="me noopener">{{ person.linkedin | short }}</a></li>
+        <li><a href="{{ person.github }}" rel="me noopener">{{ person.github | short }}</a></li>
+        {% if site.url %}
+        <li><a href="{{ site.url }}">{{ site.url | short }}</a></li>
+        {% endif %}
+      </ul>
+    </header>
+    <p class="cv__summary">{{ cv.summary }}</p>
+
+    <div class="cv__body">
+    <div>
+    <section aria-labelledby="cv-work">
+      <h2 id="cv-work">Experience</h2>
+      {% for j in cv.job %}
+      <div class="cv__entry">
+        <h3>{{ j.title }}<span>, {{ j.at }}</span></h3>
+        <p class="cv__when">{{ j.start }} to {{ j.end }}</p>
+        {% if j.points %}<ul class="cv__points">{% for x in j.points %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+      {% endfor %}
+    </section>
+
+    <section aria-labelledby="cv-projects">
+      <h2 id="cv-projects">Projects</h2>
+      {% for p in cv_projects %}
+      <div class="cv__entry">
+        <h3>{% if p.page and not paper %}<a href="{{ root }}work/{{ p.slug }}/">{{ p.title }}</a>{% elif p.page and site.url %}<a href="{{ site.url }}/work/{{ p.slug }}/">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
+        <p class="cv__when">{{ p.tools | few }}</p>
+        <ul class="cv__points">{% for x in p.cv %}<li>{{ x }}</li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+    </section>
+
+    </div>
+    <div class="cv__side">
+    <section aria-labelledby="cv-skills">
+      <h2 id="cv-skills">Skills</h2>
+      <dl class="cv__skills">
+        {% for g in cv.skill_group %}
+        <div><dt>{{ g.name }}</dt><dd>{{ g.items | sentence }}</dd></div>
+        {% endfor %}
+      </dl>
+    </section>
+
+    <section aria-labelledby="cv-education">
+      <h2 id="cv-education">Education</h2>
+      {% for e in cv.education %}
+      <div class="cv__entry">
+        <h3>{{ e.title }}<span>, {{ e.at }}</span></h3>
+        <p class="cv__when">{{ e.start }} to {{ e.end }}</p>
+        {% if e.grade or e.text %}
+        <p>{% if e.grade %}<b>{{ e.grade }}.</b> {% endif %}{{ e.text or "" }}</p>
+        {% endif %}
+      </div>
+      {% endfor %}
+      {% for e in cv.course %}
+      <div class="cv__entry">
+        <h3>{{ e.title }}<span>, {{ e.at }}</span></h3>
+        <p class="cv__when">{{ e.start }} to {{ e.end }}</p>
+      </div>
+      {% endfor %}
+    </section>
+
+    {% if cv.language or cv.interests %}
+    <section aria-labelledby="cv-more">
+      <h2 id="cv-more">{{ "Languages and interests" if cv.language and cv.interests else "Languages" if cv.language else "Interests" }}</h2>
+      <dl class="cv__skills">
+        {% if cv.language %}
+        <div><dt>Languages</dt><dd>{% for l in cv.language %}{{ l.name }} ({{ l.level }}){% if not loop.last %}, {% endif %}{% endfor %}</dd></div>
+        {% endif %}
+        {% if cv.interests %}
+        <div><dt>Interests</dt><dd>{{ cv.interests | sentence }}</dd></div>
+        {% endif %}
+      </dl>
+    </section>
+    {% endif %}
+    </div>
+    </div>
+  </article>
+</div>

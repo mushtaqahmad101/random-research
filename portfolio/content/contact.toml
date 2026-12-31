@@ -1,0 +1,25 @@
+# The Contact page. One [[question]] = one question with its answer.
+
+title = "Contact"
+lead = "Email is the quickest way to reach me. I'm happy to talk about my projects and the methods behind them."
+photo = "office"
+
+[[question]]
+q = "What are you working on now?"
+a = "Data science and AI at Nexalyze: optimisation, anomaly detection and AI assistants that answer questions about data."
+
+[[question]]
+q = "Which problems interest you most?"
+a = "Problems where a model has to be right and has to explain itself: optimisation, anomaly detection, forecasting and AI assistants that work with real numbers."
+
+[[question]]
+q = "Can I see the code?"
+a = "The code of my work projects is private. The demos on this site run on new code and made-up data, and my [training pipeline](https://github.com/mushtaqahmad101/mlops-pipeline-using_dvc-aws) is open on GitHub."
+
+[[question]]
+q = "Which parts did you build yourself?"
+a = "Every case study has a line called \"My part\". It says what I did and what colleagues did."
+
+[[question]]
+q = "Which languages do you speak?"
+a = "English at a professional level, and Urdu as my mother tongue."

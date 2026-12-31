@@ -1,0 +1,43 @@
+<section class="photo-band night" aria-labelledby="title">
+  {{ photo(contact.photo, sizes=frame_sizes, cls="cover", alt="", eager=true) }}
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Where you are"><a href="{{ root }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span></nav>
+    <h1 id="title">{{ contact.title }}</h1>
+    <p class="lead">{{ contact.lead }}</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="reach">
+  <div class="wrap reach">
+    <div class="reach__list">
+      <h2 id="reach">Where to find me</h2>
+      <ul class="ways-in">
+        <li class="tone-mint"><span class="tile-icon">{{ icon("mail") }}</span><div><p>Email</p><a href="mailto:{{ person.email }}">{{ person.email | breakable }}</a></div><button class="round copy" type="button" data-copy="{{ person.email }}" aria-label="Copy my email address">{{ icon("copy") }}</button></li>
+        <li class="tone-mint"><span class="tile-icon">{{ icon("linkedin") }}</span><div><p>LinkedIn</p><a href="{{ person.linkedin }}" rel="me noopener">{{ person.linkedin | short | breakable }}</a></div></li>
+        <li class="tone-mint"><span class="tile-icon">{{ icon("github") }}</span><div><p>GitHub</p><a href="{{ person.github }}" rel="me noopener">{{ person.github | short | breakable }}</a></div></li>
+        <li class="tone-mint"><span class="tile-icon">{{ icon("file") }}</span><div><p>CV</p><a href="{{ root }}{{ person.cv }}" download>Download as PDF</a></div></li>
+      </ul>
+    </div>
+    <form class="form" aria-labelledby="write" data-mail="{{ person.email }}" action="mailto:{{ person.email }}" method="post" enctype="text/plain">
+      <h2 id="write">Write me a message</h2>
+      <p class="form__row"><label for="m-name">Your name</label><input id="m-name" name="name" type="text" autocomplete="name" required maxlength="80"></p>
+      <p class="form__row"><label for="m-topic">What is it about?</label><input id="m-topic" name="topic" type="text" required maxlength="120"></p>
+      <p class="form__row"><label for="m-text">Message</label><textarea id="m-text" name="message" rows="6" required maxlength="1500"></textarea></p>
+      <p class="actions"><button class="btn" type="submit">{{ icon("mail") }} Open in my email app</button> <button class="btn btn--line" type="button" data-copy-form>{{ icon("copy") }} <span>Copy the message</span></button></p>
+      <p class="form__note" role="status" data-status>Your email app opens with this message filled in, and you send it from there. This page doesn't send or store anything.</p>
+    </form>
+  </div>
+</section>
+
+{% if contact.question %}
+<section class="band band--alt" aria-labelledby="questions">
+  <div class="wrap split">
+    <h2 id="questions">Short answers</h2>
+    <div class="faq">
+      {% for x in contact.question %}
+      <details{% if loop.first %} open{% endif %}><summary>{{ x.q }}</summary>{{ x.a | prose }}</details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

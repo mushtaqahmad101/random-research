@@ -1,0 +1,21 @@
+<header class="top night" id="top">
+  <div class="wrap top__row">
+    <a class="brand" href="{{ root }}">{% include "logo.svg" %}<span class="brand__text"><b>{{ person.name }}</b><small>{{ person.role }}</small></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-btn__icon" aria-hidden="true"></span><span>Menu</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="Main">
+        <a href="{{ root }}"{% if page.kind == "home" %} aria-current="page"{% endif %}>Home</a>
+        <a href="{{ root }}#work"{% if page.kind == "work" %} aria-current="true"{% endif %}>Projects</a>
+        <a href="{{ root }}#skills">Skills</a>
+        <a href="{{ root }}about/"{% if page.kind == "about" %} aria-current="page"{% endif %}>About</a>
+        <a href="{{ root }}cv/"{% if page.kind == "cv" %} aria-current="page"{% endif %}>CV</a>
+      </nav>
+      <div class="top__end">
+        <a class="round" href="{{ person.linkedin }}" rel="me noopener" aria-label="LinkedIn profile">{{ icon("linkedin") }}</a>
+        <a class="round" href="{{ person.github }}" rel="me noopener" aria-label="GitHub profile">{{ icon("github") }}</a>
+        <button class="round theme" type="button" aria-label="Switch to night colours">{{ icon("sun") }}{{ icon("moon") }}</button>
+        <a class="btn btn--small" href="{{ root }}contact/"{% if page.kind == "contact" %} aria-current="page"{% endif %}>Contact me</a>
+      </div>
+    </div>
+  </div>
+</header>

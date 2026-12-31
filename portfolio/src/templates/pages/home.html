@@ -1,0 +1,108 @@
+<section class="hero night" aria-labelledby="hello">
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      {% if home.hello %}
+      <p class="hello">{{ home.hello }}</p>
+      {% endif %}
+      <h1 id="hello">{{ home.title }}</h1>
+      <p class="lead">{{ home.lead }}</p>
+      <p class="actions"><a class="btn" href="#work">See my projects {{ icon("arrow") }}</a> <a class="btn btn--line" href="{{ root }}{{ person.cv }}" download>{{ icon("download") }} Download CV</a> <span class="actions__links"><a class="round" href="{{ person.linkedin }}" rel="me noopener" aria-label="LinkedIn profile">{{ icon("linkedin") }}</a> <a class="round" href="{{ person.github }}" rel="me noopener" aria-label="GitHub profile">{{ icon("github") }}</a></span></p>
+    </div>
+    {% include "parts/portrait.html" %}
+  </div>
+  {% include "parts/facts.html" %}
+</section>
+
+<section class="band" aria-labelledby="me-title">
+  <div class="wrap intro{% if not home.card %} intro--alone{% endif %}">
+    <div class="intro__text">
+      <h2 id="me-title">{{ home.about.title }}</h2>
+      {% if home.about.lead %}
+      <p class="lead">{{ home.about.lead }}</p>
+      {% endif %}
+      {{ home.about.text | prose }}
+      <p class="actions"><a class="btn" href="{{ root }}about/">More about me {{ icon("arrow") }}</a> <a class="btn btn--line" href="{{ root }}cv/">{{ icon("file") }} See my CV</a></p>
+    </div>
+    {% if home.card %}
+    <div class="minis">
+      {% for c in home.card %}
+      {% include "parts/photo-card.html" %}
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% set g = grid(big, 4) %}
+<section class="band band--alt" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="head"><h2 id="work-title">{{ home.projects.title }}</h2>{% if home.projects.text %}<p>{{ home.projects.text }}</p>{% endif %}</div>
+    <div class="cards" style="--cols: {{ g.cols }}">
+      {% for p in big %}
+      {% include "parts/card.html" %}
+      {% endfor %}
+      {% if g.free or g.free2 %}
+      <a class="fill free-{{ g.free }} free2-{{ g.free2 }}" href="{{ person.github }}" rel="noopener"><span class="tile-icon">{{ icon("github") }}</span><b class="num">More on GitHub</b><span>My open projects and course work</span></a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% if demos %}
+<section class="band" id="try" aria-labelledby="try-title">
+  <div class="wrap">
+    <div class="head"><h2 id="try-title">{{ home.demos.title }}</h2>{% if home.demos.text %}<p>{{ home.demos.text }}</p>{% endif %}</div>
+    <div class="tabs" role="tablist" aria-label="Demos">
+      {% for p in demos %}
+      <button class="tab" type="button" role="tab" id="tab-{{ p.demo.file }}" aria-controls="try-{{ p.demo.file }}"{% if loop.first %} aria-selected="true"{% else %} aria-selected="false" tabindex="-1"{% endif %}>{{ icon(p.icon) }} {{ p.demo.tab or p.title }}</button>
+      {% endfor %}
+    </div>
+    <div class="frame">
+      {% for p in demos %}
+      {% set demo = p.demo %}
+      {% set level = "h3" %}
+      {% set title_id = "demo-" + p.demo.file %}
+      {% set more = root + "work/" + p.slug + "/" if p.page else "" %}
+      {% set picture = p.photo %}
+      <div class="demo tone-{{ p.tone }}{% if loop.first %} is-on{% endif %}" id="try-{{ demo.file }}" role="tabpanel" aria-labelledby="tab-{{ demo.file }}">
+        {% include "parts/demo.html" %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if small %}
+{% set g = grid(small, 3) %}
+<section class="band" aria-labelledby="more-title">
+  <div class="wrap">
+    <div class="head"><h2 id="more-title">{{ home.small.title }}</h2>{% if home.small.text %}<p>{{ home.small.text }}</p>{% endif %}</div>
+    <div class="skills skills--few" style="--cols: {{ g.cols }}; --last: {{ g.free + 1 }}">
+      {% for p in small %}
+      {% include "parts/small.html" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% set g = grid(skills, 3 if skills | length <= 6 else 4) %}
+<section class="band band--alt" id="skills" aria-labelledby="skills-title">
+  <div class="wrap">
+    <div class="head"><h2 id="skills-title">{{ home.skills.title }}</h2>{% if home.skills.text %}<p>{{ home.skills.text }}</p>{% endif %}</div>
+    <div class="skills" style="--cols: {{ g.cols }}">
+      {% for skill in skills %}
+      {% include "parts/skill.html" %}
+      {% endfor %}
+      {% if also and (g.free or g.free2) %}
+      <a class="fill free-{{ g.free }} free2-{{ g.free2 }}" href="{{ root }}cv/"><span class="tile-icon">{{ icon("file") }}</span><b class="num">Also on my CV</b><span>{{ also | sentence }}</span></a>
+      {% endif %}
+    </div>
+    {% if also and not g.free %}
+    <p class="note{% if g.free2 %} note--wide{% endif %}">Also on my <a href="{{ root }}cv/">CV</a>: {{ also | sentence }}.</p>
+    {% endif %}
+  </div>
+</section>
+
+{% include "parts/cta.html" %}

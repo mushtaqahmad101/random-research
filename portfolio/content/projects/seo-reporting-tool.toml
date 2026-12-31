@@ -1,0 +1,114 @@
+title = "Automated reporting tool"
+kind = "Data and reporting"
+order = 4
+tone = "mint"
+icon = "slides"
+photo = "report"
+card = "Collects Google search data, cleans it and builds the monthly PowerPoint report by itself."
+tools = ["Python", "Playwright", "pandas", "openpyxl", "Plotly", "Matplotlib", "python-pptx", "CustomTkinter"]
+facts = [
+  { value = "18", label = "exports collected per report", short = "Data exports" },
+  { value = "41", label = "slides in every deck", short = "Slides" },
+  { value = "313", label = "charts, tables and figures", short = "Items placed" },
+]
+
+lead = "Every month a report has to show how people find a business on Google. This desktop app collects the data, cleans it and builds the finished PowerPoint file."
+description = "A desktop app that collects Search Console and Analytics data, cleans it and builds a 41-slide PowerPoint report by itself. With a live demo."
+my_part = "The design and all of the code"
+scope = "About 10,000 lines of Python"
+cv = [
+  "Built a desktop app that turns 18 Google Search Console and Analytics exports into a 41-slide PowerPoint report.",
+  "Rebuilt the calculations of a Power BI report in Python and places 313 charts, tables and figures automatically.",
+]
+
+[demo]
+file = "report"
+tab = "Report builder"
+title = "Build a report in one click"
+text = "Pick a business. Your browser cleans its data, writes the headlines and draws eight slides. The download is a real PowerPoint file that you can edit."
+hint = "The three businesses and their figures are invented."
+
+[[part]]
+type = "demo"
+file = "report"
+title = "Build a report now"
+text = """
+Pick a business. Your browser cleans its data, writes the headlines and draws eight slides.
+
+The download is a real PowerPoint file. You can edit every text and every bar in it.
+"""
+hint = "The three businesses and their figures are invented. No server is involved."
+
+[[part]]
+type = "text"
+title = "The problem"
+text = """
+One report has 41 slides with 313 charts, tables and figures. By hand that means 18 exports from two Google tools, for each business, every month. Then comes the cleaning, copying and pasting.
+
+It is slow, and it is the kind of work where mistakes creep in on slide 27.
+"""
+
+[[part]]
+type = "steps"
+title = "From Google to a finished deck"
+
+[[part.item]]
+title = "Collect"
+text = "Opens Search Console and Analytics in a browser and saves the 18 exports."
+
+[[part.item]]
+title = "Merge"
+text = "Adds the new month to the master workbooks and brings every date and name into one form."
+
+[[part.item]]
+title = "Calculate"
+text = "Repeats the calculations of the Power BI report in Python, with the same filters."
+
+[[part.item]]
+title = "Draw"
+text = "Draws every chart, table and figure in the look of the original report."
+
+[[part.item]]
+title = "Build"
+text = "Places everything on 41 slides and saves one PowerPoint file."
+
+[[part]]
+type = "points"
+title = "Three decisions that shaped it"
+
+[[part.item]]
+title = "Safe to run twice"
+icon = "repeat"
+text = "Something always goes wrong halfway. Running the same month again replaces its rows instead of adding them a second time, so no click is ever counted twice."
+
+[[part.item]]
+title = "One set of formulas for everyone"
+icon = "layers"
+text = "Every report had its own hand-edited copy of the Power BI file, and the copies had drifted apart. The tool uses one checked set of formulas for all of them."
+
+[[part.item]]
+title = "A window for people, a command for machines"
+icon = "code"
+text = "Colleagues get an app with a progress bar and a clear log. The same code also runs from the command line for all reports in one go."
+
+[[part]]
+type = "figures"
+title = "What one run produces"
+note = "The businesses behind the reports and their figures are private, so you won't find them here."
+
+[[part.item]]
+value = "18"
+label = "exports collected: 5 from Search Console, 13 from Analytics"
+
+[[part.item]]
+value = "41"
+label = "slides in every finished deck"
+
+[[part.item]]
+value = "313"
+label = "charts, tables and figures drawn and placed"
+
+[[part]]
+type = "text"
+title = "What I'd do next"
+text = "Google changes its pages without warning, and then the browser steps need a repair. Where Google's official interfaces offer the same numbers, I'd switch to them. One table, from Google Business Profile, is still typed in by hand. It would be the first to go."

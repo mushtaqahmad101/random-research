@@ -1,0 +1,24 @@
+<article class="card tone-{{ p.tone }}">
+  <div class="card__pic">{{ photo(p.photo, sizes="(max-width: 680px) 92vw, 470px", alt="") }}{% if p.kind %}<span class="card__kind">{{ p.kind }}</span>{% endif %}</div>
+  <h3>{{ p.title }}</h3>
+  <p class="card__text">{{ p.card }}</p>
+  {% if p.facts %}
+  <dl class="chips">
+    {% for f in p.facts %}
+    <div><dt>{{ f.short or f.label }}</dt><dd class="value">{{ f.value }}</dd></div>
+    {% endfor %}
+  </dl>
+  {% else %}
+  <ul class="tools">{% for t in p.tools %}<li>{{ t }}</li>{% endfor %}</ul>
+  {% endif %}
+  <div class="card__end{% if not (p.page or p.link or p.demo) %} card__end--none{% endif %}">
+    {% if p.page %}
+    <a class="more cover-link" href="{{ root }}work/{{ p.slug }}/" aria-label="Case study: {{ p.title }}">Case study {{ icon("arrow") }}</a>
+    {% elif p.link %}
+    <a class="more cover-link" href="{{ p.link }}" rel="noopener" aria-label="{{ p.link_text }}: {{ p.title }}">See the code {{ icon("arrow-out") }}</a>
+    {% endif %}
+    {% if p.demo %}
+    <a class="more more--quiet" href="#try-{{ p.demo.file }}" aria-label="Try the demo: {{ p.title }}">Try the demo</a>
+    {% endif %}
+  </div>
+</article>

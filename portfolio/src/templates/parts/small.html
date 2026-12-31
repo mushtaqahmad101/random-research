@@ -1,0 +1,13 @@
+<article class="skill tone-{{ p.tone }}">
+  <span class="tile-icon">{{ icon(p.icon) }}</span>
+  <div class="skill__body">
+    <h3>{{ p.title }}</h3>
+    <p>{{ p.card }}</p>
+    <ul class="tools">{% for t in p.tools %}<li>{{ t }}</li>{% endfor %}</ul>
+    {% if p.page %}
+    <p class="skill__where"><a href="{{ root }}work/{{ p.slug }}/">Read the case study</a></p>
+    {% elif p.link %}
+    <p class="skill__where"><a href="{{ p.link }}" rel="noopener">{{ p.link_text }}</a></p>
+    {% endif %}
+  </div>
+</article>

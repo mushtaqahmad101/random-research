@@ -1,0 +1,135 @@
+title = "Optimisation engine"
+kind = "Forecasting and optimisation"
+order = 2
+tone = "mint"
+icon = "sliders"
+photo = "lights"
+card = "Forecasts the next 30 minutes and finds the settings that reach a target with the least power."
+tools = ["Python", "NumPy", "pandas", "SciPy", "MongoDB", "pytest"]
+facts = [
+  { value = "0.15 °C", label = "average error, 30 minutes ahead", short = "Avg error" },
+  { value = "30 min", label = "between two plans", short = "Plan every" },
+  { value = "51", label = "tests, all passing", short = "Tests passed" },
+]
+
+lead = "Many settings can reach a target, and one of them is the cheapest. This system forecasts how nine cooling towers will behave, finds the fan speeds that need the least power and gives new advice every 30 minutes."
+description = "A forecasting and optimisation system that combines physics, an exact optimiser and a small machine-learning correction. With a live demo."
+my_part = "The method and almost all of the code. A colleague handled the deployment."
+scope = "About 8,500 lines of Python with 51 automated tests"
+cv = [
+  "Built a system that recommends fan speeds for nine cooling towers every 30 minutes. It combines tower physics, an exact optimiser and a small machine-learning correction.",
+  "Predicts the water temperature 30 minutes ahead with an average error of about 0.15 °C on the two towers with meters.",
+]
+
+[demo]
+file = "cooling"
+tab = "Optimisation"
+title = "Nine towers, one target"
+text = "The plant needs its water back at 30 °C. Change the weather, or click a tower to take it out of service. An optimiser then works out the cheapest fan speeds again."
+hint = "The plant is invented, the physics is not."
+
+[[part]]
+type = "demo"
+file = "cooling"
+title = "Take a tower out of service"
+text = "The plant needs its water back at 30 °C. Change the weather, or click a tower to switch it off, and see how the others make up for it at the lowest cost."
+hint = "The plant is invented, the physics is not."
+
+[[part]]
+type = "text"
+title = "The problem"
+text = """
+A cooling tower cools water by blowing air through it. On a cool night slow fans are enough. On a humid afternoon all of them may need full speed.
+
+The simple way is to pick a setting that is safe on the worst day and leave it there. That wastes power on every other day.
+
+Finding a better setting is harder than it looks. The nine towers differ in size and condition, the weather changes all day, and the water can be split between them in many ways.
+"""
+
+[[part]]
+type = "demo"
+file = "cooling-fans"
+title = "Nine slow fans beat five fast ones"
+text = """
+Fan power grows with the cube of fan speed. At half speed a fan needs about an eighth of its full power.
+
+All five rows send back water at 30 °C. The nine slow fans do it with less than a third of the power, so the question is how to share the work.
+"""
+hint = "Demo plant at 26 °C and 50% humidity, all running fans at the same speed."
+
+[[part]]
+type = "steps"
+title = "From a sensor reading to a recommendation"
+
+[[part.item]]
+title = "Read and check"
+text = "Every five minutes it reads the sensors and tests each value. If the data is bad, the last good advice stays in place."
+
+[[part.item]]
+title = "Predict"
+text = "A physics model of each tower, tuned on tests at the plant, works out how warm the water leaves at any fan speed."
+
+[[part.item]]
+title = "Correct"
+text = "A small machine-learning model fixes what the physics misses, but only on the tower where it proved that it helps."
+
+[[part.item]]
+title = "Search"
+text = "Dynamic programming finds the cheapest mix of fan speeds for each way to split the water."
+
+[[part.item]]
+title = "Advise"
+text = "Operators see one clear recommendation, with the water temperature and the fan power to expect."
+
+[[part]]
+type = "demo"
+file = "cooling-day"
+title = "A whole day, planned ahead"
+text = "Pick a kind of day. Your browser solves all 48 half-hours and compares them with one speed that is safe for the hottest hour."
+hint = "Darker means faster. Point at a square for the exact speed."
+
+[[part]]
+type = "points"
+title = "Four decisions that shaped it"
+
+[[part.item]]
+title = "Physics decides, machine learning corrects"
+icon = "gauge"
+text = "The correction only sees the weather and the time. It never sees fan speed, so it can't invent an effect that isn't there. How a tower reacts to its fan comes from physics alone."
+
+[[part.item]]
+title = "Machine learning had to earn its place"
+icon = "flask"
+text = "I tested the correction by leaving out one day at a time. On one tower it cut the error by 9.9%. On the other it made the error 6.5% bigger, so there it stays switched off."
+
+[[part.item]]
+title = "An exact answer, not a good guess"
+icon = "target"
+text = "On its grid of fan speeds the search finds the cheapest plan that exists. Cooling is always rounded down, so a plan never promises more than the towers can deliver."
+
+[[part.item]]
+title = "Quick to protect, slow to disturb"
+icon = "clock"
+text = "If the water is getting too warm, new advice goes out at once. If a change would only save power, it waits until the saving is large enough and has lasted 15 minutes."
+
+[[part]]
+type = "figures"
+title = "How well it works"
+note = "The plant's name, its data and its energy figures are private, so you won't find them here."
+
+[[part.item]]
+value = "0.15 °C"
+label = "average error when predicting water temperature 30 minutes ahead, on the two towers with meters"
+
+[[part.item]]
+value = "9"
+label = "towers planned together, each with its own size and condition"
+
+[[part.item]]
+value = "51"
+label = "automated tests for the physics, the search and the rules, all passing"
+
+[[part]]
+type = "text"
+title = "What I'd do next"
+text = "Only two of the nine towers have water meters. The others borrow the model of a similar tower, with a safety margin on top. Meters on more towers would give each one its own model and make that margin smaller."

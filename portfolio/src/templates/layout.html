@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<meta name="author" content="{{ person.name }}">
+{{ page.meta }}
+<meta name="theme-color" content="#0f1f13">
+<script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t})()</script>
+<link rel="icon" href="{{ root }}favicon.ico?v=3" sizes="32x32">
+<link rel="icon" href="{{ root }}icon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ root }}apple-touch-icon.png?v=3">
+<link rel="manifest" href="{{ root }}site.webmanifest">
+{% if font_files %}
+{% for f in font_files %}
+<link rel="preload" href="{{ assets }}fonts/{{ f }}" as="font" type="font/woff2" crossorigin>
+{% endfor %}
+{% else %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{% endif %}
+{% if waiting %}
+<link rel="preconnect" href="https://images.unsplash.com">
+{% endif %}
+<link rel="stylesheet" href="{{ fonts }}">
+<link rel="stylesheet" href="{{ assets }}css/site.css">
+{% if page.demos %}
+<link rel="stylesheet" href="{{ assets }}css/demos.css">
+{% endif %}
+{{ page.json_ld }}
+</head>
+<body class="page-{{ page.kind }}">
+<a class="skip" href="#main">Skip to content</a>
+{% include "header.html" %}
+<main id="main">
+{{ content }}
+</main>
+{% include "footer.html" %}
+<script type="module" src="{{ assets }}js/site.js"></script>
+{% if page.demos %}
+<script type="module" src="{{ assets }}js/demos.js"></script>
+{% endif %}
+</body>
+</html>

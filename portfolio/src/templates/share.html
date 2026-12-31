@@ -1,0 +1,53 @@
+{# Drawn by python build.py --export: the picture people see when a page is shared, 1200 by 630 #}
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>{{ page.heading }}</title>
+<link rel="stylesheet" href="{{ fonts }}">
+<link rel="stylesheet" href="{{ assets }}css/site.css">
+<style>
+  body { width: 1200px; height: 630px; overflow: hidden; }
+  .share { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 392px; align-items: center; gap: 52px; height: 630px; padding: 54px 60px; background: linear-gradient(118deg, #102418, #22412e 58%, #31593b); color: #fff; }
+  .share::before { content: ''; position: absolute; right: -150px; top: -210px; width: 780px; height: 780px; border-radius: 50%; background: radial-gradient(circle, rgb(145 204 158 / 0.32), transparent 66%); }
+  .share > * { position: relative; }
+  .share__text { display: grid; align-content: space-between; height: 100%; }
+  .share .brand { gap: 16px; color: #fff; }
+  .share .brand .logo { width: 66px; height: 66px; color: #52735e; }
+  .share .brand__text { padding-left: 16px; gap: 6px; border-color: rgb(255 255 255 / 0.4); }
+  .share .brand b { font-size: 36px; }
+  .share .brand small { font-size: 22px; color: #a2e1b0; }
+  .share h1 { font-size: {{ "74px" if page.heading | length < 24 else "66px" }}; line-height: 1.02; }
+  .share .say-it { margin-top: 20px; font-size: 27px; line-height: 1.38; color: #dee7e1; }
+  .share .glass { padding: 14px; border-radius: 26px; background: linear-gradient(160deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.06)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 0 0 1px rgb(255 255 255 / 0.12); }
+  .share .share__pic { align-self: end; width: 416px; margin: 0 0 -54px -24px; }
+  .share__pic::before { content: ''; position: absolute; left: 50%; top: 38%; width: 700px; aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(closest-side, rgb(192 230 200 / 0.6), rgb(146 198 158 / 0.36) 32%, rgb(98 150 110 / 0.14) 64%, transparent); }
+  .share__pic img { position: relative; display: block; width: 100%; height: auto; --fade: linear-gradient(#000 56%, rgb(0 0 0 / 0.8) 70%, rgb(0 0 0 / 0.3) 88%, transparent); -webkit-mask: var(--fade); mask: var(--fade); }
+  .share__sign { display: grid; place-items: center; height: 176px; border-radius: 16px; background: linear-gradient(160deg, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0) 52%) var(--tone-strong); }
+  .share__sign .icon { width: 104px; height: 104px; }
+  .share dl { display: grid; gap: 10px; margin-top: 12px; }
+  .share dl > div { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 84px; padding: 8px 18px; border-radius: 14px; background: var(--tone); color: var(--tone-ink); }
+  .share dt { order: 2; font-size: 22px; line-height: 1.2; font-weight: 600; }
+  .share .value { font-size: 40px; font-weight: 700; line-height: 1; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="share{% if p %} tone-{{ p.tone }}{% endif %}">
+  <div class="share__text">
+    <span class="brand">{% include "logo.svg" %}<span class="brand__text"><b>{{ person.name }}</b><small>{{ person.role }}</small></span></span>
+    <div>
+      <h1>{{ p.title if p else about.title if page.kind == "about" else home.title }}</h1>
+      <p class="say-it">{{ p.card if p else "Optimisation, anomaly detection, AI assistants and reporting. Case studies with live demos." }}</p>
+    </div>
+  </div>
+  {% if p %}
+  <div class="glass">
+    <div class="share__sign">{{ icon(p.icon) }}</div>
+    <dl>{% for f in p.facts %}<div><dt>{{ f.label }}</dt><dd class="value">{{ f.value }}</dd></div>{% endfor %}</dl>
+  </div>
+  {% else %}
+  <div class="share__pic"><img src="{{ assets }}img/mushtaq-left-800.webp" width="1100" height="1462" alt=""></div>
+  {% endif %}
+</div>
+</body>
+</html>

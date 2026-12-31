@@ -1,0 +1,131 @@
+title = "AI data assistant"
+kind = "AI assistant"
+order = 1
+tone = "mint"
+icon = "chat"
+photo = "dashboard"
+card = "Answers questions about data in plain English and shows the numbers behind each answer."
+tools = ["Python", "LangGraph", "LangChain", "Pydantic", "NumPy", "MongoDB", "Streamlit", "Docker"]
+facts = [
+  { value = "102", label = "energy meters covered", short = "Meters" },
+  { value = "37", label = "approved analyses", short = "Analyses" },
+  { value = "124", label = "runs in the planning test", short = "Test runs" },
+]
+
+lead = "People type a question about their energy data and get an answer with the numbers behind it. The language model plans and explains. Ordinary code does every calculation."
+description = "An AI assistant that answers questions about 102 energy meters. The language model plans and explains, ordinary code does every calculation. With a live demo."
+my_part = "The design and all of the code"
+scope = "About 11,600 lines of Python, 37 analyses, 102 meters"
+cv = [
+  "Built an AI assistant with LangGraph that answers plain-English questions about 102 energy meters.",
+  "The language model only plans and explains. All numbers come from tested code with 37 approved analyses.",
+]
+
+[demo]
+file = "chat"
+tab = "AI assistant"
+title = "Ask the data a question"
+text = "Ask about energy in your own words. The assistant picks an analysis, ordinary code does the maths, and \"How I got this\" shows every step."
+hint = "This demo reads questions with fixed rules instead of a language model, so it can run without a server."
+
+[[part]]
+type = "demo"
+file = "chat-tries"
+title = "Try to catch it out"
+text = """
+A good assistant is not the one that always answers. It is the one that knows when to ask and when to say no.
+
+Pick a trap, or write your own question.
+"""
+hint = "This demo reads questions with fixed rules instead of a language model, so nothing you type leaves your browser. The factory is invented."
+
+[[part]]
+type = "text"
+title = "The problem"
+text = """
+More than a hundred energy meters produce far more readings than anyone can look through. To get one answer you have to know which meters to use, which period and which formula.
+
+A language model makes asking easy, but it can't be trusted with the numbers. It can wrap a wrong figure in a perfectly confident sentence, and nobody would notice.
+
+So the job was to let people ask freely and still make sure that every number is right.
+"""
+
+[[part]]
+type = "steps"
+title = "The model talks, the code counts"
+
+[[part.item]]
+who = "Language model"
+title = "Read"
+text = "Finds out what the question asks for, which area it means and which time."
+
+[[part.item]]
+who = "Ordinary code"
+title = "Resolve"
+text = "Turns \"last week\" into dates and an area into a list of meters, both at the same time."
+
+[[part.item]]
+who = "Language model"
+title = "Plan"
+text = "Picks one or more of 37 approved analyses. It can't make up its own."
+
+[[part.item]]
+who = "Ordinary code"
+title = "Check"
+text = "Rejects any plan that isn't allowed. If something is unclear, it asks the user."
+
+[[part.item]]
+who = "Ordinary code"
+title = "Calculate"
+text = "Reads the meters and works out the result with normal formulas."
+
+[[part.item]]
+who = "Language model"
+title = "Explain"
+text = "Puts the result into a short answer in plain words."
+
+[[part]]
+type = "points"
+title = "Four decisions that shaped it"
+
+[[part.item]]
+title = "Choose, but never calculate"
+icon = "shield"
+text = "The model may pick an analysis and describe its result. The numbers always come from tested code, so the same question about the same period gives the same figures every time."
+
+[[part.item]]
+title = "I threw away the shortcut"
+icon = "reset"
+text = "An early version matched keywords to save one call to the model. Told not to use voltage, it answered with voltage, because the word was there. Now every question gets a proper reading."
+
+[[part.item]]
+title = "A rejected plan becomes a question"
+icon = "question"
+text = "If a plan is not allowed or something is missing, the assistant asks one question that covers everything still open. It never fills the gap with a silent guess."
+
+[[part.item]]
+title = "Every test question runs four times"
+icon = "repeat"
+text = "A language model can read the same sentence differently from one run to the next. One good answer proves little, so each of the 31 test questions is asked four times."
+
+[[part]]
+type = "figures"
+title = "What it covers"
+note = "The plant's name, its meters and its readings are private, so you won't find them here."
+
+[[part.item]]
+value = "102"
+label = "energy meters it can answer questions about"
+
+[[part.item]]
+value = "37"
+label = "approved analyses, from energy, cost and peaks to power quality and unusual days"
+
+[[part.item]]
+value = "124"
+label = "test runs of the planning step: 31 questions, four times each"
+
+[[part]]
+type = "text"
+title = "What I'd do next"
+text = "The last step still relies on the language model to copy numbers correctly into its sentence. I'd add a check that compares every number in the finished answer with the calculated result before anyone sees it."

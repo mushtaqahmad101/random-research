@@ -1,0 +1,16 @@
+<section class="{{ part.band }}" aria-labelledby="{{ part.id }}">
+  <div class="wrap">
+    <div class="head"><h2 id="{{ part.id }}">{{ part.title }}</h2>{% if part.text %}{{ part.text | prose }}{% endif %}</div>
+    <ol class="flow tone-{{ p.tone }}" style="--cols: {{ grid(part.item, 6).cols }}">
+      {% for step in part.item %}
+      <li{% if step.who and step.who != part.item[0].who %} class="is-other"{% endif %}>
+        {% if step.who %}
+        <p class="flow__who">{{ step.who }}</p>
+        {% endif %}
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.text }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
