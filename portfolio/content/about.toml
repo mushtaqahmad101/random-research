@@ -14,31 +14,11 @@ Today I take projects from raw data to a working tool. I want to keep doing exac
 
 Away from work I like reading, sport, travelling and gardening.
 """
+photo = "maths"
 quote = "Lifelong learning always brings us back to the fundamentals."
 
 ways_title = "How I work"
 ways_text = "Four habits that run through every project on this site."
-
-# Coloured number tiles. {projects} is replaced by the number of large projects.
-[[tile]]
-value = "3.55"
-label = "CGPA out of 4.00 in BS Mathematics"
-tone = "mint"
-
-[[tile]]
-value = "2024"
-label = "joined Nexalyze as an intern, then stayed"
-tone = "mint"
-
-[[tile]]
-value = "{projects}"
-label = "systems with their own case study here"
-tone = "mint"
-
-[[tile]]
-value = "2"
-label = "languages, English and Urdu"
-tone = "mint"
 
 # "How I work": one photo card per habit
 [[way]]

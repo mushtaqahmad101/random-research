@@ -106,7 +106,7 @@ lookBehind();
 // The edge of a card is brightest next to the mouse
 if (matchMedia('(hover: hover)').matches) {
   document.addEventListener('pointermove', (e) => {
-    const pane = e.target.closest?.('.card, .skill, .point, .ways-in li, .tiles > div, .figures > div');
+    const pane = e.target.closest?.('.card, .skill, .point, .ways-in li, .figures > div');
     if (!pane) return;
     const box = pane.getBoundingClientRect();
     pane.style.setProperty('--x', `${Math.round(e.clientX - box.left)}px`);
@@ -161,7 +161,7 @@ $('[data-print]')?.addEventListener('click', () => print());
 
 // Everything below the first screen arrives once, when the visitor reaches it. Neighbours follow each other with a short delay.
 // Without this script, and for visitors who asked for less motion, everything is simply there.
-const ARRIVE = `.head, .intro__text > *, .story__text > *, .card, .skill, .index__row, .point, .figures > div, .tiles > div, .flow li, .split > :first-child, .split .prose, .timeline li,
+const ARRIVE = `.head, .intro__text > *, .story__text > *, .card, .skill, .index__row, .point, .figures > div, .flow li, .split > :first-child, .split .prose, .timeline li,
   .faq details, .tabs, .frame, .demo--top, .about-it, .note, .cta .wrap > *, .reach__list > h2, .ways-in li, .form, .foot__grid > *`;
 // Where the browser can tie the fade at the edges to scrolling ("edges" in site.css), that is the whole movement and this one is not needed.
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches && !CSS.supports('animation-timeline: view()')) {

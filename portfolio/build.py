@@ -209,8 +209,11 @@ def prepare(data):
             part["band"] = "band" if k % 2 == 0 else "band band--alt"
     big = [p for p in projects if p["big"]]
     data |= {"big": big, "small": [p for p in projects if not p["big"]], "case_studies": pages, "demos": [p for p in projects if p["demo"]], "cv_projects": [p for p in projects if p["cv"]]}
-    for t in data["about"]["tile"]:
-        t["value"] = t["value"].replace("{projects}", str(len(big)))
+    words = "No One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve".split()
+    count = words[len(big)] if len(big) < len(words) else str(len(big))
+    for entry in data["home"]["line"]:
+        entry["title"] = entry["title"].replace("{projects}", count)
+    data["home"]["projects"]["text"] = (data["home"]["projects"].get("text") or "").replace("{projects}", count)
     for c in data["home"]["card"]:
         c["text"] = c["text"].replace("{email}", data["person"]["email"])
     look = {"job": ("mint", "briefcase"), "course": ("mint", "book"), "education": ("mint", "cap")}

@@ -4,13 +4,14 @@ hello = "Hi, I'm Mushtaq Ahmad"
 title = "I make data think\u00a0ahead."
 lead = "Data science and AI that forecast what comes next, catch problems early and answer your questions in plain English."
 
-# Four facts for employers at the lower edge of the top section, also on the About page. The first one is your job
+# Four facts for employers at the lower edge of the top section, also on the About page. The first one is your job.
+# {projects} becomes the number of large projects, in words
 job = "Data Scientist and AI Engineer"
 since = "At Nexalyze since 2024"
 
 [[line]]
 icon = "layers"
-title = "Six systems built"
+title = "{projects} systems built"
 text = "From sensor data to AI assistants"
 
 [[line]]
@@ -58,7 +59,7 @@ link = "contact/"
 
 [projects]
 title = "Built for real work"
-text = "Six systems from my work at Nexalyze. Client names, real data and business results stay private, so the demos use invented data."
+text = "{projects} systems from my work at Nexalyze. Client names, real data and business results stay private, so the demos use invented data."
 
 [demos]
 title = "Don't take my word for it"

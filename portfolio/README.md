@@ -103,19 +103,19 @@ A new demo is one file in `src/js/demos/` that exports a function. It receives t
 - text sizes `--t0` (the home headline) to `--t4`, and one size between for the titles of projects and skills
 - distances in steps of 8 px, with 4 px as the half step
 - one distance to the outer sides for everything, `--edge-gap`: 64 px, 32 on a tablet, 16 on a phone. On a large screen the page stays 1400 px wide
-- one surface per card: no box around the cards and none inside them. On picture cards the photo is the card, and the text stands on a layer of liquid glass
+- one surface per card: no box around the cards and none inside them. The photo fills the top of a card, and title and text stand below it
 - six colours per mode, at the top of `src/css/site.css`: two backgrounds, two for text, the accent emerald and silver. All others are mixed from them
 - soft lights behind every page and every tray, `--lamp-1` to `--lamp-3`
 - one panel of ocean green silk (`src/img/silk.webp`) at the top of every page, with round lower corners (`--panel`): the class `night` gives it the night colours
 - the projects are large and small cards in turn; the skills are an open list without boxes
 - soft press: a button stands on soft shadows, sinks fast when pressed and springs back slowly. The part "buttons" in `src/css/site.css` says how
 - below that one colour scheme per mode: bright by day, dark by night. No section switches in between
-- ocean green for links, icons, tiles and charts (`tone = "mint"`). The greys carry a little of it. Red only for heat, an alarm or a loss.
+- ocean green for links, icons and charts (`tone = "mint"`). The greys carry a little of it. Red only for heat, an alarm or a loss.
 - liquid metal: emerald for the main button, silver for the second, gunmetal for the tabs and the closing card. The bars mirror the silk, and the reflections slide with the mouse or the page. The part "liquid metal" in `src/css/site.css` says how
 - two font families, four weights: 400 for text, 500 for labels, 600 for titles, 700 for the headline
 - short, calm movement: `--quick`, 0.18 s, for a colour, `--calm`, 0.3 s, for something that moves, 0.5 s for something that appears. Nothing zooms or loops
 - a card under the mouse rises 4 px, its shadow opens and a fine line is drawn under its title. Nothing inside it moves
-- liquid glass: the menu bar, the bar of facts and the labels on the photos bend what lies behind them at their edges. `PANES` in `src/js/glass.js` says how much. It is light glass by day and dark glass by night. Browsers that can't bend show frosted glass
+- liquid glass: the menu bar, the bar of facts and the labels on the project photos bend what lies behind them at their edges. `PANES` in `src/js/glass.js` says how much. It is light glass by day and dark glass by night. Browsers that can't bend show frosted glass
 
 The portrait is the original photo mirrored and made longer at the bottom, so it can fade out. Its large version is `photos/portrait-A-body-left-hair-right.png`, one folder above this one.
 

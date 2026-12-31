@@ -140,13 +140,13 @@ button { cursor: pointer; }
 
 /* ---------------------------------------------------------------- glass
    A pane has a bright upper rim, a hairline around it and a soft shadow. On photos it also blurs what lies behind it. */
-.card, .skill, .point, .about-it, .cv, .form, .ways-in li, .tiles > div, .figures > div, .band .demo--top {
+.card, .skill, .point, .about-it, .cv, .form, .ways-in li, .figures > div, .band .demo--top {
   border: 1px solid var(--hair); border-radius: var(--r1); background: var(--glass);
   box-shadow: inset 0 1px 0 var(--rim), inset 0 0 0 1px var(--rim-2), var(--shadow);
 }
 /* One surface per card: cards lie straight on the page, and nothing inside a card has a box of its own */
-.card, .skill, .point, .tiles > div, .figures > div { border-radius: 20px; }
-.cards, .skills, .points, .minis, .tiles, .figures { gap: var(--gap); }
+.card, .skill, .point, .figures > div { border-radius: 20px; }
+.cards, .skills, .points, .minis, .figures { gap: var(--gap); }
 :is(.frame, .facts)::before, .cv::before, .form::before, .cta .wrap::before {
   content: ''; position: absolute; inset: 0; z-index: -1; padding: 1px; border-radius: inherit; pointer-events: none; background: var(--edge-light);
   -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -159,20 +159,20 @@ button { cursor: pointer; }
 }
 /* Liquid glass under the mouse: the card rises 4 px, its glass gets thicker (light along the top, depth along the bottom), its shadow opens,
    and the thin edge is brightest next to the mouse. All of it is clear, without a colour. js/site.js says where the mouse is. */
-:is(.card, .skill, .point, .ways-in li, .tiles > div, .figures > div) { position: relative; isolation: isolate; transition: translate var(--calm) var(--ease), box-shadow var(--calm) var(--ease); }
-:is(.card, .skill, .point, .ways-in li, .tiles > div, .figures > div)::before {
+:is(.card, .skill, .point, .ways-in li, .figures > div) { position: relative; isolation: isolate; transition: translate var(--calm) var(--ease), box-shadow var(--calm) var(--ease); }
+:is(.card, .skill, .point, .ways-in li, .figures > div)::before {
   content: ''; position: absolute; inset: -1px; z-index: 1; padding: 1.5px; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity var(--calm);
   background: radial-gradient(16rem circle at var(--x, 50%) var(--y, 0%), var(--glint), transparent 72%), linear-gradient(var(--glint-2) 0 0);
   -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 @media (hover: hover) {
-  :is(.card, .skill, .point, .ways-in li, .tiles > div, .figures > div):hover {
+  :is(.card, .skill, .point, .ways-in li, .figures > div):hover {
     translate: 0 -4px;
     box-shadow: inset 0 1px 0 var(--rim), inset 0 0 0 1px var(--rim-2), var(--shadow-up);
   }
-  :is(.card, .skill, .point, .ways-in li, .tiles > div, .figures > div):hover::before { opacity: 1; }
+  :is(.card, .skill, .point, .ways-in li, .figures > div):hover::before { opacity: 1; }
   /* The strip the card has left still belongs to it, so it doesn't shake when the mouse is on its lower edge */
-  :is(.card, .skill, .point, .ways-in li, .tiles > div, .figures > div):not(.card):hover::after { content: ''; position: absolute; inset: 100% 0 -5px; }
+  :is(.card, .skill, .point, .ways-in li, .figures > div):not(.card):hover::after { content: ''; position: absolute; inset: 100% 0 -5px; }
 }
 /* On a card that is a link, a fine line is drawn under the title */
 .card h3 { width: fit-content; background: linear-gradient(currentColor 0 0) 0 100% / 0 1.5px no-repeat; transition: background-size 0.5s var(--ease); }
@@ -202,7 +202,7 @@ button { cursor: pointer; }
 @keyframes edge-out { to { opacity: 0.6; } }
 @supports (animation-timeline: view()) {
   @media screen and (prefers-reduced-motion: no-preference) {
-    :is(.head, .intro__text, .card, .skill, .point, .index__row, .service, .frame, .tabs, .flow > li, .tiles > div, .figures > div, .ways-in li, .timeline li, .faq > *, .cta .wrap, .hero__text, .portrait img, .about-it) {
+    :is(.head, .intro__text, .card, .skill, .point, .index__row, .service, .frame, .tabs, .flow > li, .figures > div, .ways-in li, .timeline li, .faq > *, .cta .wrap, .hero__text, .portrait img, .about-it) {
       animation: edge linear backwards, edge-out linear forwards; animation-timeline: view(block 0px); animation-range: entry 0px entry 10vh, exit calc(100% - 10vh) exit 100%;
     }
     :is(.hero__text, .portrait img, .about-it) { animation: edge-out linear forwards; animation-timeline: view(block 0px); animation-range: exit calc(100% - 10vh) exit 100%; }
@@ -245,7 +245,7 @@ button { cursor: pointer; }
 }
 
 /* ---------------------------------------------------------------- liquid glass
-   The menu bar, the bar of facts and the labels on the photos. The glass is clear in the middle and bends what lies behind it at its
+   The menu bar, the bar of facts and the labels on the project photos. The glass is clear in the middle and bends what lies behind it at its
    edges, where light also splits into a fine fringe of colour. js/glass.js makes the bending (Chrome and Edge); elsewhere --blur alone does the work.
    --pour is its tint: light by day, dark by night and over the silk. */
 :root { --pour: rgb(248 252 250 / 0.7); --pour-line: rgb(255 255 255 / 0.6); --pour-near: rgb(13 34 27 / 0.08); --pour-drop: rgb(13 34 27 / 0.26); }
@@ -456,7 +456,7 @@ img[src*="/chart-"], img.cta__pic[src*="/chart-"], .photo-band img.cover[src*="/
 .card__pic:has(img[src*="/chart-"])::after { display: none; }
 .service__pic:has(img[src*="/chart-"]) { height: auto; }
 .service__pic img[src*="/chart-"] { height: auto; }
-.card__pic:has(img[src*="/chart-"]) .card__kind { top: 16px; bottom: auto; }
+.card__pic:has(img[src*="/chart-"]) .card__kind { top: 20px; left: 24px; bottom: auto; padding: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; } /* a plain title: a chart needs no glass */
 @media (max-width: 680px) { .card__pic:has(img[src*="/chart-"]) .card__kind { display: none; } }
 .card:hover .more:not(.more--quiet) .icon { translate: 4px 0; }
 .card__kind { --pour: rgb(6 24 18 / 0.5); position: absolute; z-index: 1; left: 16px; bottom: 16px; padding: 5px 14px; border-radius: 99px; color: #fff; font-weight: 500; }
@@ -472,7 +472,7 @@ img[src*="/chart-"], img.cta__pic[src*="/chart-"], .photo-band img.cover[src*="/
 .chips > div + div { padding-left: 16px; border-left: 1px solid var(--line); }
 .chips .value { color: var(--ink); font-weight: 600; font-size: 1.75rem; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; }
 
-/* Picture cards: the photo is the card, and the text stands on one layer of liquid glass across its lower end */
+/* Picture cards */
 .minis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .minis--row { grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); }
 /* Photo above, title and text on the card below it */
@@ -599,16 +599,11 @@ img[src*="/chart-"], img.cta__pic[src*="/chart-"], .photo-band img.cover[src*="/
 
 /* ---------------------------------------------------------------- About page */
 .story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 664px); gap: 48px 64px; align-items: center; }
+.story__pic { height: 400px; border-radius: var(--r1); box-shadow: var(--shadow-up); }
+@media (max-width: 960px) { .story__pic { height: 232px; } }
 .story__text { display: grid; gap: 16px; justify-items: start; }
 .quote { margin: 8px 0 0; padding: 0 0 0 24px; border-left: 2px solid var(--brand); font-size: var(--t3); font-weight: 600; line-height: 1.6; }
-.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.tiles > div { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px; min-height: 144px; padding: 24px; background: linear-gradient(160deg, var(--sheen), transparent 56%), color-mix(in srgb, var(--tone) 52%, transparent); color: var(--tone-ink); }
-.tiles img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; opacity: 0.12; mix-blend-mode: luminosity; }
-.tiles .value { font-weight: 600; font-size: var(--t2); line-height: 1.2; }
-.tiles dt { max-width: 16em; }
-.tiles > :last-child:nth-child(odd) { grid-column: 1/-1; }
 @media (max-width: 960px) { .story { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 480px) { .tiles > div { padding: 16px; } }
 
 .split__head { display: grid; gap: 16px; justify-items: start; position: sticky; top: 120px; }
 .timeline { position: relative; display: grid; gap: 32px; }
@@ -699,7 +694,7 @@ img[src*="/chart-"], img.cta__pic[src*="/chart-"], .photo-band img.cover[src*="/
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  :is(.card, .skill, .point, .ways-in li, .tiles > div, .figures > div):hover { translate: none; }
+  :is(.card, .skill, .point, .ways-in li, .figures > div):hover { translate: none; }
   @view-transition { navigation: none; }
 }
 

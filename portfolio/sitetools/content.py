@@ -64,12 +64,11 @@ CV = {"summary": need("text", 'summary = "Two or three sentences."'), "photo": n
       "course": maybe("entries", []), "skill_group": need("entries", "[[skill_group]]"), "language": maybe("entries", [])}
 SKILLS = {"skill": need("entries", "[[skill]]"), "also": maybe("texts", [])}
 LANGUAGE = {"name": need("text", 'name = "English"'), "level": need("text", 'level = "professional"')}
-TILE = {**FACT, "tone": need("text", 'tone = "mint"', choices="tones"), "photo": maybe("text", choices="photos")}
 WAY = {"title": need("text", 'title = "Start simple"'), "text": need("text", 'text = "One or two sentences."'), "tone": need("text", 'tone = "mint"', choices="tones"),
        "icon": need("text", 'icon = "bulb"', choices="icons"), "photo": need("text", 'photo = "maths"', choices="photos")}
 CARD = {**WAY, "link": maybe("text")}
 ABOUT = {"title": need("text", 'title = "I\'m …"'), "lead": need("text", "lead = …"), "story_title": need("text", "story_title = …"), "story": need("text", "story = …"), "quote": maybe("text"),
-         "ways_title": need("text", "ways_title = …"), "ways_text": maybe("text"), "tile": maybe("entries", []), "way": maybe("entries", [])}
+         "ways_title": need("text", "ways_title = …"), "ways_text": maybe("text"), "photo": need("text", 'photo = "maths"', choices="photos"), "way": maybe("entries", [])}
 QUESTION = {"q": need("text", 'q = "What are you working on now?"'), "a": need("text", 'a = "The answer."')}
 CONTACT = {"title": need("text", "title = …"), "lead": need("text", "lead = …"), "photo": need("text", 'photo = "office"', choices="photos"), "question": maybe("entries", [])}
 SERVICES = {"title": need("text", "title = …"), "lead": need("text", "lead = …"), "photo": need("text", 'photo = "circuit"', choices="photos"), "service": need("entries", "[[service]]")}
@@ -217,7 +216,6 @@ class Reader:
                     if e[line] and not WHEN.fullmatch(e[line]):
                         self.say(f"content/cv.toml, {key} {i + 1}", f'"{line}" is "{e[line]}". Write it like "Oct 2024", "2024" or "present"')
         about = self.entry(self.toml("about.toml"), ABOUT, "content/about.toml")
-        about["tile"] = self.entries(about["tile"], TILE, "content/about.toml", "tile")
         about["way"] = self.entries(about["way"], WAY, "content/about.toml", "way")
         contact = self.entry(self.toml("contact.toml"), CONTACT, "content/contact.toml")
         contact["question"] = self.entries(contact["question"], QUESTION, "content/contact.toml", "question")
