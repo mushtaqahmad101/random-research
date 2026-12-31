@@ -190,15 +190,22 @@ button { cursor: pointer; }
 @keyframes arrive-soft { from { opacity: 0; transform: translateY(8px); } }
 @keyframes draw { from { scale: 1 0; } }
 @keyframes light-up { from { opacity: 0; } }
-/* Edges: things are a little faint and soft at the lower edge of the screen, clear in the middle, and faint again as they leave at the top. */
-@keyframes edge { from { opacity: 0.6; filter: blur(2px); } }
-@keyframes edge-out { to { opacity: 0.6; filter: blur(2px); } }
+/* Edges: only the upper and the lower tenth of the screen are soft, the 80% between them are clear.
+   Two strips of glass blur what passes there, most at the very edge. Things also fade a little while all that shows of them is inside a strip.
+   js/site.js sets "is-moved" and "is-end", so the first view and the foot of the page are clear down to the edge. */
+.edge { position: fixed; z-index: 15; inset: 0 0 auto; height: 10vh; pointer-events: none; opacity: 0; transition: opacity 0.4s; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); -webkit-mask: linear-gradient(#000, transparent); mask: linear-gradient(#000, transparent); }
+.edge--low { inset: auto 0 0; -webkit-mask: linear-gradient(transparent, #000); mask: linear-gradient(transparent, #000); }
+.is-moved .edge, .is-moved:not(.is-end) .edge--low { opacity: 1; }
+.is-end .edge--low { opacity: 0; }
+@media print, (prefers-reduced-transparency: reduce) { .edge { display: none; } }
+@keyframes edge { from { opacity: 0.6; } }
+@keyframes edge-out { to { opacity: 0.6; } }
 @supports (animation-timeline: view()) {
   @media screen and (prefers-reduced-motion: no-preference) {
     :is(.head, .intro__text, .card, .skill, .point, .index__row, .service, .frame, .tabs, .flow > li, .tiles > div, .figures > div, .ways-in li, .timeline li, .faq > *, .cta .wrap, .hero__text, .portrait img, .about-it) {
-      animation: edge linear backwards, edge-out linear forwards; animation-timeline: view(block 64px 0px); animation-range: entry 0% entry 45%, exit 35% exit 100%;
+      animation: edge linear backwards, edge-out linear forwards; animation-timeline: view(block 0px); animation-range: entry 0px entry 10vh, exit calc(100% - 10vh) exit 100%;
     }
-    :is(.hero__text, .portrait img, .about-it) { animation: edge-out linear forwards; animation-timeline: view(block 64px 0px); animation-range: exit 35% exit 100%; }
+    :is(.hero__text, .portrait img, .about-it) { animation: edge-out linear forwards; animation-timeline: view(block 0px); animation-range: exit calc(100% - 10vh) exit 100%; }
   }
 }
 .soon { opacity: 0; }

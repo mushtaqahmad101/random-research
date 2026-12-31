@@ -84,6 +84,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 
 // Over the silk the menu bar is dark glass, and it takes the colours of the page after it
 const bar = $('.top');
+for (const name of ['edge', 'edge edge--low']) document.body.append(Object.assign(document.createElement('div'), { className: name }));
 const dark = [...document.querySelectorAll('main > .night, .card:not(.card--tint) .card__pic, .cta .wrap')];
 let asked = 0;
 const lookBehind = () => {
@@ -96,6 +97,8 @@ const lookBehind = () => {
     if (r.top < middle && r.bottom > middle) covered += Math.max(0, Math.min(r.right, glass.right) - Math.max(r.left, glass.left));
   }
   bar.classList.toggle('night', covered > glass.width * 0.8);
+  root.classList.toggle('is-moved', scrollY > 24);
+  root.classList.toggle('is-end', scrollY + innerHeight > root.scrollHeight - 24);
 };
 for (const type of ['scroll', 'resize']) addEventListener(type, () => (asked ||= requestAnimationFrame(lookBehind)), { passive: true });
 lookBehind();
