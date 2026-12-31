@@ -10,7 +10,7 @@ tools = ["Python", "Playwright", "pandas", "openpyxl", "Plotly", "Matplotlib", "
 lead = "Every month a report has to show how people find a business on Google. This desktop app collects the data, cleans it and builds the finished PowerPoint file."
 description = "A desktop app that collects Search Console and Analytics data, cleans it and builds the finished PowerPoint report by itself. With a live demo."
 my_part = "The design and all of the code"
-scope = "About 10,000 lines of Python"
+scope = "The whole monthly report, from raw data to PowerPoint"
 cv = [
   "Built a desktop app that turns Google Search Console and Analytics data into a finished PowerPoint report.",
   "Rebuilt the calculations of a Power BI report in Python, so every chart and table is drawn and placed automatically.",
@@ -20,7 +20,7 @@ cv = [
 file = "report"
 tab = "Report builder"
 title = "Build a report in one click"
-text = "Pick a business. Your browser cleans its data, writes the headlines and draws eight slides. The download is a real PowerPoint file that you can edit."
+text = "Pick a business. Your browser cleans its data, writes the headlines and draws the report. The download is a real PowerPoint file that you can edit."
 hint = "The three businesses and their figures are invented."
 
 [[part]]
@@ -28,7 +28,7 @@ type = "demo"
 file = "report"
 title = "Build a report now"
 text = """
-Pick a business. Your browser cleans its data, writes the headlines and draws eight slides.
+Pick a business. Your browser cleans its data, writes the headlines and draws the report.
 
 The download is a real PowerPoint file. You can edit every text and every bar in it.
 """

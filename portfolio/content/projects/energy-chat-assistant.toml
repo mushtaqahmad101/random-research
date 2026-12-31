@@ -10,7 +10,7 @@ tools = ["Python", "LangGraph", "LangChain", "Pydantic", "NumPy", "MongoDB", "St
 lead = "People type a question about their energy data and get an answer with the numbers behind it. The language model plans and explains. Ordinary code does every calculation."
 description = "An AI assistant that answers questions about 102 energy meters. The language model plans and explains, ordinary code does every calculation. With a live demo."
 my_part = "The design and all of the code"
-scope = "About 11,600 lines of Python, 37 analyses, 102 meters"
+scope = "102 energy meters and 37 kinds of analysis"
 cv = [
   "Built an AI assistant with LangGraph that answers plain-English questions about 102 energy meters.",
   "The language model only plans and explains. All numbers come from tested code with 37 approved analyses.",
@@ -117,8 +117,8 @@ value = "37"
 label = "approved analyses, from energy, cost and peaks to power quality and unusual days"
 
 [[part.item]]
-value = "124"
-label = "test runs of the planning step: 31 questions, four times each"
+value = "6"
+label = "steps from a question to its answer, and only three of them use the language model"
 
 [[part]]
 type = "text"
