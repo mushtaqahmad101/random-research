@@ -1,6 +1,7 @@
 title = "Plant disease detection"
 order = 6
 big = false
+hidden = true
 tone = "mint"
 icon = "leaf"
 photo = "code"

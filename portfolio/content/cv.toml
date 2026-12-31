@@ -3,7 +3,7 @@
 # Projects on the CV come from the "cv" lines in the project files.
 
 summary = "Data scientist and AI engineer with a degree in mathematics. I build forecasting, optimisation and anomaly detection models and AI assistants, and I take projects from raw data to a working tool."
-photo = "code"
+photo = "chair"
 interests = ["Reading", "new technology", "sport", "travelling", "gardening"]
 
 [[job]]

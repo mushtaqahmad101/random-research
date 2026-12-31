@@ -100,18 +100,22 @@ A new demo is one file in `src/js/demos/` that exports a function. It receives t
 
 `src/css/site.css` starts with the few values that everything else uses:
 
-- four text sizes, `--t1` to `--t4`, and no others
+- text sizes `--t0` (the home headline) to `--t4`, and one size between for the titles of projects and skills
 - distances in steps of 8 px, with 4 px as the half step
 - one distance to the outer sides for everything, `--edge-gap`: 64 px, 32 on a tablet, 16 on a phone. On a large screen the page stays 1400 px wide
-- glass in layers: the cards of a section lie on a tray (`--tray`), and a card holds smaller panes
+- one surface per card: no box around the cards and none inside them. The photo fills the top of a card, and title and text stand below it
+- six colours per mode, at the top of `src/css/site.css`: two backgrounds, two for text, the accent emerald and silver. All others are mixed from them
 - soft lights behind every page and every tray, `--lamp-1` to `--lamp-3`
-- one deep green at the top of every page: the class `night` gives it the night colours, and it melts into the page below over the distance `--dawn`, in the colours `--dawn-1` to `--dawn-3`
-- below that one colour scheme per mode: bright by day, dark by night. No section switches in between, and sections run into each other without an edge
-- one colour, forest green, for buttons, links, icons, tiles and charts (`tone = "mint"`). The greys carry a little of it. Red only for heat, an alarm or a loss
-- text weights 400 and 600, no others. Size makes the order
-- short, calm movement: 0.18 s for an answer to the mouse, 0.5 s for something that appears. Nothing zooms or loops
-- liquid glass under the mouse: a card rises 4 px, its glass gets thicker, its shadow opens, and its thin edge is brightest next to the mouse. The menu and the demo tabs get a clear pane. The parts inside a card (photo, icon, number tiles, tags, links) and the tiles in the demos do the same, only gentler: the list `PARTS` in `src/js/site.js`. All of it is without a colour. The part "Liquid glass" in `src/css/site.css` says how it looks
-- liquid zoom: text under the mouse swells a little, as if under a drop of glass. `ZOOM` in `src/js/lens.js` says how much. The text itself is not changed. Without a mouse, or for visitors who asked for less motion, it stays off
+- one panel of ocean green silk (`src/img/silk.webp`) at the top of every page, with round lower corners (`--panel`): the class `night` gives it the night colours
+- the projects are large and small cards in turn; the skills are an open list without boxes
+- soft press: a button stands on soft shadows, sinks fast when pressed and springs back slowly. The part "buttons" in `src/css/site.css` says how
+- below that one colour scheme per mode: bright by day, dark by night. No section switches in between
+- ocean green for links, icons and charts (`tone = "mint"`). The greys carry a little of it. Red only for heat, an alarm or a loss.
+- liquid metal: emerald for the main button, silver for the second, gunmetal for the tabs and the closing card. The bars mirror the silk, and the reflections slide with the mouse or the page. The part "liquid metal" in `src/css/site.css` says how
+- two font families, four weights: 400 for text, 500 for labels, 600 for titles, 700 for the headline
+- short, calm movement: `--quick`, 0.18 s, for a colour, `--calm`, 0.3 s, for something that moves, 0.5 s for something that appears. Nothing zooms or loops
+- a card under the mouse rises 4 px, its shadow opens and a fine line is drawn under its title. Nothing inside it moves
+- liquid glass: the menu bar, the bar of facts and the labels on the project photos bend what lies behind them at their edges. `PANES` in `src/js/glass.js` says how much. It is light glass by day and dark glass by night. Browsers that can't bend show frosted glass
 
 The portrait is the original photo mirrored and made longer at the bottom, so it can fade out. Its large version is `photos/portrait-A-body-left-hair-right.png`, one folder above this one.
 

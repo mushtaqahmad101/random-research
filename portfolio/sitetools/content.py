@@ -36,7 +36,7 @@ def maybe(kind, default=None, choices=None):
 KINDS = {"text": (str, "a text in quotes"), "number": ((int, float), "a number without quotes"), "yes/no": (bool, "true or false without quotes"),
          "texts": (list, 'a list such as ["one", "two"]'), "entries": (list, "a list of entries"), "table": (dict, "a group of lines under a [heading]")}
 
-PHOTO = {"id": maybe("text"), "file": maybe("text"), "page": maybe("text"), "by": maybe("text"), "focus": maybe("text"), "alt": need("text", 'alt = "What the picture shows"')}
+PHOTO = {"id": maybe("text"), "file": maybe("text"), "page": maybe("text"), "by": maybe("text"), "focus": maybe("text"), "zoom": maybe("text"), "alt": need("text", 'alt = "What the picture shows"')}
 FACT = {"value": need("text", 'value = "51"'), "label": need("text", 'label = "tests, all passing"'), "short": maybe("text")}
 ITEM = {"title": need("text", 'title = "Read and check"'), "text": need("text", 'text = "What happens in this step."'), "who": maybe("text"), "icon": maybe("text", choices="icons")}
 DEMO = {"file": need("text", 'file = "cooling"', choices="demos"), "tab": maybe("text"), "title": need("text", 'title = "Nine towers, one target"'),
@@ -64,14 +64,16 @@ CV = {"summary": need("text", 'summary = "Two or three sentences."'), "photo": n
       "course": maybe("entries", []), "skill_group": need("entries", "[[skill_group]]"), "language": maybe("entries", [])}
 SKILLS = {"skill": need("entries", "[[skill]]"), "also": maybe("texts", [])}
 LANGUAGE = {"name": need("text", 'name = "English"'), "level": need("text", 'level = "professional"')}
-TILE = {**FACT, "tone": need("text", 'tone = "mint"', choices="tones"), "photo": maybe("text", choices="photos")}
 WAY = {"title": need("text", 'title = "Start simple"'), "text": need("text", 'text = "One or two sentences."'), "tone": need("text", 'tone = "mint"', choices="tones"),
        "icon": need("text", 'icon = "bulb"', choices="icons"), "photo": need("text", 'photo = "maths"', choices="photos")}
 CARD = {**WAY, "link": maybe("text")}
 ABOUT = {"title": need("text", 'title = "I\'m …"'), "lead": need("text", "lead = …"), "story_title": need("text", "story_title = …"), "story": need("text", "story = …"), "quote": maybe("text"),
-         "ways_title": need("text", "ways_title = …"), "ways_text": maybe("text"), "tile": maybe("entries", []), "way": maybe("entries", [])}
+         "ways_title": need("text", "ways_title = …"), "ways_text": maybe("text"), "photo": need("text", 'photo = "maths"', choices="photos"), "way": maybe("entries", [])}
 QUESTION = {"q": need("text", 'q = "What are you working on now?"'), "a": need("text", 'a = "The answer."')}
 CONTACT = {"title": need("text", "title = …"), "lead": need("text", "lead = …"), "photo": need("text", 'photo = "office"', choices="photos"), "question": maybe("entries", [])}
+SERVICES = {"title": need("text", "title = …"), "lead": need("text", "lead = …"), "photo": need("text", 'photo = "circuit"', choices="photos"), "service": need("entries", "[[service]]")}
+SERVICE = {"name": need("text", 'name = "Anomaly detection"'), "icon": need("text", 'icon = "pulse"', choices="icons"), "photo": need("text", 'photo = "signal"', choices="photos"),
+           "text": need("text", 'text = "One sentence about it."'), "gets": need("texts", 'gets = ["What people get"]'), "proof": maybe("text")}
 SECTION = {"title": need("text", 'title = "Projects"'), "text": maybe("text"), "lead": maybe("text")}
 HOME = {"hello": maybe("text"), "title": need("text", "title = …"), "lead": need("text", "lead = …"), "job": need("text", 'job = "Data Scientist and AI Engineer"'),
         "since": maybe("text"), "line": maybe("entries", []), "card": maybe("entries", []), "projects": need("table", "[projects]"), "demos": need("table", "[demos]"), "small": need("table", "[small]"),
@@ -80,7 +82,7 @@ SITE = {"site": need("table", "[site]"), "person": need("table", "[person]"), "p
 SITE_SITE = {"url": maybe("text", ""), "published": maybe("yes/no", False)}
 SITE_PERSON = {k: need("text", f'{k} = "…"') for k in ("name", "role", "employer", "university", "email", "linkedin", "github", "cv")}
 SITE_PAGE = {"title": need("text", 'title = "About me"'), "description": need("text", 'description = "One or two sentences for search engines."'), "photo": maybe("text", choices="photos")}
-LINE = {"icon": need("text", 'icon = "cap"', choices="icons"), "text": need("text", 'text = "BS Mathematics"')}
+LINE = {"icon": need("text", 'icon = "cap"', choices="icons"), "title": need("text", 'title = "BS Mathematics"'), "text": maybe("text")}
 
 
 def listed(names):
@@ -214,10 +216,11 @@ class Reader:
                     if e[line] and not WHEN.fullmatch(e[line]):
                         self.say(f"content/cv.toml, {key} {i + 1}", f'"{line}" is "{e[line]}". Write it like "Oct 2024", "2024" or "present"')
         about = self.entry(self.toml("about.toml"), ABOUT, "content/about.toml")
-        about["tile"] = self.entries(about["tile"], TILE, "content/about.toml", "tile")
         about["way"] = self.entries(about["way"], WAY, "content/about.toml", "way")
         contact = self.entry(self.toml("contact.toml"), CONTACT, "content/contact.toml")
         contact["question"] = self.entries(contact["question"], QUESTION, "content/contact.toml", "question")
+        services = self.entry(self.toml("services.toml"), SERVICES, "content/services.toml")
+        services["service"] = self.entries(services["service"], SERVICE, "content/services.toml", "service")
         home = self.entry(self.toml("home.toml"), HOME, "content/home.toml")
         home["line"] = self.entries(home["line"], LINE, "content/home.toml", "line")
         home["card"] = self.entries(home["card"], CARD, "content/home.toml", "card")
@@ -228,11 +231,11 @@ class Reader:
         if address["url"] and not re.fullmatch(r"https?://[^\s/?#]+(/[^\s?#]*)?", address["url"]):
             self.say("content/site.toml, [site]", f'"url" is "{address["url"]}". Write the whole address, for example "https://mushtaqahmad.dev"')
         pages = {}
-        for key in ("home", "about", "cv", "contact", "lost"):
+        for key in ("home", "services", "about", "cv", "contact", "lost"):
             pages[key] = self.entry((site["page"] or {}).get(key, {}), SITE_PAGE, f"content/site.toml, [page.{key}]")
         return {
             "site": address, "person": self.entry(site["person"] or {}, SITE_PERSON, "content/site.toml, [person]"), "pages": pages,
-            "photos": photos, "projects": projects, "cv": cv, "about": about, "contact": contact, "home": home,
+            "photos": photos, "projects": projects, "cv": cv, "about": about, "contact": contact, "home": home, "services": services,
             "skills": self.entries(skills["skill"], SKILL, "content/skills.toml", "skill"), "also": skills["also"],
         }
 

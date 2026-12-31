@@ -1,5 +1,5 @@
-// Runs on every page: menu, day and night colours, copy buttons, printing and the contact form.
-import { startLens } from './lens.js';
+// Runs on every page: menu, day and night colours, glass, copy buttons, printing and the contact form.
+import { startGlass } from './glass.js';
 
 const root = document.documentElement;
 const $ = (selector, el = document) => el.querySelector(selector);
@@ -50,43 +50,84 @@ themeBtn.addEventListener('click', () => {
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => saved.get() || setTheme(e.matches ? 'dark' : 'light'));
 setTheme(root.dataset.theme);
 
-// The header is dark green glass over the top of each page, and takes the colours of the page after it
-const bar = $('.top');
-const opening = $('main > .night');
-if (opening && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => bar.classList.toggle('night', e.isIntersecting || e.boundingClientRect.top > 0), { rootMargin: '-56px 0px 0px' }).observe(opening.lastElementChild);
-
-// The edge of a glass card is brightest next to the mouse, and the part of the card under the mouse is glass too.
-// A lifted part keeps the 3 px it has left, so it doesn't shake when the mouse is on its lower edge.
-if (matchMedia('(hover: hover)').matches) {
-  const PARTS = '.card__pic, .badge, .tile-icon, .chips > div, .tools li, .card__end .more, .skill__where a, .tower, .result, .sensors li, .choice';
-  let lit = null;
-  const over = (el, { clientX: x, clientY: y }, more = 0) => {
-    const box = el.getBoundingClientRect();
-    return x >= box.left && x <= box.right && y >= box.top && y <= box.bottom + more;
-  };
-  root.addEventListener('pointerleave', () => {
-    lit?.classList.remove('lit');
-    lit = null;
+// Reflections in the metal slide with the mouse, or with the page where there is no mouse
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  const onScreen = new Set(); // only the metal on the screen is told, so a mouse move never restyles the whole page
+  const watch = new IntersectionObserver((seen) => {
+    for (const { target, isIntersecting } of seen) onScreen[isIntersecting ? 'add' : 'delete'](target);
+    ask();
   });
-  document.addEventListener('pointermove', (e) => {
-    const pane = e.target.closest?.('.card, .skill, .fill, .point, .ways-in li, .tiles > div, .figures > div, .demo, .about-it');
-    const under = pane && e.pointerType === 'mouse' ? document.elementsFromPoint(e.clientX, e.clientY).find((el) => el.matches(PARTS) && pane.contains(el) && over(el, e)) : null;
-    const part = under ?? (lit && over(lit, e, 3) ? lit : null);
-    if (part !== lit) {
-      lit?.classList.remove('lit');
-      part?.classList.add('lit');
-      lit = part;
+  for (const el of document.querySelectorAll('.cta .wrap, .tabs, .btn, .round')) if (!el.parentElement.closest('.cta .wrap, .tabs')) watch.observe(el);
+  let waiting = false;
+  let mouse = null;
+  const shine = () => {
+    waiting = false;
+    const moved = scrollY / innerHeight;
+    const mx = (mouse ? mouse.x : 0.5 - 0.5 * Math.cos(moved * 2 + 1)).toFixed(3);
+    const my = (0.5 - 0.5 * Math.cos(moved * 1.5 + (mouse ? mouse.y : 0.4) * 1.5)).toFixed(3);
+    for (const el of onScreen) {
+      el.style.setProperty('--mx', mx);
+      el.style.setProperty('--my', my);
     }
-    for (const el of [pane, part]) {
-      if (!el) continue;
-      const box = el.getBoundingClientRect();
-      el.style.setProperty('--x', `${Math.round(e.clientX - box.left)}px`);
-      el.style.setProperty('--y', `${Math.round(e.clientY - box.top)}px`);
-    }
+  };
+  const ask = () => {
+    if (!waiting) requestAnimationFrame(shine);
+    waiting = true;
+  };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    mouse = { x: e.clientX / innerWidth, y: e.clientY / innerHeight };
+    ask();
   }, { passive: true });
 }
 
-startLens();
+// Over the silk and other dark things the glass of the menu bar is almost clear. Over a light page it needs its tint
+const bar = $('.top');
+for (const name of ['edge', 'edge edge--low']) document.body.append(Object.assign(document.createElement('div'), { className: name }));
+const dark = [...document.querySelectorAll('main > .night, .card:not(.card--tint) .card__pic, .cta .wrap')];
+let asked = 0;
+const lookBehind = () => {
+  asked = 0;
+  const glass = bar.firstElementChild.getBoundingClientRect();
+  const middle = glass.top + glass.height / 2;
+  let covered = 0;
+  for (const el of dark) {
+    const r = el.getBoundingClientRect();
+    if (r.top < middle && r.bottom > middle) covered += Math.max(0, Math.min(r.right, glass.right) - Math.max(r.left, glass.left));
+  }
+  bar.classList.toggle('is-clear', covered > glass.width * 0.8);
+  root.classList.toggle('is-moved', scrollY > 24);
+  root.classList.toggle('is-end', scrollY + innerHeight > root.scrollHeight - 24);
+};
+for (const type of ['scroll', 'resize']) addEventListener(type, () => (asked ||= requestAnimationFrame(lookBehind)), { passive: true });
+lookBehind();
+
+// The edge of a card is brightest next to the mouse
+if (matchMedia('(hover: hover)').matches) {
+  document.addEventListener('pointermove', (e) => {
+    const pane = e.target.closest?.('.card, .skill, .point, .ways-in li, .figures > div');
+    if (!pane) return;
+    const box = pane.getBoundingClientRect();
+    pane.style.setProperty('--x', `${Math.round(e.clientX - box.left)}px`);
+    pane.style.setProperty('--y', `${Math.round(e.clientY - box.top)}px`);
+  }, { passive: true });
+}
+
+startGlass();
+
+// Soft press: a quick tap is over before the button has gone down, so it stays pressed for at least 0.14 s
+document.addEventListener('pointerdown', (e) => {
+  const btn = e.button === 0 && e.target.closest?.('.btn, .round, .choice');
+  if (!btn) return;
+  const since = performance.now();
+  btn.classList.add('is-pressed');
+  const up = () => {
+    for (const type of ['pointerup', 'pointercancel']) removeEventListener(type, up);
+    setTimeout(() => btn.classList.remove('is-pressed'), Math.max(0, 140 - (performance.now() - since)));
+  };
+  for (const type of ['pointerup', 'pointercancel']) addEventListener(type, up);
+}, { passive: true });
 
 // Copying, with a short answer on the button itself
 const say = document.body.appendChild(Object.assign(document.createElement('p'), { className: 'sr' }));
@@ -120,9 +161,10 @@ $('[data-print]')?.addEventListener('click', () => print());
 
 // Everything below the first screen arrives once, when the visitor reaches it. Neighbours follow each other with a short delay.
 // Without this script, and for visitors who asked for less motion, everything is simply there.
-const ARRIVE = `.head, .intro__text > *, .story__text > *, .card, .skill, .fill, .point, .figures > div, .tiles > div, .flow li, .split > :first-child, .split .prose, .timeline li,
+const ARRIVE = `.head, .intro__text > *, .story__text > *, .card, .skill, .index__row, .point, .figures > div, .flow li, .split > :first-child, .split .prose, .timeline li,
   .faq details, .tabs, .frame, .demo--top, .about-it, .note, .cta .wrap > *, .reach__list > h2, .ways-in li, .form, .foot__grid > *`;
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+// Where the browser can tie the fade at the edges to scrolling ("edges" in site.css), that is the whole movement and this one is not needed.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches && !CSS.supports('animation-timeline: view()')) {
   // A clock takes "here" away again, not the end of the animation: even where animations are paused, nothing can stay invisible,
   // and afterwards the element is as if nothing had happened, so its own hover effects work.
   const show = (el) => {

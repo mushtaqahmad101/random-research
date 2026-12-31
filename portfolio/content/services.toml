@@ -1,0 +1,54 @@
+# The Services page. One [[service]] = one row. Copy a block to add one.
+#   proof    the project that shows it: a file name in content/projects/ without .toml
+
+title = "From raw data to a tool that people use"
+lead = "Six things I can build with you. Each one is backed by a project on this site, so you can see how I work before you write to me."
+photo = "circuit"
+
+[[service]]
+name = "Forecasting and optimisation"
+icon = "target"
+photo = "control"
+text = "Know what comes next, and which setting costs the least."
+gets = ["A forecast tested against a simple method", "The best setting, found by calculation and not by trial and error", "Limits that keep every recommendation safe"]
+proof = "cooling-tower-optimiser"
+
+[[service]]
+name = "Anomaly detection"
+icon = "pulse"
+photo = "trend"
+text = "Hear about a problem while it is still small."
+gets = ["Models that learn what normal looks like in your data", "Alarms that name the signals behind them", "Limits set with statistics, to keep false alarms rare"]
+proof = "generator-fault-detection"
+
+[[service]]
+name = "AI assistants"
+icon = "chat"
+photo = "brain"
+text = "Ask your data a question in plain English and check the answer."
+gets = ["An assistant that plans with a language model and calculates with tested code", "The steps and numbers behind each answer", "A question back when something is unclear, never a guess"]
+proof = "energy-chat-assistant"
+
+[[service]]
+name = "Automated reporting"
+icon = "slides"
+photo = "clicks"
+text = "The monthly report builds itself."
+gets = ["Data collected and cleaned without copying by hand", "Charts and tables in your own PowerPoint layout", "One set of formulas, so everyone sees the same numbers"]
+proof = "seo-reporting-tool"
+
+[[service]]
+name = "Computer vision"
+icon = "camera"
+photo = "inspection"
+text = "Let photos do the checking."
+gets = ["Faults detected and classified in real time", "Detection that learns from good examples when bad ones are rare"]
+proof = "visual-defect-inspection"
+
+[[service]]
+name = "Sensor data quality"
+icon = "gauge"
+photo = "level"
+text = "Decisions are only as good as the readings behind them."
+gets = ["Impossible readings caught as they arrive", "Gaps filled with values that make sense", "Clean data for every chart, alarm and forecast"]
+proof = "level-sensor-check"

@@ -20,6 +20,10 @@ cv = "Mushtaq-Ahmad-CV.pdf"
 title = "Mushtaq Ahmad | Data Scientist and AI Engineer"
 description = "Mushtaq Ahmad is a data scientist and AI engineer. Case studies in optimisation, anomaly detection, AI assistants and automated reporting, with live demos."
 
+[page.services]
+title = "Services | Mushtaq Ahmad, Data Scientist and AI Engineer"
+description = "Forecasting, optimisation, anomaly detection, AI assistants, automated reporting and computer vision, each with a project that shows how it is done."
+
 [page.about]
 title = "About Mushtaq Ahmad | Data Scientist and AI Engineer"
 description = "The story, the way of working and the career so far of a data scientist and AI engineer with a degree in mathematics."

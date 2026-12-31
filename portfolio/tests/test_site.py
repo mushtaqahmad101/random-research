@@ -84,6 +84,8 @@ class SiteTests(unittest.TestCase):
     def test_the_site_as_it_is(self):
         pages = self.make()
         self.assertEqual(sorted(pages)[:4], ["404.html", "about/index.html", "contact/index.html", "cv/index.html"])
+        self.assertIn("services/index.html", pages)
+        self.assertIn('href="../work/cooling-tower-optimiser/"', pages["services/index.html"])
         self.assertIn('content="noindex"', pages["index.html"])
 
     def test_one_more_project_and_skill(self):
@@ -98,10 +100,11 @@ class SiteTests(unittest.TestCase):
         for name, text in pages.items():
             self.assertIn('work/sample-project/">Name of the project</a></li>', text, f"footer of {name}")
         self.assertIn("One line for your CV.", pages["cv/index.html"])
-        before = pages["work/seo-reporting-tool/index.html"]
+        before = pages["work/level-sensor-check/index.html"]
         self.assertIn("Case study: Name of the project", before, "the next-project link of the page before it")
-        self.assertIn("Case study: AI data assistant", page, "the last page leads back to the first")
-        self.assertIn(">5</dd>", pages["about/index.html"], "the number of systems on the About page")
+        self.assertIn("Case study: Real-time defect inspection", page, "the last page leads back to the first")
+        self.assertIn("Seven systems built", pages["about/index.html"], "the number of systems on the About page")
+        self.assertIn("Seven systems from my work", home)
 
     def test_any_number_of_entries(self):
         for n in range(1, 6):
@@ -117,10 +120,10 @@ class SiteTests(unittest.TestCase):
         self.assertFalse((self.out / "work" / "tiny").exists())
 
     def test_taking_projects_away(self):
-        for name in ("visual-defect-inspection", "plant-disease-detection", "level-sensor-check", "training-pipeline"):
+        for name in ("visual-defect-inspection", "level-sensor-check"):
             (self.content / "projects" / f"{name}.toml").unlink()
-        self.edit("skills.toml", '"generator-fault-detection", "training-pipeline"]', '"generator-fault-detection"]')
-        self.edit("skills.toml", 'used_in = ["visual-defect-inspection", "plant-disease-detection"]', "used_in = []")
+        self.edit("skills.toml", '"seo-reporting-tool", "level-sensor-check"]', '"seo-reporting-tool"]')
+        self.edit("skills.toml", 'used_in = ["visual-defect-inspection"]', "used_in = []")
         self.assertNotIn("Smaller projects", self.make()["index.html"])
 
     def test_a_hidden_project_stays_off_the_site(self):
@@ -134,6 +137,8 @@ class SiteTests(unittest.TestCase):
         self.assertTrue((self.out / "og" / "home.png").exists())
 
     def test_the_card_shows_the_short_label_and_the_kind(self):
+        three = 'facts = [{ value = "0.15 °C", label = "average error, 30 minutes ahead", short = "Avg error" }, { value = "9", label = "towers" }, { value = "51", label = "tests" }]'
+        self.edit("projects/cooling-tower-optimiser.toml", 'icon = "sliders"', 'icon = "sliders"\n' + three)
         home = self.make()["index.html"]
         self.assertIn("<dt>Avg error</dt>", home)
         self.assertNotIn("average error, 30 minutes ahead", home)
@@ -144,8 +149,8 @@ class SiteTests(unittest.TestCase):
     def test_only_photos_in_use_go_online(self):
         self.make()
         self.assertEqual(list(self.out.rglob("plant-*.webp")), [])
-        self.assertTrue(list(self.out.rglob("maths-*.webp")))
-        self.edit("home.toml", 'photo = "laptop"', 'photo = "plant"')
+        self.assertTrue(list(self.out.rglob("equations-*.webp")))
+        self.edit("home.toml", 'photo = "phone"', 'photo = "plant"')
         self.make()
         self.assertEqual(len(list(self.out.rglob("plant-*.webp"))), len(build.WIDTHS))
 
@@ -251,6 +256,8 @@ class SaveTests(unittest.TestCase):
         photos.remote = lambda *a, **k: real(*a, **k).replace("https://images.unsplash.com", self.home)
         keep.save_photos(photos, build.WIDTHS)
         self.assertEqual(photos.waiting(), [])
+        for own in (ROOT / "src" / "img" / "photos").glob("chart-*"):
+            shutil.copy(own, photos.folder)
         keep.save_fonts(self.home + "/fonts", self.src / "fonts")
         self.assertEqual(sorted(f.name for f in (self.src / "fonts").iterdir()), ["fonts.css", "sofia-sans-condensed-latin.woff2", "sofia-sans-latin-ext.woff2", "sofia-sans-latin.woff2"])
         count = len(self.asked)

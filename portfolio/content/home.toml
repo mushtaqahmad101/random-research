@@ -1,73 +1,82 @@
 # The texts of the home page. The projects and skills on it come from content/projects/ and content/skills.toml.
 
 hello = "Hi, I'm Mushtaq Ahmad"
-title = "I build AI that shows its work"
-lead = "Data scientist and AI engineer working on forecasting, optimisation, anomaly detection and AI assistants whose answers you can check."
+title = "I make data think\u00a0ahead."
+lead = "Data science and AI that forecast what comes next, catch problems early and answer your questions in plain English."
 
-# The line of facts at the lower edge of the top section, also on the About page
+# Four facts for employers at the lower edge of the top section, also on the About page. The first one is your job.
+# {projects} becomes the number of large projects, in words
 job = "Data Scientist and AI Engineer"
+since = "At Nexalyze since 2024"
+
+[[line]]
+icon = "layers"
+title = "{projects} systems built"
+text = "From sensor data to AI assistants"
+
+[[line]]
+icon = "code"
+title = "Python, PyTorch, LangChain"
+text = "The tools I build with"
 
 [[line]]
 icon = "cap"
-text = "BS Mathematics, CGPA 3.55/4.00"
+title = "BS Mathematics"
+text = "CGPA 3.55 out of 4.00"
 
-[[line]]
-icon = "globe"
-text = "English and Urdu"
-
-# The four photo cards beside "I came to AI through mathematics". {email} is replaced by your address from site.toml.
+# The four photo cards beside "I came to data science and AI through mathematics". {email} is replaced by your address from site.toml.
 [[card]]
 title = "Education"
 text = "BS Mathematics from The Islamia University of Bahawalpur, CGPA 3.55/4.00."
 tone = "mint"
 icon = "cap"
-photo = "maths"
+photo = "equations"
 link = "about/#career"
 
 [[card]]
 title = "Experience"
-text = "Data Scientist and AI Engineer. At Nexalyze since July 2024, where I started as an intern."
+text = "Data Scientist and AI Engineer at Nexalyze since October 2024, after three months there as an intern."
 tone = "mint"
 icon = "briefcase"
-photo = "office"
+photo = "desks"
 link = "cv/"
 
 [[card]]
-title = "What I build"
-text = "Forecasts, optimisers, anomaly detection, AI assistants and automated reports, in Python."
+title = "Services"
+text = "Forecasting, optimisation, anomaly detection, AI assistants, computer vision and automated reports."
 tone = "mint"
 icon = "code"
-photo = "code"
-link = "#work"
+photo = "circuit"
+link = "services/"
 
 [[card]]
 title = "Contact"
 text = "{email}. I'm happy to talk about my projects and the methods behind them."
 tone = "mint"
 icon = "mail"
-photo = "laptop"
+photo = "phone"
 link = "contact/"
 
 [projects]
-title = "Systems I built at Nexalyze"
-text = "Client names, real data and business results stay private, so the demos use invented data."
+title = "Built for real work"
+text = "{projects} systems from my work at Nexalyze. Client names, real data and business results stay private, so the demos use invented data."
 
 [demos]
-title = "Try the ideas yourself"
-text = "Each demo is new code that runs in your browser with invented data. Nothing you type leaves this page."
+title = "Don't take my word for it"
+text = "Try it yourself. Each demo is new code that runs in your browser with invented data. Nothing you type leaves this page."
 
 [small]
 title = "Smaller projects"
 
 [skills]
-title = "What I work with"
+title = "The toolbox behind it all"
 text = "I used each of these in a project on this page. The links show where."
 
 [about]
-title = "I came to AI through mathematics"
+title = "I came to data science and AI through mathematics"
 lead = "My degree is in mathematics, and it still shapes how I work. I start from the statistics, then add machine learning only where tests show that it helps."
 text = "At Nexalyze I take projects from raw data to a working tool. I want to keep doing exactly that, on harder and more interesting problems."
 
 [contact]
-title = "Questions about my work?"
+title = "Got data? Let's make it useful."
 text = "Email is the quickest way to reach me."

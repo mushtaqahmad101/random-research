@@ -1,21 +1,16 @@
 title = "Optimisation engine"
 kind = "Forecasting and optimisation"
-order = 2
+order = 5
 tone = "mint"
 icon = "sliders"
-photo = "lights"
+photo = "control"
 card = "Forecasts the next 30 minutes and finds the settings that reach a target with the least power."
 tools = ["Python", "NumPy", "pandas", "SciPy", "MongoDB", "pytest"]
-facts = [
-  { value = "0.15 °C", label = "average error, 30 minutes ahead", short = "Avg error" },
-  { value = "30 min", label = "between two plans", short = "Plan every" },
-  { value = "51", label = "tests, all passing", short = "Tests passed" },
-]
 
 lead = "Many settings can reach a target, and one of them is the cheapest. This system forecasts how nine cooling towers will behave, finds the fan speeds that need the least power and gives new advice every 30 minutes."
 description = "A forecasting and optimisation system that combines physics, an exact optimiser and a small machine-learning correction. With a live demo."
 my_part = "The method and almost all of the code. A colleague handled the deployment."
-scope = "About 8,500 lines of Python with 51 automated tests"
+scope = "Nine cooling towers, with new advice every 30 minutes"
 cv = [
   "Built a system that recommends fan speeds for nine cooling towers every 30 minutes. It combines tower physics, an exact optimiser and a small machine-learning correction.",
   "Predicts the water temperature 30 minutes ahead with an average error of about 0.15 °C on the two towers with meters.",
@@ -126,8 +121,8 @@ value = "9"
 label = "towers planned together, each with its own size and condition"
 
 [[part.item]]
-value = "51"
-label = "automated tests for the physics, the search and the rules, all passing"
+value = "30 min"
+label = "from one recommendation to the next, so it keeps up with the weather"
 
 [[part]]
 type = "text"

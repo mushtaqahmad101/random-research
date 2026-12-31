@@ -33,17 +33,13 @@
   </div>
 </section>
 
-{% set g = grid(big, 4) %}
 <section class="band band--alt" id="work" aria-labelledby="work-title">
   <div class="wrap">
     <div class="head"><h2 id="work-title">{{ home.projects.title }}</h2>{% if home.projects.text %}<p>{{ home.projects.text }}</p>{% endif %}</div>
-    <div class="cards" style="--cols: {{ g.cols }}">
+    <div class="cards">
       {% for p in big %}
       {% include "parts/card.html" %}
       {% endfor %}
-      {% if g.free or g.free2 %}
-      <a class="fill free-{{ g.free }} free2-{{ g.free2 }}" href="{{ person.github }}" rel="noopener"><span class="tile-icon">{{ icon("github") }}</span><b class="num">More on GitHub</b><span>My open projects and course work</span></a>
-      {% endif %}
     </div>
   </div>
 </section>
@@ -63,7 +59,6 @@
       {% set level = "h3" %}
       {% set title_id = "demo-" + p.demo.file %}
       {% set more = root + "work/" + p.slug + "/" if p.page else "" %}
-      {% set picture = p.photo %}
       <div class="demo tone-{{ p.tone }}{% if loop.first %} is-on{% endif %}" id="try-{{ demo.file }}" role="tabpanel" aria-labelledby="tab-{{ demo.file }}">
         {% include "parts/demo.html" %}
       </div>
@@ -87,20 +82,16 @@
 </section>
 {% endif %}
 
-{% set g = grid(skills, 3 if skills | length <= 6 else 4) %}
 <section class="band band--alt" id="skills" aria-labelledby="skills-title">
   <div class="wrap">
     <div class="head"><h2 id="skills-title">{{ home.skills.title }}</h2>{% if home.skills.text %}<p>{{ home.skills.text }}</p>{% endif %}</div>
-    <div class="skills" style="--cols: {{ g.cols }}">
+    <div class="index">
       {% for skill in skills %}
       {% include "parts/skill.html" %}
       {% endfor %}
-      {% if also and (g.free or g.free2) %}
-      <a class="fill free-{{ g.free }} free2-{{ g.free2 }}" href="{{ root }}cv/"><span class="tile-icon">{{ icon("file") }}</span><b class="num">Also on my CV</b><span>{{ also | sentence }}</span></a>
-      {% endif %}
     </div>
-    {% if also and not g.free %}
-    <p class="note{% if g.free2 %} note--wide{% endif %}">Also on my <a href="{{ root }}cv/">CV</a>: {{ also | sentence }}.</p>
+    {% if also %}
+    <p class="note">Also on my <a href="{{ root }}cv/">CV</a>: {{ also | sentence }}.</p>
     {% endif %}
   </div>
 </section>

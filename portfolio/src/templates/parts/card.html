@@ -9,7 +9,7 @@
     {% endfor %}
   </dl>
   {% else %}
-  <ul class="tools">{% for t in p.tools %}<li>{{ t }}</li>{% endfor %}</ul>
+  <ul class="tools">{% for t in p.tools %}{% if loop.index <= 5 %}<li>{{ t }}</li>{% endif %}{% endfor %}</ul>
   {% endif %}
   <div class="card__end{% if not (p.page or p.link or p.demo) %} card__end--none{% endif %}">
     {% if p.page %}

@@ -1,9 +1,69 @@
-title = "Visual defect inspection"
-order = 5
-big = false
+title = "Real-time defect inspection"
+kind = "Computer vision"
+order = 1
 tone = "mint"
 icon = "camera"
-photo = "code"
-card = "Checks a product from three photos. One model names the type of defect. Two others learn only from good examples, so they can flag defects they were never shown."
+photo = "inspection"
+card = "Detects faults in real time and classifies them, with a hybrid of models that also flags faults it was never shown."
 tools = ["Python", "PyTorch", "DINOv2", "PatchCore", "OpenCV"]
-cv = ["Built models that find and name product defects in photos from three sides, and others that learn from good examples only."]
+
+lead = "An industrial system that detects faults in real time and classifies them. It joins two kinds of models in one hybrid: one names the known faults, the others notice what nobody has shown them before."
+description = "An industrial system that detects and classifies product faults in real time, with a hybrid of models that also flags faults it has never seen."
+my_part = "The models that find and name the defects"
+scope = "Three models joined in one hybrid, running in real time"
+cv = ["Built a hybrid of models for real-time fault detection and classification: one names known defects in photos from three sides, two learn from good examples only."]
+
+[[part]]
+type = "text"
+title = "The problem"
+text = """
+A scratch can be plain from above and invisible from the side. So one photo is not enough to pass a product.
+
+The check also has to keep up with production, so the answer is needed in real time.
+
+The third problem is the data. A production line makes thousands of good products and only a few bad ones, and the next defect may be one that nobody has a photo of.
+"""
+
+[[part]]
+type = "steps"
+title = "From three photos to a verdict, in real time"
+
+[[part.item]]
+title = "See"
+text = "Takes in photos of the product from three sides."
+
+[[part.item]]
+title = "Classify"
+text = "A model trained on known defects says which type it sees."
+
+[[part.item]]
+title = "Detect"
+text = "Two more models compare the photos with what good products look like."
+
+[[part.item]]
+title = "Flag"
+text = "Whatever doesn't fit is flagged, even if it has no name yet."
+
+[[part]]
+type = "points"
+title = "Why a hybrid of models"
+
+[[part.item]]
+title = "It knows the usual faults"
+icon = "search"
+text = "One model learned from photos of real defects. It gives the fault a name, so people know what to look for on the line."
+
+[[part.item]]
+title = "It notices the unusual ones"
+icon = "alert"
+text = "Two models learned from good products only. They need no photo of a fault to see that a surface is not as it should be."
+
+[[part.item]]
+title = "It looks at small patches"
+icon = "layers"
+text = "PatchCore cuts a photo into small patches and compares each one with patches of good products. A small mark stands out that way."
+
+[[part]]
+type = "text"
+title = "What you see here, and what you don't"
+text = "The product, the photos and the results belong to the client, so they are not on this page. The metal part in the picture is drawn, and so is its scratch."

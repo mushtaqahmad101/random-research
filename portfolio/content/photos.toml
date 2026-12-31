@@ -5,6 +5,7 @@
 # Your own picture: put it in src/img/photos/ and give its name, for example  file = "my-plant.jpg"
 #
 # "alt" describes the photo for people who can't see it. "focus" is the spot that must stay visible when it is cut.
+# "zoom" (for example "1.2") shows a photo a little larger on the cards, to leave out its edges.
 # Photos that no page uses stay in this list, so you can switch to them. They are not copied to the site.
 # "page" and "by" are only a note for you, of where a photo comes from. The site does not show them.
 # All photos below are free to use under the Unsplash License: https://unsplash.com/license
@@ -108,7 +109,8 @@ id = "photo-1551288049-bebda4e38f71"
 page = "https://unsplash.com/photos/JKUTrJ4vK00"
 by = "Luke Chesser"
 alt = "A dark screen with bar charts and curves"
-focus = "50% 40%"
+focus = "34% 40%"
+zoom = "1.26"
 
 [signal]
 id = "photo-1518186285589-2f7649de83e0"
@@ -122,3 +124,80 @@ id = "photo-1558494949-ef010cbdcc31"
 page = "https://unsplash.com/photos/M5tzZtFCOfs"
 by = "Taylor Vick"
 alt = "Network cables in a server rack"
+
+[equations]
+id = "photo-1635070041078-e363dbe005cb"
+alt = "White formulas, graphs and geometric figures on black"
+focus = "50% 20%"
+
+[towers]
+id = "photo-1486406146926-c627a92ad1ab"
+alt = "Dark glass office towers seen from the street"
+focus = "50% 40%"
+
+[circuit]
+id = "photo-1550751827-4bd374c3f58b"
+alt = "A circuit board with glowing pale green lines"
+focus = "50% 40%"
+
+[glow]
+id = "photo-1531297484001-80022131f5a1"
+alt = "A half open laptop that glows in a dark room"
+focus = "50% 40%"
+
+[pen]
+id = "photo-1455390582262-044cdead277a"
+alt = "The nib of a fountain pen writing on lined paper"
+focus = "50% 30%"
+
+[nodes]
+id = "photo-1639322537228-f710d846310a"
+alt = "Small cubes joined by lines, on black"
+focus = "50% 30%"
+
+[notes]
+id = "photo-1484480974693-6ca0a78fb36b"
+alt = "A hand ticking off a list in a notebook"
+focus = "70% 50%"
+
+[chair]
+id = "photo-1487017159836-4e23ece2e4cf"
+alt = "A white chair at a dark wooden desk with a laptop"
+focus = "60% 40%"
+
+[desks]
+id = "photo-1454165804606-c3d57bc86b40"
+alt = "Two people at work at one table, with laptops and handwritten notes"
+focus = "50% 50%"
+
+[phone]
+id = "photo-1534536281715-e28d76689b4d"
+alt = "An old dial telephone of black metal against a dark wall"
+focus = "66% 60%"
+
+[brain]
+id = "photo-1674027444485-cec3da58eef4"
+alt = "A brain drawn as a net of glowing points and lines"
+focus = "50% 34%"
+
+[lab]
+id = "photo-1581091226825-a6a2a5aee158"
+alt = "An engineer with a laptop between machines in a workshop"
+focus = "50% 60%"
+
+# Pictures drawn for this site, with invented figures. A file name that starts with "chart-" is shown whole and in its own colours.
+[trend]
+file = "chart-anomaly.webp"
+alt = "Example chart: a temperature leaves its normal range and an alarm is raised"
+
+[clicks]
+file = "chart-report.webp"
+alt = "Example charts: clicks from search this year and last year, and clicks by device"
+
+[inspection]
+file = "chart-inspection.webp"
+alt = "Drawn example: a metal part from three sides, with a scratch marked in two of them"
+
+[level]
+file = "chart-level.webp"
+alt = "Example chart: impossible readings of a tank level are replaced by values that fit"

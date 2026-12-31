@@ -16,7 +16,7 @@
       <h2>Projects</h2>
       <ul>
         {% for p in case_studies %}
-        {% if loop.index <= 6 %}
+        {% if loop.index <= 8 %}
         <li><a href="{{ root }}work/{{ p.slug }}/">{{ p.title }}</a></li>
         {% endif %}
         {% endfor %}
@@ -25,6 +25,7 @@
     <div>
       <h2>More</h2>
       <ul>
+        <li><a href="{{ root }}services/">Services</a></li>
         <li><a href="{{ root }}#skills">Skills</a></li>
         <li><a href="{{ root }}about/">About me</a></li>
         <li><a href="{{ root }}cv/">CV</a></li>

@@ -20,11 +20,7 @@
       <blockquote class="quote">{{ about.quote }}</blockquote>
       {% endif %}
     </div>
-    <dl class="tiles">
-      {% for t in about.tile %}
-      <div class="tone-{{ t.tone }}">{% if t.photo %}{{ photo(t.photo, sizes="320px", alt="") }}{% endif %}<dt>{{ t.label }}</dt><dd class="value">{{ t.value }}</dd></div>
-      {% endfor %}
-    </dl>
+    <div class="story__pic card__pic">{{ photo(about.photo, sizes="(max-width: 960px) 92vw, 664px", alt="") }}</div>
   </div>
 </section>
 

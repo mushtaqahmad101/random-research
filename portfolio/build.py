@@ -111,8 +111,9 @@ class Photos:
                 attrs += [f'src="{address(800)}"', f'srcset="{", ".join(f"{address(w)} {w}w" for w in WIDTHS)}"', f'sizes="{sizes}"']
             attrs.append('width="1200" height="800"')
             attrs.append('fetchpriority="high"' if eager else 'loading="lazy" decoding="async"')
-            if p["focus"]:
-                attrs.append(f'style="object-position: {p["focus"]}"')
+            style = ([f'object-position: {p["focus"]}'] if p["focus"] else []) + ([f'--zoom: {p["zoom"]}; --from: {p["focus"] or "50% 50%"}'] if p["zoom"] else [])
+            if style:
+                attrs.append(f'style="{html.escape("; ".join(style), quote=True)}"')
             attrs.append(f'alt="{html.escape(p["alt"] if alt is None else alt, quote=True)}"')
             return Safe(f'<img {" ".join(attrs)}>')
         return photo
@@ -134,7 +135,7 @@ def structured_data(page, data, url):
         "@type": "Person", "@id": f"{url}/#me" if url else "#me", "name": person["name"], "jobTitle": data["cv"]["job"][0]["title"],
         "worksFor": {"@type": "Organization", "name": person["employer"]},
         "alumniOf": {"@type": "CollegeOrUniversity", "name": person["university"]},
-        "knowsAbout": [s["name"] for s in data["skills"]], "sameAs": [person["linkedin"], person["github"]],
+        "knowsAbout": [s["name"] for s in data["services"]["service"]], "sameAs": [person["linkedin"], person["github"]],
     }
     if url:
         me |= {"url": f"{url}/", "image": f"{url}/mushtaq-ahmad.jpg"}
@@ -147,6 +148,8 @@ def structured_data(page, data, url):
         if url:
             article |= {"url": page["address"], "image": page["image"]}
         nodes = [article]
+    elif page["kind"] == "services":
+        nodes = [{"@type": "Service", "name": s["name"], "description": s["text"], "provider": me} for s in data["services"]["service"]]
     elif page["kind"] == "contact":
         nodes = [{"@type": "ContactPage", "name": page["title"], "inLanguage": "en", "mainEntity": me}]
     else:
@@ -206,8 +209,11 @@ def prepare(data):
             part["band"] = "band" if k % 2 == 0 else "band band--alt"
     big = [p for p in projects if p["big"]]
     data |= {"big": big, "small": [p for p in projects if not p["big"]], "case_studies": pages, "demos": [p for p in projects if p["demo"]], "cv_projects": [p for p in projects if p["cv"]]}
-    for t in data["about"]["tile"]:
-        t["value"] = t["value"].replace("{projects}", str(len(big)))
+    words = "No One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve".split()
+    count = words[len(big)] if len(big) < len(words) else str(len(big))
+    for entry in data["home"]["line"]:
+        entry["title"] = entry["title"].replace("{projects}", count)
+    data["home"]["projects"]["text"] = (data["home"]["projects"].get("text") or "").replace("{projects}", count)
     for c in data["home"]["card"]:
         c["text"] = c["text"].replace("{email}", data["person"]["email"])
     look = {"job": ("mint", "briefcase"), "course": ("mint", "book"), "education": ("mint", "cap")}
@@ -245,6 +251,7 @@ def list_pages(data):
     yield page("", "home", "home", data["person"]["name"], **{**texts["home"], "demos": bool(data["demos"])}, picture="home")
     for p in data["case_studies"]:
         yield page(f"work/{p['slug']}/", "project", "work", p["title"], title=f"{p['title']} | {data['person']['name']}", description=p["description"], picture=p["slug"], project=p) | {"demos": any(x["type"] == "demo" for x in p["part"])}
+    yield page("services/", "services", "services", "Services", **texts["services"], picture="home")
     yield page("about/", "about", "about", f"About {data['person']['name']}", **texts["about"], picture="about")
     yield page("cv/", "cv", "cv", "CV", **texts["cv"], picture="about")
     yield page("contact/", "contact", "contact", "Contact", **texts["contact"], picture="home")
@@ -304,8 +311,10 @@ def build(target=DIST, quiet=False, paper=False):
     def values_for(page, root, paper=False):
         assets = f"{root}assets/{version}/"
         skills = [s | {"projects": [{"title": p["title"], "address": f"{root}work/{p['slug']}/" if p["page"] else p["link"] or f"{root}#work"} for p in data["projects"] if p["slug"] in s["used_in"]]} for s in data["skills"]]
+        proof = {p["slug"]: {"title": p["title"], "address": f"{root}work/{p['slug']}/" if p["page"] else p["link"] or f"{root}#work"} for p in data["projects"]}
+        services = data["services"] | {"service": [s | {"proof": proof.get(s["proof"])} for s in data["services"]["service"]]}
         return {
-            **{k: data[k] for k in ("site", "person", "home", "about", "cv", "contact", "also", "big", "small", "demos", "case_studies", "cv_projects", "career")},
+            "services": services, **{k: data[k] for k in ("site", "person", "home", "about", "cv", "contact", "also", "big", "small", "demos", "case_studies", "cv_projects", "career")},
             "skills": skills, "page": page, "p": page.get("project"), "next": (page.get("project") or {}).get("next"), "root": root, "assets": assets, "paper": paper,
             "fonts": f"{assets}fonts/fonts.css" if font_files else FONTS, "font_files": font_files, "waiting": waiting, "year": dt.date.today().year,
             "photo": photos.helper(assets), "frame_sizes": "(max-width: 860px) 100vw, 644px", "icon": make_icon(assets, data["icons"]), "prose": make_prose(root),

@@ -2,6 +2,6 @@
 __pycache__/
 *.pyc
 .claude/
-logo/
-photos/
+/logo/
+/photos/
 front-page-backgrounds.png
