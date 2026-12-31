@@ -5,6 +5,7 @@
     <div class="menu" id="menu">
       <nav aria-label="Main">
         <a href="{{ root }}"{% if page.kind == "home" %} aria-current="page"{% endif %}>Home</a>
+        <a href="{{ root }}services/"{% if page.kind == "services" %} aria-current="page"{% endif %}>Services</a>
         <a href="{{ root }}#work"{% if page.kind == "work" %} aria-current="true"{% endif %}>Projects</a>
         <a href="{{ root }}#skills">Skills</a>
         <a href="{{ root }}about/"{% if page.kind == "about" %} aria-current="page"{% endif %}>About</a>

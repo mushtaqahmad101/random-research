@@ -3,14 +3,9 @@ kind = "Anomaly detection"
 order = 3
 tone = "mint"
 icon = "pulse"
-photo = "signal"
+photo = "trend"
 card = "Learns what normal sensor data looks like, raises an alarm and names the signals behind it."
 tools = ["Python", "TensorFlow", "Keras", "scikit-learn", "SciPy", "MongoDB", "Flask", "Docker"]
-facts = [
-  { value = "3", label = "models side by side", short = "Models" },
-  { value = "3", label = "alarm levels", short = "Alarm levels" },
-  { value = "0", label = "broken examples needed to learn", short = "Faults used" },
-]
 
 lead = "Three models learn what normal looks like from the sensor data of a generator. When the readings stop fitting together, the system raises an alarm and names the sensors behind it."
 description = "Three models learn what normal sensor data looks like, raise an alarm when the readings stop fitting together and name the sensors behind it. With a live demo."

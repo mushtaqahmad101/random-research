@@ -3,14 +3,9 @@ kind = "Forecasting and optimisation"
 order = 2
 tone = "mint"
 icon = "sliders"
-photo = "lights"
+photo = "control"
 card = "Forecasts the next 30 minutes and finds the settings that reach a target with the least power."
 tools = ["Python", "NumPy", "pandas", "SciPy", "MongoDB", "pytest"]
-facts = [
-  { value = "0.15 °C", label = "average error, 30 minutes ahead", short = "Avg error" },
-  { value = "30 min", label = "between two plans", short = "Plan every" },
-  { value = "51", label = "tests, all passing", short = "Tests passed" },
-]
 
 lead = "Many settings can reach a target, and one of them is the cheapest. This system forecasts how nine cooling towers will behave, finds the fan speeds that need the least power and gives new advice every 30 minutes."
 description = "A forecasting and optimisation system that combines physics, an exact optimiser and a small machine-learning correction. With a live demo."

@@ -84,6 +84,8 @@ class SiteTests(unittest.TestCase):
     def test_the_site_as_it_is(self):
         pages = self.make()
         self.assertEqual(sorted(pages)[:4], ["404.html", "about/index.html", "contact/index.html", "cv/index.html"])
+        self.assertIn("services/index.html", pages)
+        self.assertIn('href="../work/cooling-tower-optimiser/"', pages["services/index.html"])
         self.assertIn('content="noindex"', pages["index.html"])
 
     def test_one_more_project_and_skill(self):
@@ -134,6 +136,8 @@ class SiteTests(unittest.TestCase):
         self.assertTrue((self.out / "og" / "home.png").exists())
 
     def test_the_card_shows_the_short_label_and_the_kind(self):
+        three = 'facts = [{ value = "0.15 °C", label = "average error, 30 minutes ahead", short = "Avg error" }, { value = "9", label = "towers" }, { value = "51", label = "tests" }]'
+        self.edit("projects/cooling-tower-optimiser.toml", 'icon = "sliders"', 'icon = "sliders"\n' + three)
         home = self.make()["index.html"]
         self.assertIn("<dt>Avg error</dt>", home)
         self.assertNotIn("average error, 30 minutes ahead", home)
@@ -145,7 +149,7 @@ class SiteTests(unittest.TestCase):
         self.make()
         self.assertEqual(list(self.out.rglob("plant-*.webp")), [])
         self.assertTrue(list(self.out.rglob("equations-*.webp")))
-        self.edit("home.toml", 'photo = "glow"', 'photo = "plant"')
+        self.edit("home.toml", 'photo = "phone"', 'photo = "plant"')
         self.make()
         self.assertEqual(len(list(self.out.rglob("plant-*.webp"))), len(build.WIDTHS))
 
@@ -251,6 +255,8 @@ class SaveTests(unittest.TestCase):
         photos.remote = lambda *a, **k: real(*a, **k).replace("https://images.unsplash.com", self.home)
         keep.save_photos(photos, build.WIDTHS)
         self.assertEqual(photos.waiting(), [])
+        for own in (ROOT / "src" / "img" / "photos").glob("chart-*"):
+            shutil.copy(own, photos.folder)
         keep.save_fonts(self.home + "/fonts", self.src / "fonts")
         self.assertEqual(sorted(f.name for f in (self.src / "fonts").iterdir()), ["fonts.css", "sofia-sans-condensed-latin.woff2", "sofia-sans-latin-ext.woff2", "sofia-sans-latin.woff2"])
         count = len(self.asked)

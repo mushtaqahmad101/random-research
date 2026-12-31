@@ -59,7 +59,6 @@
       {% set level = "h3" %}
       {% set title_id = "demo-" + p.demo.file %}
       {% set more = root + "work/" + p.slug + "/" if p.page else "" %}
-      {% set picture = p.photo %}
       <div class="demo tone-{{ p.tone }}{% if loop.first %} is-on{% endif %}" id="try-{{ demo.file }}" role="tabpanel" aria-labelledby="tab-{{ demo.file }}">
         {% include "parts/demo.html" %}
       </div>

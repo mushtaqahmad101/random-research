@@ -41,7 +41,7 @@
   {% if p %}
   <div class="glass">
     <div class="share__sign">{{ icon(p.icon) }}</div>
-    <dl>{% for f in p.facts %}<div><dt>{{ f.label }}</dt><dd class="value">{{ f.value }}</dd></div>{% endfor %}</dl>
+    {% if p.facts %}<dl>{% for f in p.facts %}<div><dt>{{ f.label }}</dt><dd class="value">{{ f.value }}</dd></div>{% endfor %}</dl>{% else %}<dl>{% for t in p.tools %}{% if loop.index <= 4 %}<div><dd class="value">{{ t }}</dd></div>{% endif %}{% endfor %}</dl>{% endif %}
   </div>
   {% else %}
   <div class="share__pic"><img src="{{ assets }}img/mushtaq-left-800.webp" width="1100" height="1462" alt=""></div>

@@ -72,6 +72,9 @@ ABOUT = {"title": need("text", 'title = "I\'m …"'), "lead": need("text", "lead
          "ways_title": need("text", "ways_title = …"), "ways_text": maybe("text"), "tile": maybe("entries", []), "way": maybe("entries", [])}
 QUESTION = {"q": need("text", 'q = "What are you working on now?"'), "a": need("text", 'a = "The answer."')}
 CONTACT = {"title": need("text", "title = …"), "lead": need("text", "lead = …"), "photo": need("text", 'photo = "office"', choices="photos"), "question": maybe("entries", [])}
+SERVICES = {"title": need("text", "title = …"), "lead": need("text", "lead = …"), "photo": need("text", 'photo = "circuit"', choices="photos"), "service": need("entries", "[[service]]")}
+SERVICE = {"name": need("text", 'name = "Anomaly detection"'), "icon": need("text", 'icon = "pulse"', choices="icons"), "photo": need("text", 'photo = "signal"', choices="photos"),
+           "text": need("text", 'text = "One sentence about it."'), "gets": need("texts", 'gets = ["What people get"]'), "proof": maybe("text")}
 SECTION = {"title": need("text", 'title = "Projects"'), "text": maybe("text"), "lead": maybe("text")}
 HOME = {"hello": maybe("text"), "title": need("text", "title = …"), "lead": need("text", "lead = …"), "job": need("text", 'job = "Data Scientist and AI Engineer"'),
         "since": maybe("text"), "line": maybe("entries", []), "card": maybe("entries", []), "projects": need("table", "[projects]"), "demos": need("table", "[demos]"), "small": need("table", "[small]"),
@@ -218,6 +221,8 @@ class Reader:
         about["way"] = self.entries(about["way"], WAY, "content/about.toml", "way")
         contact = self.entry(self.toml("contact.toml"), CONTACT, "content/contact.toml")
         contact["question"] = self.entries(contact["question"], QUESTION, "content/contact.toml", "question")
+        services = self.entry(self.toml("services.toml"), SERVICES, "content/services.toml")
+        services["service"] = self.entries(services["service"], SERVICE, "content/services.toml", "service")
         home = self.entry(self.toml("home.toml"), HOME, "content/home.toml")
         home["line"] = self.entries(home["line"], LINE, "content/home.toml", "line")
         home["card"] = self.entries(home["card"], CARD, "content/home.toml", "card")
@@ -228,11 +233,11 @@ class Reader:
         if address["url"] and not re.fullmatch(r"https?://[^\s/?#]+(/[^\s?#]*)?", address["url"]):
             self.say("content/site.toml, [site]", f'"url" is "{address["url"]}". Write the whole address, for example "https://mushtaqahmad.dev"')
         pages = {}
-        for key in ("home", "about", "cv", "contact", "lost"):
+        for key in ("home", "services", "about", "cv", "contact", "lost"):
             pages[key] = self.entry((site["page"] or {}).get(key, {}), SITE_PAGE, f"content/site.toml, [page.{key}]")
         return {
             "site": address, "person": self.entry(site["person"] or {}, SITE_PERSON, "content/site.toml, [person]"), "pages": pages,
-            "photos": photos, "projects": projects, "cv": cv, "about": about, "contact": contact, "home": home,
+            "photos": photos, "projects": projects, "cv": cv, "about": about, "contact": contact, "home": home, "services": services,
             "skills": self.entries(skills["skill"], SKILL, "content/skills.toml", "skill"), "also": skills["also"],
         }
 

@@ -365,7 +365,7 @@ button { cursor: pointer; }
 .hero--about h1 { max-width: 12em; font-size: var(--t1); line-height: 1; }
 .hero .lead { max-width: 28em; color: var(--soft); }
 .hero .actions { margin-top: 16px; }
-.hello { color: var(--brand-text); font-size: var(--t3); font-weight: 600; line-height: 1.2; }
+.hello { color: #d5dcde; font-size: var(--t3); font-weight: 600; line-height: 1.2; }
 
 /* My portrait ends at the middle of the chest and fades out behind the glass, exactly where the section ends. It always shows whole, with nothing cut at the sides. */
 .portrait { position: relative; isolation: isolate; align-self: end; justify-self: center; width: min(528px, 40vw, (100svh - var(--bar) - 16px) * 0.752); margin-bottom: calc(-1 * var(--pane)); }
@@ -417,10 +417,18 @@ button { cursor: pointer; }
 .card__pic { isolation: isolate; }
 .card__pic img { width: 100%; height: 100%; object-fit: cover; scale: var(--zoom, 1); transform-origin: var(--from, 50% 50%); }
 /* One tone for all photos: a veil of emerald takes the odd colours out of them. Project photos keep more of their own */
-.card__pic::after { content: ''; position: absolute; inset: 0; background: #1f7058; mix-blend-mode: color; opacity: 0.3; pointer-events: none; }
+.card__pic::after { content: ''; position: absolute; inset: 0; background: #1f7058; mix-blend-mode: color; opacity: 0.78; pointer-events: none; }
 .card--tint .card__pic::after { opacity: 0.42; }
+.card__pic img { filter: brightness(0.86); }
 .card--tint .card__pic img { filter: brightness(0.8) contrast(1.04); }
-.photo-band .cover { filter: saturate(0.72); }
+.photo-band .cover { filter: saturate(0.5); }
+/* Charts keep their colours and are never cut */
+img[src*="/chart-"], .photo-band img.cover[src*="/chart-"], .card__pic img[src*="/chart-"] { object-fit: contain; background: #0c1f19; filter: none; }
+.card__pic:has(img[src*="/chart-"]) { background: #0c1f19; }
+.card__pic:has(img[src*="/chart-"])::after { display: none; }
+.service__pic:has(img[src*="/chart-"]) { height: auto; }
+.service__pic img[src*="/chart-"] { height: auto; }
+.card__pic:has(img[src*="/chart-"]) .card__kind { top: 16px; bottom: auto; }
 .card:hover .more:not(.more--quiet) .icon { translate: 4px 0; }
 .card__kind { --pour: rgb(6 24 18 / 0.5); position: absolute; z-index: 1; left: 16px; bottom: 16px; padding: 5px 14px; border-radius: 99px; color: #fff; font-weight: 500; }
 .card h3 { margin-top: 16px; }
@@ -474,6 +482,26 @@ button { cursor: pointer; }
 @media (max-width: 1080px) { .index__row { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px 32px; } .index__where { grid-column: 2; flex-flow: row wrap; gap: 4px 24px; } }
 @media (max-width: 680px) { .index__row { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-block: 24px; } .index__where { grid-column: 1; } }
 @media (pointer: coarse) { .index__where a { padding-block: 8px; } }
+
+/* ---------------------------------------------------------------- services: photo and text change sides from row to row */
+.services { display: grid; gap: var(--band); }
+.service { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; gap: 24px; }
+.service__pic { grid-column: 1 / span 6; grid-row: 1; height: 376px; border-radius: var(--r1); box-shadow: var(--shadow-up); }
+.service__text { grid-column: 8 / span 5; grid-row: 1; display: grid; justify-items: start; gap: 16px; }
+.service:nth-child(even) .service__pic { grid-column: 7 / span 6; }
+.service:nth-child(even) .service__text { grid-column: 1 / span 5; }
+.service h2 { display: flex; align-items: center; gap: 12px; font-size: 2.25rem; line-height: 1.1; }
+.service h2 .icon { flex: none; width: 32px; height: 32px; color: var(--brand-text); }
+.service .lead { color: var(--soft); }
+.ticks { display: grid; gap: 12px; margin: 8px 0; }
+.ticks li { display: flex; gap: 12px; }
+.ticks .icon { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--brand-text); }
+@media (max-width: 860px) {
+  .services { gap: 48px; }
+  .service > :nth-child(n), .service:nth-child(even) > :nth-child(n) { grid-column: 1/-1; grid-row: auto; }
+  .service__pic { height: 232px; }
+  .service h2 { font-size: 1.75rem; }
+}
 
 /* ---------------------------------------------------------------- cards with an icon: the smaller projects */
 .skills { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); }

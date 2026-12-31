@@ -10,7 +10,7 @@ export default function start(root, { open = true, first = 'Which department use
   const input = h('input', { type: 'text', id: 'question', autocomplete: 'off', enterkeyhint: 'send', maxlength: '160', placeholder: 'Your own question' });
   const form = h('form', { class: 'chat__form', 'aria-label': 'Ask the demo factory' }, h('label', { class: 'sr', for: 'question' }, 'Your question about the factory'), input, h('button', { class: 'btn', type: 'submit' }, 'Ask'));
   root.replaceChildren(
-    h('div', { class: 'panel chat' }, h('div', { class: 'chat__head' }, h('p', { class: 'panel-title num' }, 'Demo factory'), h('p', {}, 'four departments, 100 days of invented readings')), log, next, form),
+    h('div', { class: 'panel chat' }, h('div', { class: 'chat__head' }, h('span', { class: 'chat__mark', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')), h('div', {}, h('p', { class: 'panel-title num' }, 'Demo factory'), h('p', {}, 'Four departments, 100 days of invented readings'))), log, next, form),
   );
 
   function chartFor(c, text) {
@@ -32,6 +32,11 @@ export default function start(root, { open = true, first = 'Which department use
     return h('details', { class: 'trail', open }, h('summary', {}, 'How I got this'), h('dl', {}, rows.map(([k, v]) => h('div', {}, h('dt', {}, k), h('dd', {}, v)))));
   }
 
+  /** Sets the measured values in an answer apart: 11,285 kWh, 43%. */
+  function strong(text) {
+    return text.split(/((?:\$)?\d[\d,.]*\d*\s?(?:kWh|kW|%))/).map((part, i) => (i % 2 ? h('b', {}, part) : part));
+  }
+
   function chips(list) {
     next.replaceChildren(...list.slice(0, 3).map((q) => h('button', { type: 'button', class: 'choice', onclick: () => ask(q) }, q)));
   }
@@ -41,7 +46,7 @@ export default function start(root, { open = true, first = 'Which department use
     if (a.plan) last = a.plan;
     const mine = h('p', { class: 'chat__me' }, h('span', { class: 'sr' }, 'You asked: '), question);
     const text = [a.plan?.period?.note, a.text].filter(Boolean).join(' ');
-    const reply = h('div', { class: 'chat__bot' }, h('p', {}, text), chartFor(a.chart, text), a.kind === 'answer' ? trail(a) : null);
+    const reply = h('div', { class: 'chat__bot' }, h('p', {}, strong(text)), chartFor(a.chart, text), a.kind === 'answer' ? trail(a) : null);
     log.append(mine, reply);
     chips(a.next ?? (a.options?.length ? a.options : ['Which department used the most last week?', 'Were there any unusual days?', 'What will we use next week?']));
     if (!quiet) log.scrollTo({ top: mine.offsetTop - log.offsetTop - 14, behavior: still ? 'auto' : 'smooth' });

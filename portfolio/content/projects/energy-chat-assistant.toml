@@ -3,14 +3,9 @@ kind = "AI assistant"
 order = 1
 tone = "mint"
 icon = "chat"
-photo = "dashboard"
+photo = "brain"
 card = "Answers questions about data in plain English and shows the numbers behind each answer."
 tools = ["Python", "LangGraph", "LangChain", "Pydantic", "NumPy", "MongoDB", "Streamlit", "Docker"]
-facts = [
-  { value = "102", label = "energy meters covered", short = "Meters" },
-  { value = "37", label = "approved analyses", short = "Analyses" },
-  { value = "124", label = "runs in the planning test", short = "Test runs" },
-]
 
 lead = "People type a question about their energy data and get an answer with the numbers behind it. The language model plans and explains. Ordinary code does every calculation."
 description = "An AI assistant that answers questions about 102 energy meters. The language model plans and explains, ordinary code does every calculation. With a live demo."

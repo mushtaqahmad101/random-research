@@ -3,14 +3,9 @@ kind = "Data and reporting"
 order = 4
 tone = "mint"
 icon = "slides"
-photo = "report"
+photo = "clicks"
 card = "Collects Google search data, cleans it and builds the monthly PowerPoint report by itself."
 tools = ["Python", "Playwright", "pandas", "openpyxl", "Plotly", "Matplotlib", "python-pptx", "CustomTkinter"]
-facts = [
-  { value = "18", label = "exports collected per report", short = "Data exports" },
-  { value = "41", label = "slides in every deck", short = "Slides" },
-  { value = "313", label = "charts, tables and figures", short = "Items placed" },
-]
 
 lead = "Every month a report has to show how people find a business on Google. This desktop app collects the data, cleans it and builds the finished PowerPoint file."
 description = "A desktop app that collects Search Console and Analytics data, cleans it and builds a 41-slide PowerPoint report by itself. With a live demo."

@@ -1,0 +1,33 @@
+<section class="photo-band night" aria-labelledby="title">
+  {{ photo(services.photo, sizes=frame_sizes, cls="cover", alt="", eager=true) }}
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Where you are"><a href="{{ root }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">Services</span></nav>
+    <h1 id="title">{{ services.title }}</h1>
+    <p class="lead">{{ services.lead }}</p>
+    <p class="actions"><a class="btn" href="{{ root }}contact/">{{ icon("mail") }} Tell me about your data</a></p>
+  </div>
+</section>
+
+<section class="band" aria-label="What I offer">
+  <div class="wrap services">
+    {% for s in services.service %}
+    <article class="service">
+      <div class="service__pic card__pic">{{ photo(s.photo, sizes="(max-width: 860px) 92vw, 560px", alt="") }}</div>
+      <div class="service__text">
+        <h2>{{ icon(s.icon) }} {{ s.name }}</h2>
+        <p class="lead">{{ s.text }}</p>
+        <ul class="ticks">
+          {% for g in s.gets %}
+          <li>{{ icon("check") }} <span>{{ g }}</span></li>
+          {% endfor %}
+        </ul>
+        {% if s.proof %}
+        <a class="more" href="{{ s.proof.address }}">See it in {{ s.proof.title }} {{ icon("arrow") }}</a>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% include "parts/cta.html" %}

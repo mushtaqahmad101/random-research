@@ -1,8 +1,8 @@
 # The texts of the home page. The projects and skills on it come from content/projects/ and content/skills.toml.
 
 hello = "Hi, I'm Mushtaq Ahmad"
-title = "Raw\u00a0data\u00a0in. Real\u00a0decisions\u00a0out." # \u00a0 is a space that keeps the words of one line together
-lead = "I turn messy data into forecasts, early warnings and AI assistants, and every answer comes with the numbers behind it."
+title = "I make data think\u00a0ahead."
+lead = "Data science and AI that forecast what comes next, catch problems early and answer your questions in plain English."
 
 # The line of facts at the lower edge of the top section, also on the About page
 job = "Data Scientist and AI Engineer"
@@ -26,26 +26,26 @@ link = "about/#career"
 
 [[card]]
 title = "Experience"
-text = "Data Scientist and AI Engineer. At Nexalyze since July 2024, where I started as an intern."
+text = "Data Scientist and AI Engineer at Nexalyze since October 2024, after three months there as an intern."
 tone = "mint"
 icon = "briefcase"
-photo = "towers"
+photo = "desks"
 link = "cv/"
 
 [[card]]
-title = "What I build"
-text = "Forecasts, optimisers, anomaly detection, AI assistants and automated reports, in Python."
+title = "Services"
+text = "Forecasting, optimisation, anomaly detection, AI assistants, computer vision and automated reports."
 tone = "mint"
 icon = "code"
 photo = "circuit"
-link = "#work"
+link = "services/"
 
 [[card]]
 title = "Contact"
 text = "{email}. I'm happy to talk about my projects and the methods behind them."
 tone = "mint"
 icon = "mail"
-photo = "glow"
+photo = "phone"
 link = "contact/"
 
 [projects]
