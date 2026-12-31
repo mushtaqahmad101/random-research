@@ -36,7 +36,7 @@ def maybe(kind, default=None, choices=None):
 KINDS = {"text": (str, "a text in quotes"), "number": ((int, float), "a number without quotes"), "yes/no": (bool, "true or false without quotes"),
          "texts": (list, 'a list such as ["one", "two"]'), "entries": (list, "a list of entries"), "table": (dict, "a group of lines under a [heading]")}
 
-PHOTO = {"id": maybe("text"), "file": maybe("text"), "page": maybe("text"), "by": maybe("text"), "focus": maybe("text"), "alt": need("text", 'alt = "What the picture shows"')}
+PHOTO = {"id": maybe("text"), "file": maybe("text"), "page": maybe("text"), "by": maybe("text"), "focus": maybe("text"), "zoom": maybe("text"), "alt": need("text", 'alt = "What the picture shows"')}
 FACT = {"value": need("text", 'value = "51"'), "label": need("text", 'label = "tests, all passing"'), "short": maybe("text")}
 ITEM = {"title": need("text", 'title = "Read and check"'), "text": need("text", 'text = "What happens in this step."'), "who": maybe("text"), "icon": maybe("text", choices="icons")}
 DEMO = {"file": need("text", 'file = "cooling"', choices="demos"), "tab": maybe("text"), "title": need("text", 'title = "Nine towers, one target"'),

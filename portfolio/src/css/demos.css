@@ -8,7 +8,7 @@ html:not(.js) .tabs { display: none; }
 .tab:hover { color: #fff; }
 .tab[aria-selected='true'] { color: #111816; }
 .demo { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); overflow: hidden; border-radius: var(--r2); background: var(--card); color: var(--ink); }
-.frame { padding: 8px; }
+.frame { overflow: hidden; }
 .js .frame .demo.is-on { animation: arrive-soft 0.3s var(--ease) both; }
 .demo + .demo { margin-top: 24px; }
 .js .frame .demo { margin-top: 0; }

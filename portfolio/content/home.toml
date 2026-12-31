@@ -1,8 +1,8 @@
 # The texts of the home page. The projects and skills on it come from content/projects/ and content/skills.toml.
 
 hello = "Hi, I'm Mushtaq Ahmad"
-title = "I build AI that shows its work"
-lead = "Data scientist and AI engineer working on forecasting, optimisation, anomaly detection and AI assistants whose answers you can check."
+title = "Raw\u00a0data\u00a0in. Real\u00a0decisions\u00a0out." # \u00a0 is a space that keeps the words of one line together
+lead = "I turn messy data into forecasts, early warnings and AI assistants, and every answer comes with the numbers behind it."
 
 # The line of facts at the lower edge of the top section, also on the About page
 job = "Data Scientist and AI Engineer"
@@ -15,13 +15,13 @@ text = "BS Mathematics, CGPA 3.55/4.00"
 icon = "globe"
 text = "English and Urdu"
 
-# The four photo cards beside "I came to AI through mathematics". {email} is replaced by your address from site.toml.
+# The four photo cards beside "I came to data science and AI through mathematics". {email} is replaced by your address from site.toml.
 [[card]]
 title = "Education"
 text = "BS Mathematics from The Islamia University of Bahawalpur, CGPA 3.55/4.00."
 tone = "mint"
 icon = "cap"
-photo = "maths"
+photo = "equations"
 link = "about/#career"
 
 [[card]]
@@ -29,7 +29,7 @@ title = "Experience"
 text = "Data Scientist and AI Engineer. At Nexalyze since July 2024, where I started as an intern."
 tone = "mint"
 icon = "briefcase"
-photo = "office"
+photo = "towers"
 link = "cv/"
 
 [[card]]
@@ -37,7 +37,7 @@ title = "What I build"
 text = "Forecasts, optimisers, anomaly detection, AI assistants and automated reports, in Python."
 tone = "mint"
 icon = "code"
-photo = "code"
+photo = "circuit"
 link = "#work"
 
 [[card]]
@@ -45,7 +45,7 @@ title = "Contact"
 text = "{email}. I'm happy to talk about my projects and the methods behind them."
 tone = "mint"
 icon = "mail"
-photo = "laptop"
+photo = "glow"
 link = "contact/"
 
 [projects]
@@ -64,7 +64,7 @@ title = "What I work with"
 text = "I used each of these in a project on this page. The links show where."
 
 [about]
-title = "I came to AI through mathematics"
+title = "I came to data science and AI through mathematics"
 lead = "My degree is in mathematics, and it still shapes how I work. I start from the statistics, then add machine learning only where tests show that it helps."
 text = "At Nexalyze I take projects from raw data to a working tool. I want to keep doing exactly that, on harder and more interesting problems."
 

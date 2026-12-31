@@ -111,8 +111,9 @@ class Photos:
                 attrs += [f'src="{address(800)}"', f'srcset="{", ".join(f"{address(w)} {w}w" for w in WIDTHS)}"', f'sizes="{sizes}"']
             attrs.append('width="1200" height="800"')
             attrs.append('fetchpriority="high"' if eager else 'loading="lazy" decoding="async"')
-            if p["focus"]:
-                attrs.append(f'style="object-position: {p["focus"]}"')
+            style = ([f'object-position: {p["focus"]}'] if p["focus"] else []) + ([f'--zoom: {p["zoom"]}; --from: {p["focus"] or "50% 50%"}'] if p["zoom"] else [])
+            if style:
+                attrs.append(f'style="{html.escape("; ".join(style), quote=True)}"')
             attrs.append(f'alt="{html.escape(p["alt"] if alt is None else alt, quote=True)}"')
             return Safe(f'<img {" ".join(attrs)}>')
         return photo

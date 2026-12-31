@@ -144,8 +144,8 @@ class SiteTests(unittest.TestCase):
     def test_only_photos_in_use_go_online(self):
         self.make()
         self.assertEqual(list(self.out.rglob("plant-*.webp")), [])
-        self.assertTrue(list(self.out.rglob("maths-*.webp")))
-        self.edit("home.toml", 'photo = "laptop"', 'photo = "plant"')
+        self.assertTrue(list(self.out.rglob("equations-*.webp")))
+        self.edit("home.toml", 'photo = "glow"', 'photo = "plant"')
         self.make()
         self.assertEqual(len(list(self.out.rglob("plant-*.webp"))), len(build.WIDTHS))
 
