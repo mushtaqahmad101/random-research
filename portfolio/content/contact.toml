@@ -14,7 +14,7 @@ a = "Problems where a model has to be right and has to explain itself: optimisat
 
 [[question]]
 q = "Can I see the code?"
-a = "The code of my work projects is private. The demos on this site run on new code and made-up data, and my [training pipeline](https://github.com/mushtaqahmad101/mlops-pipeline-using_dvc-aws) is open on GitHub."
+a = "The code of my work projects is private. The demos on this site run on new code and made-up data, so you can try the ideas yourself."
 
 [[question]]
 q = "Which parts did you build yourself?"

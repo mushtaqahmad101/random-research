@@ -100,10 +100,10 @@ class SiteTests(unittest.TestCase):
         for name, text in pages.items():
             self.assertIn('work/sample-project/">Name of the project</a></li>', text, f"footer of {name}")
         self.assertIn("One line for your CV.", pages["cv/index.html"])
-        before = pages["work/seo-reporting-tool/index.html"]
+        before = pages["work/level-sensor-check/index.html"]
         self.assertIn("Case study: Name of the project", before, "the next-project link of the page before it")
-        self.assertIn("Case study: AI data assistant", page, "the last page leads back to the first")
-        self.assertIn(">5</dd>", pages["about/index.html"], "the number of systems on the About page")
+        self.assertIn("Case study: Visual defect inspection", page, "the last page leads back to the first")
+        self.assertIn(">7</dd>", pages["about/index.html"], "the number of systems on the About page")
 
     def test_any_number_of_entries(self):
         for n in range(1, 6):
@@ -119,10 +119,10 @@ class SiteTests(unittest.TestCase):
         self.assertFalse((self.out / "work" / "tiny").exists())
 
     def test_taking_projects_away(self):
-        for name in ("visual-defect-inspection", "plant-disease-detection", "level-sensor-check", "training-pipeline"):
+        for name in ("visual-defect-inspection", "level-sensor-check"):
             (self.content / "projects" / f"{name}.toml").unlink()
-        self.edit("skills.toml", '"generator-fault-detection", "training-pipeline"]', '"generator-fault-detection"]')
-        self.edit("skills.toml", 'used_in = ["visual-defect-inspection", "plant-disease-detection"]', "used_in = []")
+        self.edit("skills.toml", '"seo-reporting-tool", "level-sensor-check"]', '"seo-reporting-tool"]')
+        self.edit("skills.toml", 'used_in = ["visual-defect-inspection"]', "used_in = []")
         self.assertNotIn("Smaller projects", self.make()["index.html"])
 
     def test_a_hidden_project_stays_off_the_site(self):

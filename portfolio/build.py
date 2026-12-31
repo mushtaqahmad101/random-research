@@ -135,7 +135,7 @@ def structured_data(page, data, url):
         "@type": "Person", "@id": f"{url}/#me" if url else "#me", "name": person["name"], "jobTitle": data["cv"]["job"][0]["title"],
         "worksFor": {"@type": "Organization", "name": person["employer"]},
         "alumniOf": {"@type": "CollegeOrUniversity", "name": person["university"]},
-        "knowsAbout": [s["name"] for s in data["skills"]], "sameAs": [person["linkedin"], person["github"]],
+        "knowsAbout": [s["name"] for s in data["services"]["service"]], "sameAs": [person["linkedin"], person["github"]],
     }
     if url:
         me |= {"url": f"{url}/", "image": f"{url}/mushtaq-ahmad.jpg"}

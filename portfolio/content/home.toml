@@ -49,18 +49,18 @@ photo = "phone"
 link = "contact/"
 
 [projects]
-title = "Systems I built at Nexalyze"
-text = "Client names, real data and business results stay private, so the demos use invented data."
+title = "Built for real work"
+text = "Six systems from my work at Nexalyze. Client names, real data and business results stay private, so the demos use invented data."
 
 [demos]
-title = "Try the ideas yourself"
-text = "Each demo is new code that runs in your browser with invented data. Nothing you type leaves this page."
+title = "Don't take my word for it"
+text = "Try it yourself. Each demo is new code that runs in your browser with invented data. Nothing you type leaves this page."
 
 [small]
 title = "Smaller projects"
 
 [skills]
-title = "What I work with"
+title = "The toolbox behind it all"
 text = "I used each of these in a project on this page. The links show where."
 
 [about]
@@ -69,5 +69,5 @@ lead = "My degree is in mathematics, and it still shapes how I work. I start fro
 text = "At Nexalyze I take projects from raw data to a working tool. I want to keep doing exactly that, on harder and more interesting problems."
 
 [contact]
-title = "Questions about my work?"
+title = "Got data? Let's make it useful."
 text = "Email is the quickest way to reach me."

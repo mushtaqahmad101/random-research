@@ -1,6 +1,7 @@
 title = "Repeatable training pipeline"
 order = 8
 big = false
+hidden = true
 tone = "mint"
 icon = "repeat"
 photo = "code"

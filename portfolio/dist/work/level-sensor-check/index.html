@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sensor data guard | Mushtaq Ahmad</title>
+<meta name="description" content="A live check for a level sensor: a Random Forest predicts the next reading, and impossible values are replaced before anything else uses them.">
+<meta name="author" content="Mushtaq Ahmad">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mushtaq Ahmad">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Sensor data guard | Mushtaq Ahmad">
+<meta property="og:description" content="A live check for a level sensor: a Random Forest predicts the next reading, and impossible values are replaced before anything else uses them.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a1f18">
+<script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t})()</script>
+<link rel="icon" href="../../favicon.ico?v=3" sizes="32x32">
+<link rel="icon" href="../../icon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=3">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preload" href="../../assets/0be4bce8/fonts/sofia-sans-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/0be4bce8/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/0be4bce8/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/0be4bce8/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Sensor data guard","description":"A live check for a level sensor: a Random Forest predicts the next reading, and impossible values are replaced before anything else uses them.","inLanguage":"en","author":{"@type":"Person","@id":"#me","name":"Mushtaq Ahmad","jobTitle":"Data Scientist and AI Engineer","worksFor":{"@type":"Organization","name":"Nexalyze"},"alumniOf":{"@type":"CollegeOrUniversity","name":"The Islamia University of Bahawalpur"},"knowsAbout":["Forecasting and optimisation","Anomaly detection","AI assistants","Automated reporting","Computer vision","Sensor data quality"],"sameAs":["https://www.linkedin.com/in/mushtaqahmad01/","https://github.com/mushtaqahmad101"]}}]}</script>
+</head>
+<body class="page-work">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top night" id="top">
+  <div class="wrap top__row">
+    <a class="brand" href="../../"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19" fill="currentColor"/><path d="M9.6 28.4 14.4 12.6 20 22.8 25.6 12.6 30.4 28.4" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff"><circle cx="9.6" cy="28.4" r="2.5"/><circle cx="14.4" cy="12.6" r="2.5"/><circle cx="25.6" cy="12.6" r="2.5"/><circle cx="30.4" cy="28.4" r="2.5"/></g><circle cx="20" cy="22.8" r="3.5" fill="#6fd3ab"/></svg>
+<span class="brand__text"><b>Mushtaq Ahmad</b><small>Data Scientist and AI Engineer</small></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-btn__icon" aria-hidden="true"></span><span>Menu</span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="Main">
+        <a href="../../">Home</a>
+        <a href="../../services/">Services</a>
+        <a href="../../#work" aria-current="true">Projects</a>
+        <a href="../../#skills">Skills</a>
+        <a href="../../about/">About</a>
+        <a href="../../cv/">CV</a>
+      </nav>
+      <div class="top__end">
+        <a class="round" href="https://www.linkedin.com/in/mushtaqahmad01/" rel="me noopener" aria-label="LinkedIn profile"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/0be4bce8/img/icons.svg#linkedin"/></svg></a>
+        <a class="round" href="https://github.com/mushtaqahmad101" rel="me noopener" aria-label="GitHub profile"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/0be4bce8/img/icons.svg#github"/></svg></a>
+        <button class="round theme" type="button" aria-label="Switch to night colours"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/0be4bce8/img/icons.svg#sun"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/0be4bce8/img/icons.svg#moon"/></svg></button>
+        <a class="btn btn--small" href="../../contact/">Contact me</a>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="photo-band tone-mint night" aria-labelledby="title">
+  <img class="cover" src="../../assets/0be4bce8/img/photos/chart-level.webp" width="1200" height="800" fetchpriority="high" alt="">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Where you are"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../#work">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Sensor data guard</span></nav>
+    <h1 id="title">Sensor data guard</h1>
+    <p class="lead">A level sensor sometimes reports nonsense. This system checks the readings every five minutes and replaces the impossible ones before anything else uses them.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <dl class="about-it tone-mint">
+    <div><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/0be4bce8/img/icons.svg#user"/></svg><dt>My part</dt><dd>The model and the check</dd></div>
+    <div><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/0be4bce8/img/icons.svg#code"/></svg><dt>Built with</dt><dd>Python, scikit-learn, MQTT, MongoDB</dd></div>
+    <div><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/0be4bce8/img/icons.svg#layers"/></svg><dt>Scope</dt><dd>Runs every five minutes on live readings</dd></div>
+  </dl>
+</div>
+
+<section class="band" aria-labelledby="part-1">
+  <div class="wrap split">
+    <h2 id="part-1">The problem</h2>
+    <div class="prose"><p>A tank does not empty and fill again within five minutes. A sensor can still say so, because of a loose contact or a lost signal.</p>
+<p>One such reading is enough to upset a chart, an alarm or a forecast that builds on it.</p></div>
+  </div>
+</section>
+<section class="band band--alt" aria-labelledby="part-2">
+  <div class="wrap">
+    <div class="head"><h2 id="part-2">What happens every five minutes</h2></div>
+    <ol class="flow tone-mint" style="--cols: 4">
+      <li>
+        <h3>Receive</h3>
+        <p>The newest reading arrives over MQTT, a common language of industrial sensors.</p>
+      </li>
+      <li>
+        <h3>Check</h3>
+        <p>A reading that cannot be true is marked as nonsense.</p>
+      </li>
+      <li>
+        <h3>Replace</h3>
+        <p>Its place is taken by the middle value of the last six good readings.</p>
+      </li>
+      <li>
+        <h3>Predict</h3>
+        <p>A Random Forest predicts the next reading from the last ten.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+<section class="band" aria-labelledby="part-3">
+  <div class="wrap">
+    <div class="head"><h2 id="part-3">Two decisions that shaped it</h2></div>
+    <div class="points tone-mint" style="--cols: 2">
+      <article class="point">
+        <span class="tile-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/0be4bce8/img/icons.svg#target"/></svg></span>
+        <div><h3>The middle value, not the average</h3><p>An average moves with every odd reading. The middle value of six good readings hardly notices one.</p></div>
+      </article>
+      <article class="point">
+        <span class="tile-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/0be4bce8/img/icons.svg#shield"/></svg></span>
+        <div><h3>Repair at the source</h3><p>The data is cleaned once, where it arrives. Everything after that works with the same good numbers.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band cta" aria-labelledby="next-title">
+  <div class="wrap night">
+    <img class="cta__pic" src="../../assets/0be4bce8/img/photos/chart-inspection.webp" width="1200" height="800" loading="lazy" decoding="async" alt="">
+    <div class="cta__text">
+      <p>Next project</p>
+      <h2 id="next-title">Visual defect inspection</h2>
+    </div>
+    <p class="actions"><a class="btn" href="../../work/visual-defect-inspection/" aria-label="Case study: Visual defect inspection">Read it <svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/0be4bce8/img/icons.svg#arrow"/></svg></a> <a class="btn btn--line" href="../../#work">All projects</a></p>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="foot__me">
+      <a class="brand" href="../../"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19" fill="currentColor"/><path d="M9.6 28.4 14.4 12.6 20 22.8 25.6 12.6 30.4 28.4" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff"><circle cx="9.6" cy="28.4" r="2.5"/><circle cx="14.4" cy="12.6" r="2.5"/><circle cx="25.6" cy="12.6" r="2.5"/><circle cx="30.4" cy="28.4" r="2.5"/></g><circle cx="20" cy="22.8" r="3.5" fill="#6fd3ab"/></svg>
+<span class="brand__text"><b>Mushtaq Ahmad</b><small>Data Scientist and AI Engineer</small></span></a>
+      <p>The personal portfolio of a data scientist and AI engineer who started in mathematics.</p>
+    </div>
+    <div class="foot__contact">
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:mushtaq.analytics@gmail.com">mushtaq.analytics<wbr>@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/mushtaqahmad01/" rel="me noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/mushtaqahmad101" rel="me noopener">GitHub</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Projects</h2>
+      <ul>
+        <li><a href="../../work/visual-defect-inspection/">Visual defect inspection</a></li>
+        <li><a href="../../work/energy-chat-assistant/">AI data assistant</a></li>
+        <li><a href="../../work/generator-fault-detection/">Anomaly detection system</a></li>
+        <li><a href="../../work/seo-reporting-tool/">Automated reporting tool</a></li>
+        <li><a href="../../work/cooling-tower-optimiser/">Optimisation engine</a></li>
+        <li><a href="../../work/level-sensor-check/">Sensor data guard</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>More</h2>
+      <ul>
+        <li><a href="../../services/">Services</a></li>
+        <li><a href="../../#skills">Skills</a></li>
+        <li><a href="../../about/">About me</a></li>
+        <li><a href="../../cv/">CV</a></li>
+        <li><a href="../../contact/">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot__end"><div class="wrap">
+    <p>© 2026 Mushtaq Ahmad</p>
+  </div></div>
+</footer>
+<script type="module" src="../../assets/0be4bce8/js/site.js"></script>
+</body>
+</html>

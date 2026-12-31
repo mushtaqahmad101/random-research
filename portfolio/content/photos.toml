@@ -185,7 +185,7 @@ id = "photo-1581091226825-a6a2a5aee158"
 alt = "An engineer with a laptop between machines in a workshop"
 focus = "50% 60%"
 
-# Two charts drawn for this site, with invented figures. A file name that starts with "chart-" is shown whole and in its own colours.
+# Pictures drawn for this site, with invented figures. A file name that starts with "chart-" is shown whole and in its own colours.
 [trend]
 file = "chart-anomaly.webp"
 alt = "Example chart: a temperature leaves its normal range and an alarm is raised"
@@ -193,3 +193,11 @@ alt = "Example chart: a temperature leaves its normal range and an alarm is rais
 [clicks]
 file = "chart-report.webp"
 alt = "Example charts: clicks from search this year and last year, and clicks by device"
+
+[inspection]
+file = "chart-inspection.webp"
+alt = "Drawn example: a metal part from three sides, with a scratch marked in two of them"
+
+[level]
+file = "chart-level.webp"
+alt = "Example chart: impossible readings of a tank level are replaced by values that fit"

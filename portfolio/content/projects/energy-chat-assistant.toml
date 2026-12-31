@@ -1,6 +1,6 @@
 title = "AI data assistant"
 kind = "AI assistant"
-order = 1
+order = 2
 tone = "mint"
 icon = "chat"
 photo = "brain"

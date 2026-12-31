@@ -1,9 +1,57 @@
-title = "Sensor data check"
-order = 7
-big = false
+title = "Sensor data guard"
+kind = "Data quality"
+order = 6
 tone = "mint"
 icon = "gauge"
-photo = "network"
-card = "Every five minutes a Random Forest predicts the next reading of a sensor from the last ten. Nonsense readings are replaced with the middle value of the last six good ones."
+photo = "level"
+card = "Catches impossible sensor readings and replaces them before they reach a decision."
 tools = ["Python", "scikit-learn", "MQTT", "MongoDB"]
+
+lead = "A level sensor sometimes reports nonsense. This system checks the readings every five minutes and replaces the impossible ones before anything else uses them."
+description = "A live check for a level sensor: a Random Forest predicts the next reading, and impossible values are replaced before anything else uses them."
+my_part = "The model and the check"
+scope = "Runs every five minutes on live readings"
 cv = ["Built a check that replaces impossible readings of a level sensor, with a Random Forest that predicts the next value."]
+
+[[part]]
+type = "text"
+title = "The problem"
+text = """
+A tank does not empty and fill again within five minutes. A sensor can still say so, because of a loose contact or a lost signal.
+
+One such reading is enough to upset a chart, an alarm or a forecast that builds on it.
+"""
+
+[[part]]
+type = "steps"
+title = "What happens every five minutes"
+
+[[part.item]]
+title = "Receive"
+text = "The newest reading arrives over MQTT, a common language of industrial sensors."
+
+[[part.item]]
+title = "Check"
+text = "A reading that cannot be true is marked as nonsense."
+
+[[part.item]]
+title = "Replace"
+text = "Its place is taken by the middle value of the last six good readings."
+
+[[part.item]]
+title = "Predict"
+text = "A Random Forest predicts the next reading from the last ten."
+
+[[part]]
+type = "points"
+title = "Two decisions that shaped it"
+
+[[part.item]]
+title = "The middle value, not the average"
+icon = "target"
+text = "An average moves with every odd reading. The middle value of six good readings hardly notices one."
+
+[[part.item]]
+title = "Repair at the source"
+icon = "shield"
+text = "The data is cleaned once, where it arrives. Everything after that works with the same good numbers."

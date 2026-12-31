@@ -239,6 +239,9 @@ button { cursor: pointer; }
   box-shadow: inset 0 10px 16px -14px var(--pour-line), 0 2px 6px -2px var(--pour-near), 0 14px 28px -14px var(--pour-drop);
   transition: background-color var(--calm);
 }
+/* The menu bar lets the page show through. Only enough tint stays to read the menu. Over something dark js/site.js gives it night colours */
+.top__row::before { --pour: rgb(248 252 250 / 0.58); --blur: blur(7px) saturate(1.6); }
+:root[data-theme='dark'] .top__row::before, .night .top__row::before { --pour: rgb(6 24 18 / 0.4); }
 .hero .facts { --pour: linear-gradient(90deg, rgb(6 24 18 / 0.5), rgb(6 24 18 / 0.3)); text-shadow: 0 1px 6px rgb(0 14 9 / 0.7); }
 .hero .facts::before { display: none; }
 .card__glass { --pour: linear-gradient(180deg, rgb(6 24 18 / 0.5), rgb(6 24 18 / 0.7)); box-shadow: none; }
@@ -306,6 +309,7 @@ button { cursor: pointer; }
 .brand__text { display: grid; line-height: 1.2; }
 .brand b { font-weight: 600; font-size: var(--t3); line-height: 1.2; }
 .brand small { color: var(--brand-text); }
+:root:not([data-theme='dark']) .top:not(.night) .brand small { color: var(--ink); }
 .menu { flex: 1; display: flex; align-items: center; gap: 16px; }
 .menu nav { display: flex; margin-inline: auto; }
 .menu nav a { padding: 8px 16px; color: var(--ink); font-weight: 600; letter-spacing: 0.01em; text-align: center; text-decoration: none; transition: color var(--quick); }
@@ -421,14 +425,15 @@ button { cursor: pointer; }
 .card--tint .card__pic::after { opacity: 0.42; }
 .card__pic img { filter: brightness(0.86); }
 .card--tint .card__pic img { filter: brightness(0.8) contrast(1.04); }
-.photo-band .cover { filter: saturate(0.5); }
+.photo-band .cover, .cta__pic { filter: grayscale(1) sepia(0.5) hue-rotate(100deg) saturate(1.3) brightness(0.92); }
 /* Charts keep their colours and are never cut */
-img[src*="/chart-"], .photo-band img.cover[src*="/chart-"], .card__pic img[src*="/chart-"] { object-fit: contain; background: #0c1f19; filter: none; }
+img[src*="/chart-"], img.cta__pic[src*="/chart-"], .photo-band img.cover[src*="/chart-"], .card__pic img[src*="/chart-"] { object-fit: contain; background: #0c1f19; filter: none; }
 .card__pic:has(img[src*="/chart-"]) { background: #0c1f19; }
 .card__pic:has(img[src*="/chart-"])::after { display: none; }
 .service__pic:has(img[src*="/chart-"]) { height: auto; }
 .service__pic img[src*="/chart-"] { height: auto; }
 .card__pic:has(img[src*="/chart-"]) .card__kind { top: 16px; bottom: auto; }
+@media (max-width: 680px) { .card__pic:has(img[src*="/chart-"]) .card__kind { display: none; } }
 .card:hover .more:not(.more--quiet) .icon { translate: 4px 0; }
 .card__kind { --pour: rgb(6 24 18 / 0.5); position: absolute; z-index: 1; left: 16px; bottom: 16px; padding: 5px 14px; border-radius: 99px; color: #fff; font-weight: 500; }
 .card h3 { margin-top: 16px; }

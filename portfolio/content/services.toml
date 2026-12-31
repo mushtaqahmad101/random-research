@@ -40,15 +40,15 @@ proof = "seo-reporting-tool"
 [[service]]
 name = "Computer vision"
 icon = "camera"
-photo = "lab"
+photo = "inspection"
 text = "Let photos do the checking."
-gets = ["Models that recognise a defect or a disease in a photo", "Detection that learns from good examples when bad ones are rare"]
+gets = ["Models that find a defect in a photo and name it", "Detection that learns from good examples when bad ones are rare"]
 proof = "visual-defect-inspection"
 
 [[service]]
-name = "Machine learning pipelines"
-icon = "repeat"
-photo = "network"
-text = "Models you can run again and get the same result."
-gets = ["Every step, setting and result on record", "Code with tests, packed in Docker", "A project that a colleague can start without me"]
-proof = "training-pipeline"
+name = "Sensor data quality"
+icon = "gauge"
+photo = "level"
+text = "Decisions are only as good as the readings behind them."
+gets = ["Impossible readings caught as they arrive", "Gaps filled with values that make sense", "Clean data for every chart, alarm and forecast"]
+proof = "level-sensor-check"
