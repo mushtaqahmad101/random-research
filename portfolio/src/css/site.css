@@ -190,6 +190,17 @@ button { cursor: pointer; }
 @keyframes arrive-soft { from { opacity: 0; transform: translateY(8px); } }
 @keyframes draw { from { scale: 1 0; } }
 @keyframes light-up { from { opacity: 0; } }
+/* Edges: things are a little faint and soft at the lower edge of the screen, clear in the middle, and faint again as they leave at the top. */
+@keyframes edge { from { opacity: 0.6; filter: blur(2px); } }
+@keyframes edge-out { to { opacity: 0.6; filter: blur(2px); } }
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    :is(.head, .intro__text, .card, .skill, .point, .index__row, .service, .frame, .tabs, .flow > li, .tiles > div, .figures > div, .ways-in li, .timeline li, .faq > *, .cta .wrap, .hero__text, .portrait img, .about-it) {
+      animation: edge linear backwards, edge-out linear forwards; animation-timeline: view(block 64px 0px); animation-range: entry 0% entry 45%, exit 35% exit 100%;
+    }
+    :is(.hero__text, .portrait img, .about-it) { animation: edge-out linear forwards; animation-timeline: view(block 64px 0px); animation-range: exit 35% exit 100%; }
+  }
+}
 .soon { opacity: 0; }
 .here { animation: arrive 0.5s var(--ease) var(--wait, 0ms) both; }
 .timeline .here::before { transform-origin: top; animation: draw 0.5s var(--ease) calc(var(--wait, 0ms) + 160ms) both; }

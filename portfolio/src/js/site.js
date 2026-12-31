@@ -160,7 +160,8 @@ $('[data-print]')?.addEventListener('click', () => print());
 // Without this script, and for visitors who asked for less motion, everything is simply there.
 const ARRIVE = `.head, .intro__text > *, .story__text > *, .card, .skill, .index__row, .point, .figures > div, .tiles > div, .flow li, .split > :first-child, .split .prose, .timeline li,
   .faq details, .tabs, .frame, .demo--top, .about-it, .note, .cta .wrap > *, .reach__list > h2, .ways-in li, .form, .foot__grid > *`;
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+// Where the browser can tie the fade at the edges to scrolling ("edges" in site.css), that is the whole movement and this one is not needed.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches && !CSS.supports('animation-timeline: view()')) {
   // A clock takes "here" away again, not the end of the animation: even where animations are paused, nothing can stay invisible,
   // and afterwards the element is as if nothing had happened, so its own hover effects work.
   const show = (el) => {
