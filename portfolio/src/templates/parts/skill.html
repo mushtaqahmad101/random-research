@@ -1,13 +1,12 @@
-<article class="skill tone-{{ skill.tone }}">
-  <span class="tile-icon">{{ icon(skill.icon) }}</span>
-  <div class="skill__body">
-    <h3>{{ skill.name }}</h3>
+<article class="index__row">
+  <h3>{{ skill.name }}</h3>
+  <div class="index__what">
     <p>{{ skill.text }}</p>
-    <ul class="tools">{% for t in skill.tools %}<li>{{ t }}</li>{% endfor %}</ul>
-    <p class="skill__where">
-      {% for p in skill.projects %}
-      <a href="{{ p.address }}">{{ p.title }}</a>
-      {% endfor %}
-    </p>
+    <p class="index__tools">{{ skill.tools | sentence }}</p>
   </div>
+  <p class="index__where">
+    {% for p in skill.projects %}
+    <a href="{{ p.address }}">{{ p.title }}</a>
+    {% endfor %}
+  </p>
 </article>

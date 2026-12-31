@@ -50,10 +50,37 @@ themeBtn.addEventListener('click', () => {
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => saved.get() || setTheme(e.matches ? 'dark' : 'light'));
 setTheme(root.dataset.theme);
 
-// The header is dark green glass over the top of each page, and takes the colours of the page after it
-const bar = $('.top');
-const opening = $('main > .night');
-if (opening && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => bar.classList.toggle('night', e.isIntersecting || e.boundingClientRect.top > 0), { rootMargin: '-56px 0px 0px' }).observe(opening.lastElementChild);
+// Reflections in the metal slide with the mouse, or with the page where there is no mouse
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  const onScreen = new Set(); // only the metal on the screen is told, so a mouse move never restyles the whole page
+  const watch = new IntersectionObserver((seen) => {
+    for (const { target, isIntersecting } of seen) onScreen[isIntersecting ? 'add' : 'delete'](target);
+    ask();
+  });
+  for (const el of document.querySelectorAll('.top__row, .facts, .cta .wrap, .tabs, .btn, .round')) if (!el.parentElement.closest('.top__row, .facts, .cta .wrap, .tabs')) watch.observe(el);
+  let waiting = false;
+  let mouse = null;
+  const shine = () => {
+    waiting = false;
+    const moved = scrollY / innerHeight;
+    const mx = (mouse ? mouse.x : 0.5 - 0.5 * Math.cos(moved * 2 + 1)).toFixed(3);
+    const my = (0.5 - 0.5 * Math.cos(moved * 1.5 + (mouse ? mouse.y : 0.4) * 1.5)).toFixed(3);
+    for (const el of onScreen) {
+      el.style.setProperty('--mx', mx);
+      el.style.setProperty('--my', my);
+    }
+  };
+  const ask = () => {
+    if (!waiting) requestAnimationFrame(shine);
+    waiting = true;
+  };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    mouse = { x: e.clientX / innerWidth, y: e.clientY / innerHeight };
+    ask();
+  }, { passive: true });
+}
 
 // The edge of a glass card is brightest next to the mouse, and the part of the card under the mouse is glass too.
 // A lifted part keeps the 3 px it has left, so it doesn't shake when the mouse is on its lower edge.
@@ -69,7 +96,7 @@ if (matchMedia('(hover: hover)').matches) {
     lit = null;
   });
   document.addEventListener('pointermove', (e) => {
-    const pane = e.target.closest?.('.card, .skill, .fill, .point, .ways-in li, .tiles > div, .figures > div, .demo, .about-it');
+    const pane = e.target.closest?.('.card, .skill, .point, .ways-in li, .tiles > div, .figures > div, .demo, .about-it');
     const under = pane && e.pointerType === 'mouse' ? document.elementsFromPoint(e.clientX, e.clientY).find((el) => el.matches(PARTS) && pane.contains(el) && over(el, e)) : null;
     const part = under ?? (lit && over(lit, e, 3) ? lit : null);
     if (part !== lit) {
@@ -87,6 +114,19 @@ if (matchMedia('(hover: hover)').matches) {
 }
 
 startLens();
+
+// Soft press: a quick tap is over before the button has gone down, so it stays pressed for at least 0.14 s
+document.addEventListener('pointerdown', (e) => {
+  const btn = e.button === 0 && e.target.closest?.('.btn, .round, .choice');
+  if (!btn) return;
+  const since = performance.now();
+  btn.classList.add('is-pressed');
+  const up = () => {
+    for (const type of ['pointerup', 'pointercancel']) removeEventListener(type, up);
+    setTimeout(() => btn.classList.remove('is-pressed'), Math.max(0, 140 - (performance.now() - since)));
+  };
+  for (const type of ['pointerup', 'pointercancel']) addEventListener(type, up);
+}, { passive: true });
 
 // Copying, with a short answer on the button itself
 const say = document.body.appendChild(Object.assign(document.createElement('p'), { className: 'sr' }));
@@ -120,7 +160,7 @@ $('[data-print]')?.addEventListener('click', () => print());
 
 // Everything below the first screen arrives once, when the visitor reaches it. Neighbours follow each other with a short delay.
 // Without this script, and for visitors who asked for less motion, everything is simply there.
-const ARRIVE = `.head, .intro__text > *, .story__text > *, .card, .skill, .fill, .point, .figures > div, .tiles > div, .flow li, .split > :first-child, .split .prose, .timeline li,
+const ARRIVE = `.head, .intro__text > *, .story__text > *, .card, .skill, .index__row, .point, .figures > div, .tiles > div, .flow li, .split > :first-child, .split .prose, .timeline li,
   .faq details, .tabs, .frame, .demo--top, .about-it, .note, .cta .wrap > *, .reach__list > h2, .ways-in li, .form, .foot__grid > *`;
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   // A clock takes "here" away again, not the end of the animation: even where animations are paused, nothing can stay invisible,
