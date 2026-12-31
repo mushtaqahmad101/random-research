@@ -82,7 +82,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
   }, { passive: true });
 }
 
-// Over the silk the menu bar is dark glass, and it takes the colours of the page after it
+// Over the silk and other dark things the glass of the menu bar is almost clear. Over a light page it needs its tint
 const bar = $('.top');
 for (const name of ['edge', 'edge edge--low']) document.body.append(Object.assign(document.createElement('div'), { className: name }));
 const dark = [...document.querySelectorAll('main > .night, .card:not(.card--tint) .card__pic, .cta .wrap')];
@@ -96,7 +96,7 @@ const lookBehind = () => {
     const r = el.getBoundingClientRect();
     if (r.top < middle && r.bottom > middle) covered += Math.max(0, Math.min(r.right, glass.right) - Math.max(r.left, glass.left));
   }
-  bar.classList.toggle('night', covered > glass.width * 0.8);
+  bar.classList.toggle('is-clear', covered > glass.width * 0.8);
   root.classList.toggle('is-moved', scrollY > 24);
   root.classList.toggle('is-end', scrollY + innerHeight > root.scrollHeight - 24);
 };

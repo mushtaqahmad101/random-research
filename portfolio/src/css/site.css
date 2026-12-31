@@ -257,9 +257,13 @@ button { cursor: pointer; }
   box-shadow: inset 0 10px 16px -14px var(--pour-line), 0 2px 6px -2px var(--pour-near), 0 14px 28px -14px var(--pour-drop);
   transition: background-color var(--calm);
 }
-/* The menu bar lets the page show through. Only enough tint stays to read the menu. Over something dark js/site.js gives it night colours */
-.top__row::before { --pour: rgb(248 252 250 / 0.58); --blur: blur(7px) saturate(1.6); }
-:root[data-theme='dark'] .top__row::before, .night .top__row::before { --pour: rgb(6 24 18 / 0.4); }
+/* The menu bar is clear glass with white text, by day and by night. Over something dark it has hardly any tint (js/site.js sets "is-clear");
+   over a light page it needs a dark one, or nobody could read white on it. */
+.top__row::before { --pour: rgb(4 30 22 / 0.62); --blur: blur(4px) saturate(1.5); }
+:is(.is-clear, :root[data-theme='dark'] .top) .top__row::before { --pour: rgb(4 24 18 / 0.16); }
+.top__row { text-shadow: 0 1px 4px rgb(0 14 9 / 0.55); }
+.top :is(.brand b, .brand small), .top nav a:not([aria-current]) { color: #fff; }
+.top :is(.btn, .round, nav a[aria-current]) { text-shadow: none; }
 .hero .facts { --pour: linear-gradient(90deg, rgb(6 24 18 / 0.5), rgb(6 24 18 / 0.3)); text-shadow: 0 1px 6px rgb(0 14 9 / 0.7); }
 .hero .facts::before { display: none; }
 .card__glass { --pour: linear-gradient(180deg, rgb(6 24 18 / 0.5), rgb(6 24 18 / 0.7)); box-shadow: none; }
@@ -327,7 +331,6 @@ button { cursor: pointer; }
 .brand__text { display: grid; line-height: 1.2; }
 .brand b { font-weight: 600; font-size: var(--t3); line-height: 1.2; }
 .brand small { color: var(--brand-text); }
-:root:not([data-theme='dark']) .top:not(.night) .brand small { color: var(--ink); }
 .menu { flex: 1; display: flex; align-items: center; gap: 16px; }
 .menu nav { display: flex; margin-inline: auto; }
 .menu nav a { padding: 8px 16px; color: var(--ink); font-weight: 600; letter-spacing: 0.01em; text-align: center; text-decoration: none; transition: color var(--quick); }

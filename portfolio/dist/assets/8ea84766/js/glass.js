@@ -2,7 +2,7 @@
 // For each pane a small picture is drawn that says how far every point is moved (red: sideways, green: up and down). An SVG filter does the moving.
 // Only Chrome, Edge and their relatives can use such a filter on what lies behind an element. The others keep the plain frosted glass from site.css.
 const PANES = [
-  { find: '.top__row', edge: 24, bend: 46, blur: 4 },
+  { find: '.top__row', edge: 24, bend: 46, blur: 1.6 },
   { find: '.hero .facts', edge: 34, bend: 62, blur: 1.2 },
   { find: '.card__glass', edge: 26, bend: 44, blur: 5 },
   { find: '.card__kind', edge: 14, bend: 22, blur: 1.2 },
