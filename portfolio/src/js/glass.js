@@ -4,7 +4,6 @@
 const PANES = [
   { find: '.top__row', edge: 24, bend: 46, blur: 1.6 },
   { find: '.hero .facts', edge: 34, bend: 62, blur: 1.2 },
-  { find: '.card__glass', edge: 26, bend: 44, blur: 5 },
   { find: '.card__kind', edge: 14, bend: 22, blur: 1.2 },
 ];
 const SVG = 'http://www.w3.org/2000/svg';

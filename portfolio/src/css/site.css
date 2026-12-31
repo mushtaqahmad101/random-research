@@ -180,7 +180,7 @@ button { cursor: pointer; }
 @media (prefers-reduced-transparency: reduce) {
   :root, .night { --pour: var(--card) !important; }
   :root { --glass: var(--card); --float: var(--card); --glass-2: var(--alt); --tray: var(--alt); }
-  .facts, .frame, .cta .wrap, .top__row::before, .card__kind, .card__glass { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .facts, .frame, .cta .wrap, .top__row::before, .card__kind { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 }
 
 /* ---------------------------------------------------------------- motion
@@ -251,7 +251,7 @@ button { cursor: pointer; }
 :root { --pour: rgb(248 252 250 / 0.7); --pour-line: rgb(255 255 255 / 0.6); --pour-near: rgb(13 34 27 / 0.08); --pour-drop: rgb(13 34 27 / 0.26); }
 :root[data-theme='dark'], .night { --pour: rgb(6 24 18 / 0.62); --pour-line: rgb(255 255 255 / 0.12); --pour-near: rgb(0 10 7 / 0.3); --pour-drop: rgb(0 10 7 / 0.6); }
 .top__row::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: var(--r1); }
-.top__row::before, .hero .facts, .card__kind, .card__glass {
+.top__row::before, .hero .facts, .card__kind {
   --blur: blur(14px) saturate(1.5); background: var(--pour); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--glass-lens, var(--blur));
   /* No line around the glass: a breath of light inside its upper edge and a soft shadow under it set it apart */
   box-shadow: inset 0 10px 16px -14px var(--pour-line), 0 2px 6px -2px var(--pour-near), 0 14px 28px -14px var(--pour-drop);
@@ -266,7 +266,6 @@ button { cursor: pointer; }
 .top :is(.btn, .round, nav a[aria-current]) { text-shadow: none; }
 .hero .facts { --pour: linear-gradient(90deg, rgb(6 24 18 / 0.5), rgb(6 24 18 / 0.56)); text-shadow: 0 1px 6px rgb(0 14 9 / 0.7); }
 .hero .facts::before { display: none; }
-.card__glass { --pour: linear-gradient(180deg, rgb(6 24 18 / 0.5), rgb(6 24 18 / 0.7)); box-shadow: none; }
 
 /* ---------------------------------------------------------------- buttons
    Soft press: a button is a small cushion. At rest it stands on three shadows, from a thin contact line to a wide soft one. Under the mouse it lifts a little.
@@ -476,16 +475,15 @@ img[src*="/chart-"], img.cta__pic[src*="/chart-"], .photo-band img.cover[src*="/
 /* Picture cards: the photo is the card, and the text stands on one layer of liquid glass across its lower end */
 .minis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .minis--row { grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); }
-.card--tint { grid-row: auto; display: flex; flex-direction: column; justify-content: flex-end; min-height: 304px; padding: 0; border: 0; background: none; }
-.minis--row .card--tint { min-height: 376px; }
-.card--tint .card__pic { position: absolute; inset: -96px 0 0; /* the middle of the photo stands above the glass */ z-index: -1; height: auto; }
-.card__glass { display: grid; align-content: start; gap: 4px; min-height: 124px; padding: 16px 20px 18px; color: var(--ink); }
-.minis--row .card__glass { min-height: 176px; }
+/* Photo above, title and text on the card below it */
+.card--tint { grid-row: auto; display: flex; flex-direction: column; padding: 0; }
+.card--tint .card__pic { flex: none; height: 184px; }
+.card__body { display: grid; align-content: start; gap: 8px; padding: 20px 24px 24px; }
 .card--tint h3 { display: flex; align-items: center; gap: 8px; margin: 0; background: none; }
 .card--tint h3 .icon { width: 20px; height: 20px; color: var(--brand-text); }
 .card--tint h3 a { color: inherit; text-decoration: none; background: linear-gradient(currentColor 0 0) 0 100% / 0 1.5px no-repeat; transition: background-size 0.5s var(--ease); }
 @media (hover: hover) { .card--tint:hover h3 a { background-size: 100% 1.5px; } }
-.card__glass p { font-weight: 500; overflow-wrap: anywhere; }
+.card__body p { color: var(--soft); overflow-wrap: anywhere; }
 @media (max-width: 1240px) { .card:not(.card--tint) { --pic: 224px; } }
 @media (max-width: 860px) { .cards > :nth-child(n) { grid-column: 1/-1; } }
 @media (max-width: 1080px) { .minis--row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
