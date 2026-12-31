@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Visual defect inspection | Mushtaq Ahmad</title>
-<meta name="description" content="An industrial inspection system that checks a product from three photos, names the type of defect and flags faults it has never seen before.">
+<title>Real-time defect inspection | Mushtaq Ahmad</title>
+<meta name="description" content="An industrial system that detects and classifies product faults in real time, with a hybrid of models that also flags faults it has never seen.">
 <meta name="author" content="Mushtaq Ahmad">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mushtaq Ahmad">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Visual defect inspection | Mushtaq Ahmad">
-<meta property="og:description" content="An industrial inspection system that checks a product from three photos, names the type of defect and flags faults it has never seen before.">
+<meta property="og:title" content="Real-time defect inspection | Mushtaq Ahmad">
+<meta property="og:description" content="An industrial system that detects and classifies product faults in real time, with a hybrid of models that also flags faults it has never seen.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0a1f18">
@@ -23,7 +23,7 @@
 <link rel="preload" href="../../assets/64b33828/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/64b33828/fonts/fonts.css">
 <link rel="stylesheet" href="../../assets/64b33828/css/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Visual defect inspection","description":"An industrial inspection system that checks a product from three photos, names the type of defect and flags faults it has never seen before.","inLanguage":"en","author":{"@type":"Person","@id":"#me","name":"Mushtaq Ahmad","jobTitle":"Data Scientist and AI Engineer","worksFor":{"@type":"Organization","name":"Nexalyze"},"alumniOf":{"@type":"CollegeOrUniversity","name":"The Islamia University of Bahawalpur"},"knowsAbout":["Forecasting and optimisation","Anomaly detection","AI assistants","Automated reporting","Computer vision","Sensor data quality"],"sameAs":["https://www.linkedin.com/in/mushtaqahmad01/","https://github.com/mushtaqahmad101"]}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Real-time defect inspection","description":"An industrial system that detects and classifies product faults in real time, with a hybrid of models that also flags faults it has never seen.","inLanguage":"en","author":{"@type":"Person","@id":"#me","name":"Mushtaq Ahmad","jobTitle":"Data Scientist and AI Engineer","worksFor":{"@type":"Organization","name":"Nexalyze"},"alumniOf":{"@type":"CollegeOrUniversity","name":"The Islamia University of Bahawalpur"},"knowsAbout":["Forecasting and optimisation","Anomaly detection","AI assistants","Automated reporting","Computer vision","Sensor data quality"],"sameAs":["https://www.linkedin.com/in/mushtaqahmad01/","https://github.com/mushtaqahmad101"]}}]}</script>
 </head>
 <body class="page-work">
 <a class="skip" href="#main">Skip to content</a>
@@ -54,9 +54,9 @@
 <section class="photo-band tone-mint night" aria-labelledby="title">
   <img class="cover" src="../../assets/64b33828/img/photos/chart-inspection.webp" width="1200" height="800" fetchpriority="high" alt="">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Where you are"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../#work">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Visual defect inspection</span></nav>
-    <h1 id="title">Visual defect inspection</h1>
-    <p class="lead">Three photos of a product go in. A verdict comes out: which defect it has, or that something looks wrong although nobody has ever shown the system such a fault.</p>
+    <nav class="crumbs" aria-label="Where you are"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../#work">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Real-time defect inspection</span></nav>
+    <h1 id="title">Real-time defect inspection</h1>
+    <p class="lead">An industrial system that detects faults in real time and classifies them. It joins two kinds of models in one hybrid: one names the known faults, the others notice what nobody has shown them before.</p>
   </div>
 </section>
 
@@ -64,7 +64,7 @@
   <dl class="about-it tone-mint">
     <div><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/64b33828/img/icons.svg#user"/></svg><dt>My part</dt><dd>The models that find and name the defects</dd></div>
     <div><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/64b33828/img/icons.svg#code"/></svg><dt>Built with</dt><dd>Python, PyTorch, DINOv2, PatchCore, OpenCV</dd></div>
-    <div><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/64b33828/img/icons.svg#layers"/></svg><dt>Scope</dt><dd>Three models that judge the same three photos</dd></div>
+    <div><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/64b33828/img/icons.svg#layers"/></svg><dt>Scope</dt><dd>Three models joined in one hybrid, running in real time</dd></div>
   </dl>
 </div>
 
@@ -72,23 +72,24 @@
   <div class="wrap split">
     <h2 id="part-1">The problem</h2>
     <div class="prose"><p>A scratch can be plain from above and invisible from the side. So one photo is not enough to pass a product.</p>
-<p>The second problem is the data. A production line makes thousands of good products and only a few bad ones, and the next defect may be one that nobody has a photo of.</p></div>
+<p>The check also has to keep up with production, so the answer is needed in real time.</p>
+<p>The third problem is the data. A production line makes thousands of good products and only a few bad ones, and the next defect may be one that nobody has a photo of.</p></div>
   </div>
 </section>
 <section class="band band--alt" aria-labelledby="part-2">
   <div class="wrap">
-    <div class="head"><h2 id="part-2">From three photos to a verdict</h2></div>
+    <div class="head"><h2 id="part-2">From three photos to a verdict, in real time</h2></div>
     <ol class="flow tone-mint" style="--cols: 4">
       <li>
         <h3>See</h3>
         <p>Takes in photos of the product from three sides.</p>
       </li>
       <li>
-        <h3>Name</h3>
+        <h3>Classify</h3>
         <p>A model trained on known defects says which type it sees.</p>
       </li>
       <li>
-        <h3>Compare</h3>
+        <h3>Detect</h3>
         <p>Two more models compare the photos with what good products look like.</p>
       </li>
       <li>
@@ -100,7 +101,7 @@
 </section>
 <section class="band" aria-labelledby="part-3">
   <div class="wrap">
-    <div class="head"><h2 id="part-3">Two ways of looking, side by side</h2></div>
+    <div class="head"><h2 id="part-3">Why a hybrid of models</h2></div>
     <div class="points tone-mint" style="--cols: 3">
       <article class="point">
         <span class="tile-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/64b33828/img/icons.svg#search"/></svg></span>
@@ -154,7 +155,7 @@
     <div>
       <h2>Projects</h2>
       <ul>
-        <li><a href="../../work/visual-defect-inspection/">Visual defect inspection</a></li>
+        <li><a href="../../work/visual-defect-inspection/">Real-time defect inspection</a></li>
         <li><a href="../../work/energy-chat-assistant/">AI data assistant</a></li>
         <li><a href="../../work/generator-fault-detection/">Anomaly detection system</a></li>
         <li><a href="../../work/seo-reporting-tool/">Automated reporting tool</a></li>

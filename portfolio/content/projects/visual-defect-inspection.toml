@@ -1,17 +1,17 @@
-title = "Visual defect inspection"
+title = "Real-time defect inspection"
 kind = "Computer vision"
 order = 1
 tone = "mint"
 icon = "camera"
 photo = "inspection"
-card = "Checks a product from three sides, names the type of defect and flags faults it was never shown."
+card = "Detects faults in real time and classifies them, with a hybrid of models that also flags faults it was never shown."
 tools = ["Python", "PyTorch", "DINOv2", "PatchCore", "OpenCV"]
 
-lead = "Three photos of a product go in. A verdict comes out: which defect it has, or that something looks wrong although nobody has ever shown the system such a fault."
-description = "An industrial inspection system that checks a product from three photos, names the type of defect and flags faults it has never seen before."
+lead = "An industrial system that detects faults in real time and classifies them. It joins two kinds of models in one hybrid: one names the known faults, the others notice what nobody has shown them before."
+description = "An industrial system that detects and classifies product faults in real time, with a hybrid of models that also flags faults it has never seen."
 my_part = "The models that find and name the defects"
-scope = "Three models that judge the same three photos"
-cv = ["Built models that find and name product defects in photos from three sides, and others that learn from good examples only."]
+scope = "Three models joined in one hybrid, running in real time"
+cv = ["Built a hybrid of models for real-time fault detection and classification: one names known defects in photos from three sides, two learn from good examples only."]
 
 [[part]]
 type = "text"
@@ -19,23 +19,25 @@ title = "The problem"
 text = """
 A scratch can be plain from above and invisible from the side. So one photo is not enough to pass a product.
 
-The second problem is the data. A production line makes thousands of good products and only a few bad ones, and the next defect may be one that nobody has a photo of.
+The check also has to keep up with production, so the answer is needed in real time.
+
+The third problem is the data. A production line makes thousands of good products and only a few bad ones, and the next defect may be one that nobody has a photo of.
 """
 
 [[part]]
 type = "steps"
-title = "From three photos to a verdict"
+title = "From three photos to a verdict, in real time"
 
 [[part.item]]
 title = "See"
 text = "Takes in photos of the product from three sides."
 
 [[part.item]]
-title = "Name"
+title = "Classify"
 text = "A model trained on known defects says which type it sees."
 
 [[part.item]]
-title = "Compare"
+title = "Detect"
 text = "Two more models compare the photos with what good products look like."
 
 [[part.item]]
@@ -44,7 +46,7 @@ text = "Whatever doesn't fit is flagged, even if it has no name yet."
 
 [[part]]
 type = "points"
-title = "Two ways of looking, side by side"
+title = "Why a hybrid of models"
 
 [[part.item]]
 title = "It knows the usual faults"

@@ -42,7 +42,7 @@ name = "Computer vision"
 icon = "camera"
 photo = "inspection"
 text = "Let photos do the checking."
-gets = ["Models that find a defect in a photo and name it", "Detection that learns from good examples when bad ones are rare"]
+gets = ["Faults detected and classified in real time", "Detection that learns from good examples when bad ones are rare"]
 proof = "visual-defect-inspection"
 
 [[service]]

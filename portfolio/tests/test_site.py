@@ -102,7 +102,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn("One line for your CV.", pages["cv/index.html"])
         before = pages["work/level-sensor-check/index.html"]
         self.assertIn("Case study: Name of the project", before, "the next-project link of the page before it")
-        self.assertIn("Case study: Visual defect inspection", page, "the last page leads back to the first")
+        self.assertIn("Case study: Real-time defect inspection", page, "the last page leads back to the first")
         self.assertIn(">7</dd>", pages["about/index.html"], "the number of systems on the About page")
 
     def test_any_number_of_entries(self):
